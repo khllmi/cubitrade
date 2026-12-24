@@ -1013,10 +1013,10 @@
   {#if filteredAlerts.length === 0 && filteredIndicatorAlerts.length === 0 && alertFilterMode !== 'indicator'}
     <div class="empty-state alert-empty">
       <span class="empty-icon"><Bell size={24} /></span>
-      <span class="empty-title">Belum ada Price Alert</span>
+      <span class="empty-title">{$tr('Durung ono alert rego', 'Belum ada alert harga', 'No price alerts yet')}</span>
       <p class="empty-sub">
         {#if mobileViewport.isMobile}
-          Ketuk <strong>+ Alert</strong> di atas untuk memilih harga.
+          {$tr('Pencet', 'Ketuk', 'Tap')} <strong>+ Alert</strong> {$tr('nang dhuwur gawe milih rego.', 'di atas untuk memilih harga.', 'above to choose a price.')}
         {:else}
           Klik kanan pada grafik di harga mana pun untuk membuat alert instan, atau klik tombol <strong>+ Alert</strong> di atas.
         {/if}

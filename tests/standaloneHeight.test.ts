@@ -1,17 +1,18 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { resolveStandaloneHeight } from '../src/lib/utils/mobilePlatform';
 
-const iphone = { isStandalone: true, innerWidth: 393, innerHeight: 793, screenWidth: 393, screenHeight: 852 };
+const screen = { screenWidth: 396, screenHeight: 859 };
 
-test('potret Home Screen memakai tinggi layar penuh', () => {
-  assert.equal(resolveStandaloneHeight(iphone), 852);
+test('potret memakai tinggi layar penuh', () => {
+  assert.equal(resolveStandaloneHeight({ ...screen, innerWidth: 396 }), 859);
 });
 test('lanskap memakai sisi pendek layar', () => {
-  assert.equal(resolveStandaloneHeight({ ...iphone, innerWidth: 852, innerHeight: 393 }), null);
-  assert.equal(resolveStandaloneHeight({ ...iphone, innerWidth: 852, innerHeight: 373 }), 393);
+  assert.equal(resolveStandaloneHeight({ ...screen, innerWidth: 859 }), 396);
 });
-test('tab Safari dan viewport yang sudah penuh tidak diubah', () => {
-  assert.equal(resolveStandaloneHeight({ ...iphone, isStandalone: false }), null);
-  assert.equal(resolveStandaloneHeight({ ...iphone, innerHeight: 852 }), null);
+test('tinggi tidak bergantung pada innerHeight yang berubah-ubah di iOS', () => {
+  const page = fs.readFileSync('src/routes/+page.svelte', 'utf8');
+  const call = page.slice(page.indexOf('const height = resolveStandaloneHeight('), page.indexOf("setProperty('--app-height'"));
+  assert.ok(call.length > 0 && !call.includes('innerHeight'));
 });

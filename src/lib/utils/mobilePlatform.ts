@@ -41,21 +41,19 @@ export async function shareFile(blob: Blob, filename: string): Promise<ShareOutc
 }
 
 /**
- * Tinggi layar penuh untuk iPhone yang dibuka dari Home Screen, atau null bila tinggi bawaan sudah benar.
- * Dengan status bar `black-translucent`, WebKit melaporkan viewport yang lebih pendek setinggi status bar
- * walaupun web view menutupi seluruh layar, sehingga muncul celah di bawah.
+ * Tinggi layar penuh untuk iPhone yang dibuka dari Home Screen.
+ *
+ * Dengan status bar `black-translucent`, WebKit kadang melaporkan `innerHeight`, `100%`, dan `100dvh` lebih pendek
+ * setinggi status bar, dan ketiganya tidak selalu berubah bersamaan. Karena itu tinggi diambil dari ukuran layar fisik
+ * saja dan tidak pernah dibandingkan dengan `innerHeight`: hasilnya harus tetap selama orientasi tidak berubah.
  */
 export function resolveStandaloneHeight(env: {
-  isStandalone: boolean;
   innerWidth: number;
-  innerHeight: number;
   screenWidth: number;
   screenHeight: number;
-}): number | null {
-  if (!env.isStandalone) return null;
-  // iOS tidak menukar screen.width/height saat lanskap
+}): number {
+  // iOS tidak menukar screen.width/height saat lanskap; lebar viewport tidak terpengaruh keyboard
   const long = Math.max(env.screenWidth, env.screenHeight);
   const short = Math.min(env.screenWidth, env.screenHeight);
-  const full = env.innerWidth > env.innerHeight ? short : long;
-  return full > env.innerHeight ? full : null;
+  return env.innerWidth > short ? short : long;
 }

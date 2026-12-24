@@ -325,14 +325,11 @@
     const root = document.documentElement;
     const applyHeight = () => {
       const height = resolveStandaloneHeight({
-        isStandalone: true,
         innerWidth: window.innerWidth,
-        innerHeight: window.innerHeight,
         screenWidth: window.screen.width,
         screenHeight: window.screen.height,
       });
-      if (height === null) root.style.removeProperty('--app-height');
-      else root.style.setProperty('--app-height', `${height}px`);
+      root.style.setProperty('--app-height', `${height}px`);
     };
     applyHeight();
     window.addEventListener('resize', applyHeight);
