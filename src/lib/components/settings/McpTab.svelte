@@ -64,7 +64,7 @@
       await refreshStatus();
       feedback = {
         ok: true,
-        text: `Self-test OK (${res.latencyMs} ms) - ${res.serverName ?? 'trawangan'} v${res.serverVersion ?? ''} [${(res.supportedVersions || []).join(', ')}]`,
+        text: `Self-test OK (${res.latencyMs} ms) - ${res.serverName ?? 'cubitrade'} v${res.serverVersion ?? ''} [${(res.supportedVersions || []).join(', ')}]`,
       };
     } catch (err: any) {
       feedback = { ok: false, text: err?.message || 'Self-test MCP gagal.' };

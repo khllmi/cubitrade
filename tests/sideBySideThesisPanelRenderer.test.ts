@@ -332,15 +332,15 @@ describe('Ticket #134: Dedicated Thesis Side Panel 2D Renderer & Unified Attribu
     // Periksa Attribution Bar Y
     const fillTextOps = targetCanvas.operations.filter((op: any) => op.method === 'fillText');
     
-    // Brand 'trawangan' di sisi kiri attribution bar sejajar dengan chartX
-    const brandTextOp = fillTextOps.find((op: any) => op.args[0] === 'trawangan');
+    // Brand 'cubitrade' di sisi kiri attribution bar sejajar dengan chartX
+    const brandTextOp = fillTextOps.find((op: any) => op.args[0] === 'cubitrade');
     assert.ok(brandTextOp, 'Teks trawangan harus ada');
     const expectedAttrY = dim.attributionY + dim.attributionHeight / 2;
     assert.equal(brandTextOp.args[2], expectedAttrY, 'Attribution bar harus berada di posisi Y terpadu');
 
     // Sisi kanan attribution bar (URL dan harga) harus berada di ujung kanan panel tesis
     const expectedRightX = dim.panelX! + dim.panelWidth!;
-    const urlOp = fillTextOps.find((op: any) => op.args[0] === 'kaleksananbarqi.github.io/trawangan');
+    const urlOp = fillTextOps.find((op: any) => op.args[0] === 'khllmi.github.io/cubitrade');
     assert.ok(urlOp, 'Brand URL harus ada di sisi kanan');
     assert.equal(urlOp.args[1], expectedRightX, 'Brand URL harus rata kanan dengan sisi kanan panel tesis');
   });
@@ -409,8 +409,8 @@ describe('Ticket #134: Dedicated Thesis Side Panel 2D Renderer & Unified Attribu
     assert.ok(texts.some((t: string) => t.includes('BEARISH')), 'Clean mode tetap merender panel tesis');
 
     // Attribution bar TIDAK boleh ada di clean mode
-    assert.ok(!texts.some((t: string) => t === 'trawangan'), 'Clean mode tidak boleh memuat brand trawangan attribution');
-    assert.ok(!texts.some((t: string) => t === 'kaleksananbarqi.github.io/trawangan'), 'Clean mode tidak boleh memuat URL');
+    assert.ok(!texts.some((t: string) => t === 'cubitrade'), 'Clean mode tidak boleh memuat brand trawangan attribution');
+    assert.ok(!texts.some((t: string) => t === 'khllmi.github.io/cubitrade'), 'Clean mode tidak boleh memuat URL');
   });
 
   it('8. Fallback anggun: Jika thesisLayout !== "side-panel" atau tidak ada plan aktif, side panel tidak digambar', () => {

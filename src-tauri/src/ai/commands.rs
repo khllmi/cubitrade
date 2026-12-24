@@ -611,15 +611,20 @@ pub async fn ai_export_thread_markdown(
     lang: Option<String>,
 ) -> Result<Option<String>, String> {
     let (filename, md) = prepare_thread_markdown(&db, &thread_id, lang.as_deref().unwrap_or("jv"))?;
-    let file_handle = rfd::AsyncFileDialog::new()
-        .add_filter("Markdown", &["md"])
-        .set_file_name(&filename)
-        .save_file()
-        .await;
-    let Some(handle) = file_handle else {
-        return Ok(None);
+    #[cfg(desktop)]
+    let path = {
+        let file_handle = rfd::AsyncFileDialog::new()
+            .add_filter("Markdown", &["md"])
+            .set_file_name(&filename)
+            .save_file()
+            .await;
+        let Some(handle) = file_handle else {
+            return Ok(None);
+        };
+        handle.path().to_path_buf()
     };
-    let path = handle.path().to_path_buf();
+    #[cfg(mobile)]
+    let path = crate::commands::resolve_snapshot_dir(None)?.join(&filename);
     fs::write(&path, md.as_bytes())
         .map_err(|e| format!("Gagal menulis berkas Markdown: {e}"))?;
     Ok(Some(path.to_string_lossy().to_string()))

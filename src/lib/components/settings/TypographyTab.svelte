@@ -239,7 +239,7 @@
         <div class="preview-ui-row">
           <span class="preview-symbol">BTCUSDT</span>
           <span class="preview-tf">15m</span>
-          <span class="preview-title-app">trawangan · terminal</span>
+          <span class="preview-title-app">cubitrade · terminal</span>
           <span class="preview-status-pill">LIVE 60 FPS</span>
         </div>
         <div class="preview-numbers-row mono-nums">

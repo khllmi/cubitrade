@@ -263,8 +263,8 @@ describe('Chart Snapshot Service Seam Suite (#93)', () => {
 
       // Sesuai Tiket #125 & ADR-0015: Monogram manual 'tr' dihapus dan digantikan oleh logo resmi
       assert.ok(!drawnTexts.includes('tr'), 'Attribution bar tidak boleh lagi memuat teks monogram manual "tr"');
-      // Brand 'trawangan'
-      assert.ok(drawnTexts.includes('trawangan'), 'Attribution bar harus memuat teks brand "trawangan"');
+      // Brand 'cubitrade'
+      assert.ok(drawnTexts.includes('cubitrade'), 'Attribution bar harus memuat teks brand "cubitrade"');
       // Badge instrumen
       const hasInstrumentBadge = drawnTexts.some((txt) => txt.includes('BTCUSDT') && txt.includes('15m'));
       assert.ok(hasInstrumentBadge, 'Attribution bar harus memuat badge instrumen');
@@ -272,7 +272,7 @@ describe('Chart Snapshot Service Seam Suite (#93)', () => {
       const hasPrice = drawnTexts.some((txt) => txt.includes('67,420.50'));
       assert.ok(hasPrice, 'Attribution bar harus memuat harga terakhir');
       // URL Trawangan
-      const hasUrl = drawnTexts.some((txt) => txt.includes('kaleksananbarqi.github.io/trawangan'));
+      const hasUrl = drawnTexts.some((txt) => txt.includes('khllmi.github.io/cubitrade'));
       assert.ok(hasUrl, 'Attribution bar harus memuat website URL');
     });
 
@@ -319,7 +319,7 @@ describe('Chart Snapshot Service Seam Suite (#93)', () => {
       const drawnTexts = fillTextOps.map((op) => op.args[0]);
 
       assert.ok(!drawnTexts.some((txt) => txt.includes('67,420.50')), 'Harga tidak boleh digambar');
-      assert.ok(!drawnTexts.some((txt) => txt.includes('kaleksananbarqi.github.io/trawangan')), 'URL tidak boleh digambar');
+      assert.ok(!drawnTexts.some((txt) => txt.includes('khllmi.github.io/cubitrade')), 'URL tidak boleh digambar');
     });
   });
 

@@ -579,12 +579,21 @@ pub async fn fetch_dukascopy_latest_tick(
 // Snapshot & Screenshot Storage Management Commands
 // =========================================================================
 
+/// Direktori bawaan ekspor. Di iOS, kontainer aplikasi hanya boleh ditulis di `Documents`
+/// (yang tampil di app Files), sedangkan desktop memakai folder Downloads.
+fn default_snapshot_dir() -> std::path::PathBuf {
+    #[cfg(mobile)]
+    let preferred = dirs::home_dir().map(|h| h.join("Documents"));
+    #[cfg(desktop)]
+    let preferred = dirs::download_dir()
+        .or_else(dirs::picture_dir)
+        .or_else(|| dirs::home_dir().map(|h| h.join("Downloads")));
+    preferred.unwrap_or_else(|| std::env::current_dir().unwrap_or_default())
+}
+
 #[tauri::command]
 pub fn get_default_snapshot_directory() -> Result<String, String> {
-    let dir = dirs::download_dir()
-        .or_else(|| dirs::picture_dir())
-        .or_else(|| dirs::home_dir().map(|h| h.join("Downloads")))
-        .unwrap_or_else(|| std::env::current_dir().unwrap_or_default());
+    let dir = default_snapshot_dir();
     Ok(dir.to_string_lossy().to_string())
 }
 
@@ -635,10 +644,7 @@ pub fn resolve_snapshot_dir(directory: Option<String>) -> Result<std::path::Path
                 PathBuf::from(trimmed)
             }
         }
-        _ => dirs::download_dir()
-            .or_else(|| dirs::picture_dir())
-            .or_else(|| dirs::home_dir().map(|h| h.join("Downloads")))
-            .unwrap_or_else(|| std::env::current_dir().unwrap_or_default()),
+        _ => default_snapshot_dir(),
     };
 
     // Pastikan direktori tujuan tersedia
@@ -650,6 +656,13 @@ pub fn resolve_snapshot_dir(directory: Option<String>) -> Result<std::path::Path
     Ok(target_dir)
 }
 
+#[cfg(mobile)]
+#[tauri::command]
+pub async fn pick_snapshot_directory() -> Result<Option<String>, String> {
+    Err("Pemilihan folder tidak tersedia di perangkat mobile.".to_string())
+}
+
+#[cfg(desktop)]
 #[tauri::command]
 pub async fn pick_snapshot_directory() -> Result<Option<String>, String> {
     let folder = rfd::AsyncFileDialog::new()

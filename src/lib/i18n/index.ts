@@ -112,12 +112,12 @@ const dictionaries: Record<AppLanguage, Record<string, string>> = {
     'about.licenseBody': 'Dirilis nganggo Apache License 2.0. Bebas dioprek lan di-fork, TAPI sopo wae sing nge-fork utawa nyebarno ulang WAJIB nyantumno kredit asli secara JELAS & KLIR nang dokumentasi lan menu Tentang Aplikasi sesuai berkas NOTICE. Dilarang ndaku karya wong liyo, Cok!',
 
     // Startup Spotlight Tour
-    'tour.badge': 'PANDUAN KILAT TRAWANGAN',
+    'tour.badge': 'PANDUAN KILAT CUBITRADE',
     'tour.skip': 'Skip Wae Lah',
     'tour.prev': 'Mbalik',
     'tour.next': 'Lanjut Gas',
     'tour.finish': 'Sikat! Mulai Nganalisa',
-    'tour.step1Title': 'Sugeng Rawuh nang trawangan, Rek!',
+    'tour.step1Title': 'Sugeng Rawuh nang cubitrade, Rek!',
     'tour.step1Body': 'Terminal charting desktop gratis pol, entheng puol (~45 MB RAM), gak pake langganan larang-larang! Sakdurunge gas nganalisa market, pilih dhisik basa lan mode werna sing paling cocok karo matamu.',
     'tour.step2Title': 'Golek Koin, Saham IDX, Emas & Makro (Ctrl+K)',
     'tour.step2Body': 'Ketik langsung huruf opo wae nang kanvas utawa pencet Ctrl+K! Kabeh ono: Kripto (Binance, Indodax IDR, Bitunix), Indeks Makro (TOTAL, TOTAL2, BTC.D), Saham Indo (BBCA.JK), sampek Emas COMEX (XAUUSD / GC=F), gratis tanpa API key!',
@@ -128,13 +128,13 @@ const dictionaries: Record<AppLanguage, Record<string, string>> = {
     'tour.step5Title': 'Pine Script v6 IDE (Alt+E) & Snapshot Ultra HD 6x',
     'tour.step5Body': 'Pasang indikator sak karepmu tanpa kuota! Bukak editor Pine v6 nang sebelah chart (Alt+E) sing mlaku nang Web Worker lokal. Nek analisa wis mateng, pencet Ctrl+Shift+S gawe ekspor gambar bening sampek 6x resolusi lengkap karo Thesis Side Panel!',
     'tour.step6Title': 'Koneksi Broker Opsional (Binance, Bitunix, MT5 CFD)',
-    'tour.step6Body': 'Default-e trawangan iku murni charting ben koen gak gampang FOMO pencet Buy/Sell, Cok! Tapi nek koen wis siap tempur, bukak Setelan -> Broker & Eksekusi gawe ngaktifno Manual Order Ticket nang Binance, Bitunix, utawa MT5 CFD lokal.',
+    'tour.step6Body': 'Default-e cubitrade iku murni charting ben koen gak gampang FOMO pencet Buy/Sell, Cok! Tapi nek koen wis siap tempur, bukak Setelan -> Broker & Eksekusi gawe ngaktifno Manual Order Ticket nang Binance, Bitunix, utawa MT5 CFD lokal.',
 
     // Broker & Execution Bridge
     'broker.tabTitle': 'Opt-In Execution Bridge (Binance, Bitunix & MT5 CFD)',
     'broker.tabSubtitle': '100% Opsional (Default OFF). Order dieksekusi MANUAL teko tab Order, terpisah tegas teko Trade Plan.',
     'broker.step1Title': 'Tahap 1: Persetujuan Risiko Mandiri (Wajib)',
-    'broker.step1Warn': 'PERINGATAN KERAS: Kabeh API Key & Secret disimpen terenkripsi LOKAL nang laptop/PC-mu dewe tanpa server cloud trawangan. Risiko salah input lot, leverage, likuidasi, utawa rugi market 100% tanggung jawabmu pribadi!',
+    'broker.step1Warn': 'PERINGATAN KERAS: Kabeh API Key & Secret disimpen terenkripsi LOKAL nang laptop/PC-mu dewe tanpa server cloud cubitrade. Risiko salah input lot, leverage, likuidasi, utawa rugi market 100% tanggung jawabmu pribadi!',
     'broker.step1ConfirmPlaceholder': 'Ketik GAS utawa SETUJU gawe mbukak kunci...',
     'broker.step1UnlockBtn': 'Bukak Kunci Setelan Broker',
     'broker.masterSwitchLabel': 'Aktifno Tab Manual Order Ticket nang Dock Kanan',
@@ -235,7 +235,7 @@ const dictionaries: Record<AppLanguage, Record<string, string>> = {
     'settings.langLabel': 'Bahasa Antarmuka (Language)',
     'settings.langDesc': 'Pilih bahasa tampilan aplikasi (Jawa Ngoko Arekan, Indonesia, atau Inggris).',
     'settings.replayTutorialLabel': 'Panduan Tutorial Start-Up',
-    'settings.replayTutorialDesc': 'Putar ulang tur pengenalan fitur utama trawangan dari awal.',
+    'settings.replayTutorialDesc': 'Putar ulang tur pengenalan fitur utama cubitrade dari awal.',
     'settings.replayTutorialBtn': 'Buka Tutorial Start-Up',
 
     // About & License
@@ -245,12 +245,12 @@ const dictionaries: Record<AppLanguage, Record<string, string>> = {
     'about.licenseBody': 'Didistribusikan di bawah Apache License 2.0. Setiap fork, modifikasi, atau distribusi ulang WAJIB mempertahankan atribusi pembuat asli secara jelas dan eksplisit di berkas NOTICE, dokumentasi, dan dialog Tentang Aplikasi.',
 
     // Startup Spotlight Tour
-    'tour.badge': 'TUR ORIENTASI TRAWANGAN',
+    'tour.badge': 'TUR ORIENTASI CUBITRADE',
     'tour.skip': 'Lewati Tutorial',
     'tour.prev': 'Sebelumnya',
     'tour.next': 'Berikutnya',
     'tour.finish': 'Mulai Analisis',
-    'tour.step1Title': 'Selamat Datang di trawangan!',
+    'tour.step1Title': 'Selamat Datang di cubitrade!',
     'tour.step1Body': 'Terminal charting desktop native ultra-ringan (~45 MB RAM) dan 100% gratis tanpa paywall. Pilih bahasa antarmuka dan skema warna favorit Anda sebelum memulai.',
     'tour.step2Title': 'Eksplorasi Multi-Aset & Makro (Ctrl+K)',
     'tour.step2Body': 'Ketik huruf langsung di kanvas atau tekan Ctrl+K untuk membuka aset Kripto (Binance, Indodax IDR, Bitunix), Indeks Makro (TOTAL, BTC.D), Saham IDX (BBCA.JK), hingga Emas COMEX (XAUUSD / GC=F).',
@@ -378,12 +378,12 @@ const dictionaries: Record<AppLanguage, Record<string, string>> = {
     'about.licenseBody': 'Licensed under Apache License 2.0. Any fork, modification, or redistribution MUST prominently retain and display original creator attribution in the NOTICE file, documentation, and About UI dialog.',
 
     // Startup Spotlight Tour
-    'tour.badge': 'TRAWANGAN QUICK TOUR',
+    'tour.badge': 'CUBITRADE QUICK TOUR',
     'tour.skip': 'Skip Tour',
     'tour.prev': 'Back',
     'tour.next': 'Next',
     'tour.finish': 'Start Charting',
-    'tour.step1Title': 'Welcome to trawangan!',
+    'tour.step1Title': 'Welcome to cubitrade!',
     'tour.step1Body': 'Ultra-lightweight native charting terminal (~45 MB RAM) with zero paywalls. Pick your preferred language and color mode below to get started.',
     'tour.step2Title': 'Multi-Asset & Macro Search (Ctrl+K)',
     'tour.step2Body': 'Start typing anywhere on the canvas or press Ctrl+K to open Crypto pairs (Binance, Indodax IDR, Bitunix), Crypto Macro Indices (TOTAL, BTC.D), IDX Stocks, and COMEX Gold (XAUUSD / GC=F).',

@@ -18,6 +18,9 @@ Any redistribution, fork, modification, or derivative work of this software (in 
 Pursuant to Section 6 of the Apache License, Version 2.0, this license does NOT grant permission to use the "trawangan" brand name, monogram logo, or official visual marks to endorse or promote derivative works without prior written permission from the original author.
 
 
+DERIVATIVE WORK STATEMENT:
+cubitrade (https://github.com/khllmi/cubitrade) is a modified version of trawangan. The files were changed to add an iPhone interface, a PWA build, an iOS build, and a separate name and logo.
+
 ================================================================================
 PART II - UPSTREAM CHARTING ENGINE NOTICE (LUXALGO VELA - APACHE 2.0)
 ================================================================================

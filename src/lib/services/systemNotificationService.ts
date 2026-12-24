@@ -4,6 +4,7 @@ import {
   requestPermission,
   sendNotification
 } from '@tauri-apps/plugin-notification';
+import { isTauriEnvironment } from '../utils/tauriEnv';
 import { universalFetch, type UniversalFetchOptions, type UniversalResponse } from './httpClient';
 
 export type NotificationFetchFn = (
@@ -83,12 +84,31 @@ export interface DesktopNotificationPayload {
 }
 
 /**
+ * iOS PWA melempar TypeError pada `new Notification()`, jadi notifikasi web dikirim lewat service worker bila ada.
+ */
+async function showViaServiceWorker(payload: DesktopNotificationPayload): Promise<boolean> {
+  if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return false;
+  try {
+    const registration = await navigator.serviceWorker.getRegistration();
+    if (!registration?.active) return false;
+    await registration.showNotification(payload.title, { body: payload.body, icon: payload.icon });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Kirim notifikasi push desktop generik melalui plugin Tauri atau Web Notification API
  */
 export async function sendDesktopNotification(payload: DesktopNotificationPayload): Promise<boolean> {
   const hasPermission = await ensureNotificationPermission();
   if (!hasPermission) {
     return false;
+  }
+
+  if (!isTauriEnvironment() && (await showViaServiceWorker(payload))) {
+    return true;
   }
 
   try {
@@ -137,7 +157,7 @@ export const sendWindowsAlertNotification = sendDesktopAlertNotification;
  * Kirim notifikasi uji coba untuk memverifikasi notifikasi desktop sistem
  */
 export async function sendTestNotification(): Promise<boolean> {
-  const title = '🔔 trawangan - Tes Notifikasi Desktop';
+  const title = '🔔 cubitrade - Tes Notifikasi Desktop';
   const body =
     'Integrasi notifikasi desktop sistem aktif! Anda akan menerima alert saat target harga atau Pine Script terpicu.';
 
@@ -258,7 +278,7 @@ export function formatTelegramAlertHtml(event: AlertNotificationEvent): string {
       `<b>Pesan:</b> ${message}`,
       `<b>Waktu:</b> <code>${timeStr}</code>`,
       ``,
-      `<i>trawangan</i>`,
+      `<i>cubitrade</i>`,
     ].join('\n');
   }
 
@@ -274,7 +294,7 @@ export function formatTelegramAlertHtml(event: AlertNotificationEvent): string {
   if (event.label && event.label.trim()) {
     lines.push(`<b>Catatan:</b> ${escapeHtml(event.label.trim())}`);
   }
-  lines.push(`<b>Waktu:</b> <code>${timeStr}</code>`, ``, `<i>trawangan</i>`);
+  lines.push(`<b>Waktu:</b> <code>${timeStr}</code>`, ``, `<i>cubitrade</i>`);
   return lines.join('\n');
 }
 
@@ -288,7 +308,7 @@ export function buildDiscordAlertEmbed(event: AlertNotificationEvent): Record<st
 
   if (event.kind === 'pine') {
     return {
-      username: 'trawangan',
+      username: 'cubitrade',
       embeds: [
         {
           title: `🔔 Pine Alert: ${symbol}`,
@@ -310,7 +330,7 @@ export function buildDiscordAlertEmbed(event: AlertNotificationEvent): Record<st
               inline: false,
             },
           ],
-          footer: { text: 'trawangan' },
+          footer: { text: 'cubitrade' },
           timestamp: isoTimestamp,
         },
       ],
@@ -333,13 +353,13 @@ export function buildDiscordAlertEmbed(event: AlertNotificationEvent): Record<st
   }
 
   return {
-    username: 'trawangan',
+    username: 'cubitrade',
     embeds: [
       {
         title: `🔔 Price Alert: ${symbol}`,
         color,
         fields,
-        footer: { text: 'trawangan' },
+        footer: { text: 'cubitrade' },
         timestamp: isoTimestamp,
       },
     ],
@@ -472,7 +492,7 @@ export async function sendTestTelegramNotification(
     `Integrasi notifikasi Bot Telegram aktif! Anda akan menerima alert saat target harga atau Pine Script terpicu.`,
     `<b>Waktu:</b> <code>${escapeHtml(formatEventTimestamp())}</code>`,
     ``,
-    `<i>trawangan</i>`,
+    `<i>cubitrade</i>`,
   ].join('\n');
 
   return sendTelegramNotification(botToken, chatId, text, fetchImpl);
@@ -486,14 +506,14 @@ export async function sendTestDiscordNotification(
   fetchImpl: NotificationFetchFn = universalFetch
 ): Promise<ChannelDispatchResult> {
   const payload = {
-    username: 'trawangan',
+    username: 'cubitrade',
     embeds: [
       {
         title: '🔔 Tes Notifikasi Discord',
         description:
           'Integrasi notifikasi Discord Webhook aktif! Anda akan menerima alert saat target harga atau Pine Script terpicu.',
         color: DISCORD_COLOR_BULL,
-        footer: { text: 'trawangan' },
+        footer: { text: 'cubitrade' },
         timestamp: new Date().toISOString(),
       },
     ],

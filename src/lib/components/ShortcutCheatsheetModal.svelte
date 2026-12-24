@@ -84,7 +84,7 @@
               Pusat Pintasan Keyboard
             </h2>
             <p class="modal-subtitle">
-              Glosarium komprehensif navigasi &amp; alat kerja terminal trawangan
+              Glosarium komprehensif navigasi &amp; alat kerja terminal cubitrade
             </p>
           </div>
         </div>

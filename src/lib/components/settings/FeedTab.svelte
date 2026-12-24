@@ -266,7 +266,7 @@
       </p>
       <div class="card-meta">
         <span class="meta-pill">Futures Perp</span>
-        <span class="meta-pill highlight">Trawangan Feed</span>
+        <span class="meta-pill highlight">Cubitrade Feed</span>
       </div>
     </button>
 

@@ -293,7 +293,7 @@
         <span class="preview-header-label">{$tr('Conto Tampilan Attribution Bar Snapshot', 'Pratinjau Attribution Bar Snapshot', 'Snapshot Attribution Bar Preview')}</span>
       </div>
       <span class="preview-badge-status">
-        {currentProfile.username || currentProfile.handle || currentProfile.avatarDataUrl ? $tr('Profil Pribadi Urip', 'Personal Attribution Aktif', 'Personal Attribution Active') : 'Default trawangan Branding'}
+        {currentProfile.username || currentProfile.handle || currentProfile.avatarDataUrl ? $tr('Profil Pribadi Urip', 'Personal Attribution Aktif', 'Personal Attribution Active') : 'Default cubitrade Branding'}
       </span>
     </div>
 
@@ -302,7 +302,7 @@
       <div class="attribution-left">
         <!-- Logo Resmi Aplikasi -->
         <div class="app-logo-box">
-          <img src="/static/logo.png" alt="trawangan" class="app-logo-img" onerror={(e) => {
+          <img src="/static/logo.png" alt="cubitrade" class="app-logo-img" onerror={(e) => {
             (e.currentTarget as HTMLElement).style.display = 'none';
           }} />
           <span class="app-logo-fallback"></span>
@@ -338,7 +338,7 @@
           {/if}
         {:else}
           <!-- Fallback Brand Bawaan trawangan -->
-          <span class="bar-brand-name">trawangan</span>
+          <span class="bar-brand-name">cubitrade</span>
         {/if}
 
         <span class="bar-separator">·</span>
@@ -351,7 +351,7 @@
       <div class="attribution-right">
         <span class="bar-price mono-nums">$67,420.50</span>
         <span class="bar-time mono-nums">31 Okt 2026, 12:00 WIB</span>
-        <span class="bar-url mono-nums">kaleksananbarqi.github.io/trawangan</span>
+        <span class="bar-url mono-nums">khllmi.github.io/cubitrade</span>
       </div>
     </div>
   </div>

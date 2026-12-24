@@ -10,6 +10,12 @@
   import AlertNotificationToast from '../lib/components/AlertNotificationToast.svelte';
   import SnapshotToast, { type SnapshotToastData } from '../lib/components/SnapshotToast.svelte';
   import RightDockRail from '../lib/components/RightDockRail.svelte';
+  import MobileTopBar from '../lib/components/mobile/MobileTopBar.svelte';
+  import MobileTabBar from '../lib/components/mobile/MobileTabBar.svelte';
+  import MobileMoreSheet from '../lib/components/mobile/MobileMoreSheet.svelte';
+  import MobileWelcome from '../lib/components/mobile/MobileWelcome.svelte';
+  import { mobileViewport } from '../lib/utils/mobileViewport.svelte';
+  import { isTauriEnvironment } from '../lib/utils/tauriEnv';
   import { loadLazyComponent, getCachedComponent } from '../lib/utils/lazyComponent';
   import { diagnosticLogger, type DiagnosticLogSource } from '../lib/services/diagnosticLogService';
   import { brokerSessionStore } from '../lib/services/brokerSessionStore';
@@ -299,6 +305,33 @@
   });
 
 
+  // Shell sentuh iPhone (ADR-0030)
+  const isMobile = $derived(mobileViewport.isMobile);
+  let isMobileDrawOpen = $state(false);
+  let isMobileMoreOpen = $state(false);
+  let isMobileWelcomeOpen = $state(false);
+
+  $effect(() => {
+    document.documentElement.classList.toggle('is-mobile', isMobile);
+    scheduleResizeDispatch(60);
+  });
+
+  function handleMobileTab(tab: 'chart' | 'watchlist' | 'alerts' | 'plan' | 'more') {
+    if (workspaceMode === 'pine') handleWorkspaceModeChange('terminal');
+    if (tab === 'more') {
+      isMobileMoreOpen = !isMobileMoreOpen;
+      if (isMobileMoreOpen) workspaceShellService.closeRightDock();
+      return;
+    }
+    isMobileMoreOpen = false;
+    if (tab === 'chart') {
+      workspaceShellService.closeRightDock();
+      return;
+    }
+    if (tab === 'plan') planActivationRequest = null;
+    workspaceShellService.toggleRightDockTab(tab);
+  }
+
   // Panels & Modals Visibility State
   let isSettingsModalOpen = $state(false);
   let isIndicatorModalOpen = $state(false);
@@ -574,7 +607,7 @@
 
   // Pine Editor Content State
   let editorInitialCode = $state('');
-  let editorInitialTitle = $state('Trawangan_Alpha_v6.pine');
+  let editorInitialTitle = $state('Cubitrade_Alpha_v6.pine');
 
   // Active Indicators State (bersih tanpa dummy)
   let activeIndicators = $state<ActiveIndicatorInfo[]>([]);
@@ -678,7 +711,7 @@
     brokerId: appSettings.activeBrokerId,
   }));
   if (diagnosticLogger.getSnapshot().entries.length === 0) {
-    diagnosticLogger.log({ message: 'Trawangan Native Core initialized via Tauri v2.', level: 'info', source: 'app' });
+    diagnosticLogger.log({ message: 'Cubitrade Native Core initialized via Tauri v2.', level: 'info', source: 'app' });
     diagnosticLogger.log({ message: 'SQLite embedded database connected (rusqlite 0.32).', level: 'info', source: 'persistence' });
     diagnosticLogger.log({ message: 'LuxAlgo Vela WebGL2 context ready.', level: 'success', source: 'chart' });
   }
@@ -805,8 +838,17 @@
       isPersistenceBootstrapped = true;
       isPageMounted = true;
 
+      if (mobileViewport.isMobile) {
+        // Panel dock tersimpan tidak dibuka otomatis agar grafik langsung terlihat penuh
+        workspaceShellService.closeRightDock();
+      }
       if (!appSettings.hasCompletedOnboarding) {
-        isStartupTutorialOpen = true;
+        if (mobileViewport.isMobile) {
+          handleUpdateSettings({ language: 'id', colorModePreference: 'dark' });
+          isMobileWelcomeOpen = true;
+        } else {
+          isStartupTutorialOpen = true;
+        }
       }
 
       // Auto-load workspace terakhir saat startup atau otomatis buat Default Workspace untuk user baru
@@ -840,10 +882,10 @@
 
       // Pengecekan pembaruan otomatis saat startup dan berkala tiap 6 jam (silent check)
       schedulePageTimeout(() => {
-        if (!isPageActive) return;
+        if (!isPageActive || !isTauriEnvironment() || mobileViewport.isMobile) return;
         updateService.checkForUpdates(true);
+        stopPeriodicUpdateChecks = updateService.startPeriodicChecks();
       }, 3000);
-      stopPeriodicUpdateChecks = updateService.startPeriodicChecks();
 
       // Dengarkan event saat Price Alert / Pine Script Alert terpicu secara real-time
       unsubAlertTrigger = alertService.onTrigger((alert, actualPrice) => {
@@ -950,6 +992,11 @@
       void runExitFlush();
     };
     window.addEventListener('beforeunload', handleBeforeUnload);
+    // iOS tidak menjamin `beforeunload`: simpan saat aplikasi masuk latar belakang
+    const handleVisibilityFlush = () => {
+      if (document.visibilityState === 'hidden') void runExitFlush();
+    };
+    document.addEventListener('visibilitychange', handleVisibilityFlush);
 
     let unlistenCloseRequested: (() => void) | null = null;
     const closeRequestState = { isClosing: false };
@@ -1437,6 +1484,7 @@
       unsubPersistenceError();
       clearPageManagedTimers();
       window.removeEventListener('beforeunload', handleBeforeUnload);
+      document.removeEventListener('visibilitychange', handleVisibilityFlush);
       if (unlistenCloseRequested) unlistenCloseRequested();
       workspaceSession.dispose();
       if (unsubWorkspaceSession) {
@@ -2189,6 +2237,31 @@
 </script>
 
 <div class="app-layout">
+  {#if isMobile}
+    <MobileTopBar
+      {activeSymbol}
+      {activeProviderId}
+      {activeTimeframe}
+      favoriteTimeframes={appSettings.favoriteTimeframes}
+      livePrice={ticker?.price ?? null}
+      change24h={ticker?.change24h ?? null}
+      isWatchlisted={isActiveSymbolWatchlisted}
+      isDrawOpen={isMobileDrawOpen}
+      onOpenSymbolSearch={() => {
+        symbolSearchInitialQuery = '';
+        symbolSearchTriggerSource = 'explicit';
+        isSymbolSearchOpen = true;
+      }}
+      onToggleWatchlist={handleToggleActiveWatchlist}
+      onToggleDraw={() => {
+        isMobileDrawOpen = !isMobileDrawOpen;
+        if (!isMobileDrawOpen) handleSelectTool('cursor');
+        scheduleResizeDispatch(60);
+      }}
+      onOpenIndicators={() => (isIndicatorModalOpen = true)}
+      onTimeframeChange={handleTimeframeChange}
+    />
+  {:else}
   <!-- Top Master Navigation & Titlebar -->
   <Header
     {activeSymbol}
@@ -2265,6 +2338,7 @@
     onLanguageChange={(lang) => handleUpdateSettings({ language: lang })}
     onOpenStartupTutorial={() => (isStartupTutorialOpen = true)}
   />
+  {/if}
 
   <!-- Main Viewport Area -->
   <main class="main-workspace {workspaceMode}">
@@ -2274,8 +2348,15 @@
         <!-- 1. DOCKED LEFT RAIL: Drawing Toolbar (Lebar 44px struktural, zero overlap lilin) -->
       {#if workspaceMode === 'terminal'}
         <DrawingToolbar
-          isCollapsed={shellState.isLeftRailCollapsed}
-          onToggleCollapse={() => workspaceShellService.toggleLeftRail()}
+          isCollapsed={isMobile ? !isMobileDrawOpen : shellState.isLeftRailCollapsed}
+          onToggleCollapse={() => {
+            if (isMobile) {
+              isMobileDrawOpen = false;
+              scheduleResizeDispatch(60);
+            } else {
+              workspaceShellService.toggleLeftRail();
+            }
+          }}
           activeTool={activeDrawingTool}
           {snapMode}
           {stayMode}
@@ -2468,6 +2549,14 @@
           {/if}
         </div>
       {:else if shellState.isRightDockOpen}
+        {#if isMobile}
+          <button
+            type="button"
+            class="mobile-sheet-scrim"
+            aria-label={$tr('Tutup panel', 'Tutup panel', 'Close panel')}
+            onclick={() => workspaceShellService.closeRightDock()}
+          ></button>
+        {/if}
         <WatchlistPanel
           isOpen={shellState.isRightDockOpen}
           activeTab={shellState.activeRightDockTab || shellState.lastOpenedRightDockTab}
@@ -2485,7 +2574,10 @@
           onToggleAlertLines={() => handleUpdateSettings({ showAlertLines: appSettings.showAlertLines === false })}
           indicatorNotificationsEnabled={appSettings.indicatorNotificationsEnabled !== false}
           onToggleIndicatorNotifications={() => handleUpdateSettings({ indicatorNotificationsEnabled: appSettings.indicatorNotificationsEnabled === false })}
-          onSelectSymbol={handleSymbolChange}
+          onSelectSymbol={(sym, pId) => {
+            handleSymbolChange(sym, pId);
+            if (isMobile) workspaceShellService.closeRightDock();
+          }}
           onWatchlistChange={handleWatchlistChange}
           onToggleIndicatorVisibility={handleToggleIndicatorVisibility}
           onRemoveIndicator={handleRemoveIndicator}
@@ -2547,6 +2639,7 @@
         />
       {/if}
 
+      {#if !isMobile}
       <!-- 4. PERMANENT RIGHT DOCK RAIL: Ikon Vertikal 38px selalu hadir di tepi kanan -->
       <RightDockRail
         isOpen={shellState.isRightDockOpen}
@@ -2577,6 +2670,7 @@
         }}
       />
       {/if}
+      {/if}
     </div>
   </main>
 
@@ -2585,6 +2679,52 @@
     <DiagnosticConsoleDrawerComp onClose={() => (isConsoleDrawerOpen = false)} />
   {/if}
 
+  {#if isMobile}
+    <MobileTabBar
+      activeTab={isMobileMoreOpen
+        ? 'more'
+        : shellState.isRightDockOpen
+          ? (shellState.activeRightDockTab ?? 'chart')
+          : 'chart'}
+      activeAlertsCount={allAlerts.filter((a) => a.active && !a.triggered).length}
+      onSelect={handleMobileTab}
+    />
+    <MobileMoreSheet
+      isOpen={isMobileMoreOpen}
+      isNative={isTauriEnvironment()}
+      {activePriceStyle}
+      colorModePreference={appSettings.colorModePreference ?? 'system'}
+      isReplayActive={replaySnapshot.active}
+      showOrder={Boolean(appSettings.executionBridgeEnabled)}
+      onClose={() => (isMobileMoreOpen = false)}
+      onOpenDock={(tab) => workspaceShellService.openRightDockTab(tab)}
+      onOpenPine={() => {
+        workspaceShellService.closeRightDock();
+        handleWorkspaceModeChange('pine');
+      }}
+      onToggleReplay={handleToggleReplay}
+      onShareSnapshot={handleQuickDownloadSnapshot}
+      onExportCsv={handleExportCsv}
+      onPriceStyleChange={handlePriceStyleChange}
+      onCycleColorMode={handleCycleColorMode}
+      onOpenHelp={() => (isMobileWelcomeOpen = true)}
+      onOpenSettings={() => {
+        settingsInitialTab = 'general';
+        isSettingsModalOpen = true;
+      }}
+    />
+    {#if isMobileWelcomeOpen}
+      <MobileWelcome
+        language={appSettings.language ?? 'jv'}
+        onLanguageChange={(lang) => handleUpdateSettings({ language: lang })}
+        onDone={() => {
+          isMobileWelcomeOpen = false;
+          handleUpdateSettings({ hasCompletedOnboarding: true });
+          void ensureNotificationPermission();
+        }}
+      />
+    {/if}
+  {:else}
   <!-- Bottom System Status Bar (Fixed 26px) -->
   <StatusBar
     isConsoleOpen={isConsoleDrawerOpen}
@@ -2611,6 +2751,7 @@
       isSettingsModalOpen = true;
     }}
   />
+  {/if}
 
   <!-- Preferences & Settings Modal (Clean Screen Policy) -->
   {#if isSettingsModalOpen && SettingsModalComp}

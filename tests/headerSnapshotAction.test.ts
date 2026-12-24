@@ -183,7 +183,7 @@ test('Header Camera Action, Shortcut Ctrl+Shift+S, & Quick Toast Suite (#94)', a
     assert.ok(compositeRes);
     const calls = targetCanvas.getDrawCalls();
     assert.ok(calls.includes('drawImage'), 'Canvas komposit harus menggambar source chart');
-    assert.ok(calls.some((c: string) => c.includes('fillText(trawangan)')), 'Canvas komposit harus memuat teks trawangan');
+    assert.ok(calls.some((c: string) => c.includes('fillText(cubitrade)')), 'Canvas komposit harus memuat teks trawangan');
 
     // Mock Clipboard API
     let writtenItems: any[] = [];

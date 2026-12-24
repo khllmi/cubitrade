@@ -1,23 +1,9 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg width="100%" height="100%" viewBox="0 0 1080 1080" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
-    <g transform="matrix(1,0,0,1,0,-2677.041953)">
-        <g id="transparan-warna" affinity:id="transparan warna" transform="matrix(1,0,0,0.8,0,2677.041953)">
-            <rect x="0" y="0" width="1080" height="1350" style="fill:none;"/>
-            <g transform="matrix(5.638802,0,0,5.638802,-2481.43489,-2495.755554)">
-                <g transform="matrix(0.796954,0,0,0.967515,108.789999,-1105.279581)">
-                    <rect x="447.197" y="1632.506" width="88.593" height="28.102" style="fill:rgb(255,105,180);"/>
-                </g>
-                <g transform="matrix(0,1.989247,-1,0,2168.295548,-415.391198)">
-                    <rect x="447.197" y="1632.506" width="88.593" height="28.102" style="fill:rgb(255,105,180);"/>
-                </g>
-                <g transform="matrix(-0.471405,0.589256,0.707107,0.883883,-356.943372,-1214.700872)">
-                    <rect x="447.197" y="1632.506" width="88.593" height="28.102" style="fill:rgb(255,105,180);"/>
-                </g>
-                <g transform="matrix(0,1.254391,1,0,-1087.666904,-21.662923)">
-                    <path d="M535.789,1632.506L535.789,1660.608L447.197,1660.608L450.915,1632.506L535.789,1632.506Z" style="fill:rgb(255,105,180);"/>
-                </g>
-            </g>
-        </g>
-    </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<g transform="translate(256 256) scale(1.2) translate(-256 -256)">
+<path d="M256 76 412 166 256 256 100 166Z" fill="#F2C14E"/>
+<path d="M100 166 256 256V436L100 346Z" fill="#C8553D"/>
+<path d="M412 166 256 256V436L412 346Z" fill="#1F6F78"/>
+<g fill="#F7F4EA"><path d="M279 334 303 320V374L279 388Z"/><path d="M288 316 294 312.500V396L288 399.500Z"/>
+<path d="M322 284 346 270V340L322 354Z"/><path d="M331 262 337 258.500V362L331 365.500Z"/>
+<path d="M365 236 389 222V300L365 314Z"/><path d="M374 212 380 208.500V324L374 327.500Z"/></g>
+</g></svg>

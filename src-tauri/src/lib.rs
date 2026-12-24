@@ -143,7 +143,10 @@ fn install_webkit_recovery_handler(app_handle: &tauri::AppHandle, log_dir: std::
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+
+    #[cfg(desktop)]
+    let builder = builder
         .plugin(tauri_plugin_single_instance::init(|app, argv, _cwd| {
             bridge::focus_main_window(app);
             for arg in argv.into_iter().skip(1) {
@@ -153,9 +156,11 @@ pub fn run() {
                 }
             }
         }))
+        .plugin(tauri_plugin_updater::Builder::new().build());
+
+    builder
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_notification::init())
-        .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
         .setup(|app| {
             // Inisialisasi logger diagnostik & panic hook sedini mungkin
@@ -181,6 +186,8 @@ pub fn run() {
             let mt5_bridge_state = broker_bridge::Mt5BridgeState::new();
             mt5_bridge_state.set_app_handle(app.handle().clone());
             app.manage(mt5_bridge_state);
+            // Jembatan ekstensi browser hanya relevan di desktop
+            #[cfg(desktop)]
             bridge::spawn_loopback_bridge(app.handle().clone());
             mcp::init_and_maybe_start_mcp(app.handle());
             app.manage(ai::AiChatState::new());

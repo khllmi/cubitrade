@@ -85,14 +85,14 @@ describe('Tiket #149: Dual-Theme Decoupling & User Theme Presets ("Save As") Stu
     test('resolveThemeConfig: mengembalikan preset resmi jika ID merupakan preset bawaan', () => {
       const config = resolveThemeConfig('signature');
       assert.equal(config.id, 'signature');
-      assert.equal(config.name, 'trawangan (Signature)');
+      assert.equal(config.name, 'cubitrade (Signature)');
       assert.equal(config.mode, 'dark');
     });
 
     test('resolveThemeConfig: fallback aman ke signature jika ID tidak ditemukan', () => {
       const config = resolveThemeConfig('non_existent_theme_id', []);
       assert.equal(config.id, 'signature');
-      assert.equal(config.name, 'trawangan (Signature)');
+      assert.equal(config.name, 'cubitrade (Signature)');
     });
 
     test('renameUserTheme: memperbarui nama tema dan updatedAt', () => {

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { mobileViewport } from '../../utils/mobileViewport.svelte';
   import { onMount, onDestroy, untrack } from 'svelte';
   import {
     Plus,
@@ -1014,7 +1015,11 @@
       <span class="empty-icon"><Bell size={24} /></span>
       <span class="empty-title">Belum ada Price Alert</span>
       <p class="empty-sub">
-        Klik kanan pada grafik di harga mana pun untuk membuat alert instan, atau klik tombol <strong>+ Alert</strong> di atas.
+        {#if mobileViewport.isMobile}
+          Ketuk <strong>+ Alert</strong> di atas untuk memilih harga.
+        {:else}
+          Klik kanan pada grafik di harga mana pun untuk membuat alert instan, atau klik tombol <strong>+ Alert</strong> di atas.
+        {/if}
       </p>
     </div>
   {/if}

@@ -1,7 +1,7 @@
 [package]
 name = "tauri-app"
 version = "0.77.0"
-description = "A Tauri App"
+description = "cubitrade charting terminal (fork of trawangan)"
 authors = ["Kaleksanan Barqi Aji Massani"]
 license = "Apache-2.0"
 edition = "2021"
@@ -26,8 +26,6 @@ devtools = ["tauri/devtools"]
 tauri = { version = "2", features = [] }
 tauri-plugin-opener = "2"
 tauri-plugin-notification = "2"
-tauri-plugin-single-instance = "2"
-tauri-plugin-updater = "2"
 tauri-plugin-process = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
@@ -39,7 +37,6 @@ hex = "0.4"
 chrono = { version = "0.4", features = ["serde"] }
 dirs = "7.0"
 base64 = "0.22"
-rfd = "0.15"
 lzma-rs = "0.3"
 rmcp = { version = "3.16", default-features = false, features = ["server", "schemars", "transport-streamable-http-server"] }
 axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "json"] }
@@ -47,6 +44,12 @@ schemars = "1"
 tokio-util = "0.7"
 getrandom = "0.2"
 chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
+
+# Khusus desktop: iOS/Android tidak punya single-instance, updater mandiri, maupun dialog berkas rfd (ADR-0030)
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-single-instance = "2"
+tauri-plugin-updater = "2"
+rfd = "0.15"
 
 [target.'cfg(target_os = "linux")'.dependencies]
 webkit2gtk = { version = "2.0", features = ["v2_20"] }

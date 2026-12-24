@@ -1,0 +1,252 @@
+/* Adaptasi iPhone (ADR-0030). Seluruh aturan hanya aktif saat `html.is-mobile`. */
+html.is-mobile {
+  --m-tabbar-h: calc(51px + env(safe-area-inset-bottom));
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+html.is-mobile body {
+  position: fixed;
+  inset: 0;
+  overscroll-behavior: none;
+  -webkit-touch-callout: none;
+}
+html.is-mobile .app-layout {
+  height: 100dvh;
+  padding: 0;
+  gap: 0;
+}
+html.is-mobile .workspace-viewport {
+  gap: 0;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  box-sizing: border-box;
+}
+/* Safari memperbesar halaman bila font input di bawah 16px */
+html.is-mobile input:not([type='checkbox'], [type='radio'], [type='range'], [type='color']),
+html.is-mobile select,
+html.is-mobile textarea {
+  font-size: 16px !important;
+}
+html.is-mobile kbd,
+html.is-mobile .shortcut-hint,
+html.is-mobile .tool-shortcut-badge {
+  display: none !important;
+}
+
+/* Panel dock menjadi bottom sheet */
+.mobile-sheet-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  border: none;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+html.is-mobile .right-panel-resizer,
+html.is-mobile .side-panel-resizer {
+  display: none;
+}
+html.is-mobile .right-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--m-tabbar-h);
+  z-index: 1110;
+  width: auto !important;
+  height: min(68dvh, calc(100dvh - var(--m-tabbar-h) - env(safe-area-inset-top) - 24px));
+  border-radius: 16px 16px 0 0;
+  padding: 8px env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+
+/* Pine IDE menutupi area grafik tanpa mengubah ukuran kanvas WebGL */
+html.is-mobile .side-panel-container {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  width: 100% !important;
+}
+
+/* Bilah gambar: target sentuh lebih besar */
+html.is-mobile .drawing-toolbar {
+  width: 52px;
+  min-width: 52px;
+}
+html.is-mobile .drawing-toolbar.collapsed {
+  width: 0;
+  min-width: 0;
+}
+html.is-mobile .drawing-toolbar .tool-btn-wrapper,
+html.is-mobile .drawing-toolbar .tool-btn {
+  width: 40px;
+  height: 40px;
+}
+html.is-mobile .flyout-menu {
+  left: calc(56px + env(safe-area-inset-left));
+  top: calc(env(safe-area-inset-top) + 96px) !important;
+  width: min(280px, calc(100vw - 68px));
+  max-height: calc(100dvh - 96px - var(--m-tabbar-h) - env(safe-area-inset-top) - 12px);
+}
+html.is-mobile .flyout-tool-row {
+  min-height: 42px;
+}
+
+/* Modal menjadi layar penuh */
+html.is-mobile .modal-backdrop,
+html.is-mobile .settings-modal-backdrop {
+  padding: 0 !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  z-index: 1500;
+}
+html.is-mobile .modal-backdrop > *,
+html.is-mobile .settings-modal-backdrop > * {
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top) !important;
+  padding-bottom: env(safe-area-inset-bottom) !important;
+}
+html.is-mobile .modal-backdrop :is(.close-btn, .btn-close),
+html.is-mobile .settings-modal-backdrop .close-button {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+}
+html.is-mobile .settings-modal .modal-body {
+  flex-direction: column;
+}
+html.is-mobile .settings-modal .settings-nav {
+  width: 100%;
+  flex: 0 0 auto;
+  flex-direction: row;
+  overflow-x: auto;
+  scrollbar-width: none;
+  box-sizing: border-box;
+}
+html.is-mobile .settings-modal .settings-nav .nav-tab {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 42px;
+  white-space: nowrap;
+}
+
+/* Toast di atas tab bar */
+html.is-mobile :is(.broker-exec-toast, .mcp-mutation-toast) {
+  left: 12px;
+  right: 12px;
+  bottom: calc(var(--m-tabbar-h) + 12px);
+}
+
+/* Bilah mengambang desktop menutupi grafik di layar sempit */
+html.is-mobile :is(.favorites-bar, .range-preset-bar) {
+  display: none !important;
+}
+html.is-mobile .flyout-menu {
+  color: var(--text-main);
+}
+html.is-mobile .flyout-menu :is(.flyout-header-title, .flyout-item-label, .tool-name) {
+  color: var(--text-main);
+  font-size: 14px;
+}
+html.is-mobile .flyout-item-row {
+  min-height: 42px;
+}
+html.is-mobile .flyout-item-shortcut {
+  display: none;
+}
+html.is-mobile .drawing-toolbar .sub-arrow-btn {
+  width: 20px;
+  height: 20px;
+  background: transparent;
+}
+
+/* Pengaturan */
+html.is-mobile .settings-modal .modal-body {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+}
+html.is-mobile .settings-modal .setting-row {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+html.is-mobile .settings-modal .setting-info {
+  flex: 1 1 190px;
+  min-width: 0;
+}
+html.is-mobile .settings-modal :is(select, input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'])) {
+  max-width: 100%;
+}
+
+/* Katalog indikator: kategori menjadi baris geser di atas daftar */
+html.is-mobile .modal-window .modal-header {
+  height: auto;
+  min-height: 52px;
+}
+html.is-mobile .modal-window .modal-header .sub-text,
+html.is-mobile .modal-window .nav-section-title,
+html.is-mobile .modal-window .sidebar-spacer {
+  display: none;
+}
+html.is-mobile .modal-window .modal-body-layout {
+  flex-direction: column;
+}
+html.is-mobile .modal-window .sidebar-nav {
+  width: 100%;
+  box-sizing: border-box;
+  flex-direction: row;
+  align-items: center;
+  padding: 6px 10px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+html.is-mobile .modal-window .sidebar-nav > * {
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding-block: 0;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+html.is-mobile .modal-window .btn-new-script {
+  padding: 8px 12px;
+}
+html.is-mobile .modal-window .search-input {
+  padding-left: 34px;
+}
+
+/* Pine IDE */
+html.is-mobile .pine-tv-panel .tv-header {
+  height: auto;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+}
+html.is-mobile .pine-tv-panel .tv-header .header-left {
+  flex: 1 1 100%;
+}
+html.is-mobile .pine-tv-panel .tv-header .script-title-box {
+  flex: 1;
+  min-width: 0;
+}
+html.is-mobile .pine-tv-panel .tv-btn {
+  min-height: 36px;
+}
+html.is-mobile .modal-window .sidebar-nav > .nav-section-title {
+  display: none;
+}
+
+/* Watchlist: baris setinggi target sentuh */
+html.is-mobile .watchlist-row {
+  min-height: 44px;
+}
+html.is-mobile .watchlist-row .row-select-btn {
+  min-height: 44px;
+}

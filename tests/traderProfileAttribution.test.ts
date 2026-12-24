@@ -184,11 +184,11 @@ describe('Tiket #126: Trader Profile Settings & Personal Attribution Seam Suite'
       );
       assert.ok(handleOp, 'Social handle "@nakamoto" harus dirender pada canvas');
 
-      // Verifikasi branding bawaan 'trawangan' tidak ditampilkan saat username terisi
+      // Verifikasi branding bawaan 'cubitrade' tidak ditampilkan saat username terisi
       const brandOp = targetCanvas.operations.find(
-        (op) => op.method === 'fillText' && op.args[0] === 'trawangan'
+        (op) => op.method === 'fillText' && op.args[0] === 'cubitrade'
       );
-      assert.equal(brandOp, undefined, 'Branding teks "trawangan" tidak boleh muncul jika profil pengguna aktif');
+      assert.equal(brandOp, undefined, 'Branding teks "cubitrade" tidak boleh muncul jika profil pengguna aktif');
     });
 
     test('Fallback inisial avatar huruf pertama saat foto avatar belum diunggah', () => {
@@ -237,7 +237,7 @@ describe('Tiket #126: Trader Profile Settings & Personal Attribution Seam Suite'
       assert.ok(handleOp, 'Handle "@barqi" harus dirender');
     });
 
-    test('Fallback anggun ke branding bawaan "trawangan" saat username kosong', () => {
+    test('Fallback anggun ke branding bawaan "cubitrade" saat username kosong', () => {
       const sourceCanvas = createMockCanvas(800, 600);
       const targetCanvas = createMockCanvas(1, 1);
       const mockLogo = { name: 'app-logo' };
@@ -255,11 +255,11 @@ describe('Tiket #126: Trader Profile Settings & Personal Attribution Seam Suite'
 
       compositeSnapshot(sourceCanvas, options, targetCanvas);
 
-      // Teks brand 'trawangan' harus dirender
+      // Teks brand 'cubitrade' harus dirender
       const brandOp = targetCanvas.operations.find(
-        (op) => op.method === 'fillText' && op.args[0] === 'trawangan'
+        (op) => op.method === 'fillText' && op.args[0] === 'cubitrade'
       );
-      assert.ok(brandOp, 'Teks brand "trawangan" harus dirender jika username kosong');
+      assert.ok(brandOp, 'Teks brand "cubitrade" harus dirender jika username kosong');
 
       // Tidak ada inisial atau drawing avatar
       const initialOp = targetCanvas.operations.find(

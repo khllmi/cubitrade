@@ -335,14 +335,14 @@
         <p class="native-note">
           {activeTarget.kind === 'pending'
             ? $tr(
-                'Aturan iki langsung ke-arm nang EA MT5 & kesimpen nang disk. Begitu pending order kejemput, EA ngitung ulang 1R aktual & langsung njaga BEP/Trailing sanajan trawangan ditutup.',
-                'Aturan ini di-arm di EA MT5 & tersimpan ke disk. Begitu pending order kejemput, EA menghitung ulang 1R aktual dan langsung menjalankan BEP/Trailing meski trawangan ditutup.',
-                'Armed natively in MT5 EA & saved to disk. Once filled, EA recalculates live 1R and manages BEP/Trailing even if trawangan closes.'
+                'Aturan iki langsung ke-arm nang EA MT5 & kesimpen nang disk. Begitu pending order kejemput, EA ngitung ulang 1R aktual & langsung njaga BEP/Trailing sanajan cubitrade ditutup.',
+                'Aturan ini di-arm di EA MT5 & tersimpan ke disk. Begitu pending order kejemput, EA menghitung ulang 1R aktual dan langsung menjalankan BEP/Trailing meski cubitrade ditutup.',
+                'Armed natively in MT5 EA & saved to disk. Once filled, EA recalculates live 1R and manages BEP/Trailing even if cubitrade closes.'
               )
             : $tr(
-                'Otomasi mlaku langsung nang EA MT5 & kesimpen nang disk (MQL5/Files/trawangan_protections.csv), dadi tetep aman sanajan trawangan ditutup.',
-                'Aturan ini berjalan langsung di dalam EA MT5 & tersimpan ke disk sehingga tetap aktif meski aplikasi trawangan ditutup atau MT5 di-restart.',
-                'Rules run natively inside the MT5 EA and persist to disk so they stay active even if trawangan closes.'
+                'Otomasi mlaku langsung nang EA MT5 & kesimpen nang disk (MQL5/Files/trawangan_protections.csv), dadi tetep aman sanajan cubitrade ditutup.',
+                'Aturan ini berjalan langsung di dalam EA MT5 & tersimpan ke disk sehingga tetap aktif meski aplikasi cubitrade ditutup atau MT5 di-restart.',
+                'Rules run natively inside the MT5 EA and persist to disk so they stay active even if cubitrade closes.'
               )}
         </p>
 

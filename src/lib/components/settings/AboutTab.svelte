@@ -88,18 +88,17 @@
   <!-- Hero Brand Showcase Card -->
   <div class="about-hero-card">
     <div class="about-logo-frame">
-      <img src="/logo-icon.svg" alt="trawangan logo" class="about-logo-img" />
+      <img src="/logo-icon.svg" alt="cubitrade logo" class="about-logo-img" />
     </div>
     <div class="about-hero-details">
       <div class="about-title-row">
-        <h3 class="about-app-name">trawangan</h3>
+        <h3 class="about-app-name">cubitrade</h3>
         <span class="about-version-badge mono-nums">v{updateState.currentVersion} · {$tr('Stabil Pol', 'Stabil', 'Stable')}</span>
         {#if envLabel}
           <span class="about-env-badge mono-nums" title={$tr('Paket sistem sing kedeteksi', 'Lingkungan paket terdeteksi', 'Detected package environment')}>{envLabel}</span>
         {/if}
       </div>
       <div class="about-javanese-tagline">
-        <span class="javanese-script">ꦠꦿꦮꦔꦤ꧀</span>
         <span class="tagline-separator">·</span>
         <span class="tagline-text">{$t('about.tagline')}</span>
       </div>
@@ -113,7 +112,7 @@
           type="button"
           class="btn-coffee-saweria"
           onclick={() => openExternalUrl('https://saweria.co/arthex1204')}
-          title={$tr('Traktir kopi dev trawangan nang Saweria rek!', 'Dukung pengembangan trawangan di Saweria', 'Support trawangan development on Saweria')}
+          title={$tr('Traktir kopi dev trawangan (proyek asal) nang Saweria rek!', 'Dukung pengembang asli trawangan di Saweria', 'Support the original trawangan developer on Saweria')}
         >
           <Coffee size={14} class="saweria-coffee-icon" />
           <span>{$tr('Tukokno Kopi Cak (Saweria)', 'Belikan Saya Kopi (Saweria)', 'Buy Me a Coffee (Saweria)')}</span>
@@ -434,9 +433,9 @@
       </h4>
       <p class="ledger-subtitle">
         {$tr(
-          'trawangan dibangun ing ndhuwur ekosistem open-source lan aset publik iki. Klik kartu gawe mbukak proyek asline.',
-          'trawangan dibangun di atas ekosistem open-source dan aset publik berikut. Klik kartu untuk membuka repositori aslinya.',
-          'trawangan is built upon these open-source engines, libraries, and public assets. Click any card to visit its upstream project.'
+          'cubitrade dibangun ing ndhuwur ekosistem open-source lan aset publik iki. Klik kartu gawe mbukak proyek asline.',
+          'cubitrade dibangun di atas ekosistem open-source dan aset publik berikut. Klik kartu untuk membuka repositori aslinya.',
+          'cubitrade is built upon these open-source engines, libraries, and public assets. Click any card to visit its upstream project.'
         )}
       </p>
     </div>
@@ -549,7 +548,7 @@
 
   <!-- Meta Footer -->
   <div class="about-footer-meta">
-    <p>{$tr('trawangan · Digawe tenanan gawe arek-arek trader teknikal & analis mandiri sing wegah dipalak langganan.', 'trawangan · Dibuat dengan dedikasi untuk trader teknikal & analis independen.', 'trawangan · Crafted with dedication for independent technical traders & analysts.')}</p>
+    <p>{$tr('cubitrade · Digawe tenanan gawe arek-arek trader teknikal & analis mandiri sing wegah dipalak langganan.', 'cubitrade · Dibuat dengan dedikasi untuk trader teknikal & analis independen.', 'cubitrade · Crafted with dedication for independent technical traders & analysts.')}</p>
     <p class="meta-copyright">Copyright © 2026 Kaleksanan Barqi Aji Massani (@KaleksananBarqi / @arthex1204). Licensed under Apache-2.0 with Mandatory Attribution NOTICE.</p>
   </div>
 </div>

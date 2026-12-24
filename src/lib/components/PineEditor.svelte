@@ -71,7 +71,7 @@
   let {
     isOpen,
     initialCode = '',
-    initialTitle = 'Trawangan_Alpha_v6.pine',
+    initialTitle = 'Cubitrade_Alpha_v6.pine',
     activeSymbol = 'BTCUSDT',
     activeTimeframe = '15m',
     providerId = 'binance',
@@ -87,7 +87,7 @@
   let editorView: EditorView | null = null;
 
   let currentScriptId = $state<string | null>(null);
-  let scriptTitle = $state(initialTitle || 'Trawangan_Alpha_v6.pine');
+  let scriptTitle = $state(initialTitle || 'Cubitrade_Alpha_v6.pine');
   let saveFeedback = $state(false);
   let isReadOnly = $state(false);
   let stashedActiveScript = $state<{
@@ -134,7 +134,7 @@
   let unsubPineWarning: (() => void) | null = null;
 
   const DEFAULT_BOILERPLATE = `//@version=6
-strategy("Trawangan_Alpha_v6", overlay=true, margin_long=100, margin_short=100)
+strategy("Cubitrade_Alpha_v6", overlay=true, margin_long=100, margin_short=100)
 
 // Parameter input
 fastLength = input.int(14, "Fast EMA Length")

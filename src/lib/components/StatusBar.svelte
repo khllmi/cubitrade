@@ -248,7 +248,7 @@
     <button
       type="button"
       class="coffee-btn"
-      use:tooltip={{ label: $tr('Traktir kopi dev trawangan di Saweria', 'Dukung pengembang di Saweria', 'Support development on Saweria'), placement: 'top' }}
+      use:tooltip={{ label: $tr('Traktir kopi dev trawangan (proyek asal) di Saweria', 'Dukung pengembang di Saweria', 'Support development on Saweria'), placement: 'top' }}
       onclick={() => openExternalUrl('https://saweria.co/arthex1204')}
     >
       <Coffee size={11} class="coffee-icon" />

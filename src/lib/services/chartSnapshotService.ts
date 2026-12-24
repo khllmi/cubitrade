@@ -3,6 +3,7 @@
  * Membangun komposit kanvas 2D lokal murni dengan Branded Snapshot Frame dan Attribution Bar.
  */
 
+import { dataUrlToBlob, isIosDevice, shareFile } from '../utils/mobilePlatform';
 import { formatPriceLabel, type PriceScaleBadge } from './priceScaleLabelService';
 import { getTimezoneShortCode } from './worldClockService';
 import { THEME_PRESETS, type ThemeConfig } from '../constants/themes';
@@ -1239,8 +1240,8 @@ function drawMobileAttributionBar(
   ctx.font = `800 ${Math.round(13 * scale)}px "Plus Jakarta Sans", -apple-system, sans-serif`;
   ctx.fillStyle = attrColors.textPrimary;
   ctx.textAlign = 'left';
-  ctx.fillText('trawangan', brandX, row1Y);
-  const brandW = ctx.measureText ? ctx.measureText('trawangan').width : 68 * scale;
+  ctx.fillText('cubitrade', brandX, row1Y);
+  const brandW = ctx.measureText ? ctx.measureText('cubitrade').width : 68 * scale;
 
   // Sisi kanan baris 1: Simbol · TF (dan Harga Terakhir bila aktif)
   const right1MaxW = Math.max(80 * scale, rightEdge - (brandX + brandW + Math.round(12 * scale)));
@@ -1338,7 +1339,7 @@ function drawMobileAttributionBar(
     const safeIdentity = truncateCanvasText(ctx, identityLabel, maxIdentityW, 6.2 * scale);
     ctx.fillText(safeIdentity, left2X, row2Y);
   } else {
-    const providerLabel = `${meta.providerId.toUpperCase()} · kaleksananbarqi.github.io/trawangan`;
+    const providerLabel = `${meta.providerId.toUpperCase()} · khllmi.github.io/cubitrade`;
     const maxFallbackW = Math.max(40 * scale, row2RightStartX - left2X);
     ctx.font = `400 ${Math.round(10.5 * scale)}px "JetBrains Mono", monospace, sans-serif`;
     ctx.fillStyle = attrColors.textUrl;
@@ -1683,7 +1684,7 @@ export function compositeSnapshot(
   const centerY = dim.attributionY + dim.attributionHeight / 2;
   const paddingX = dim.chartX;
 
-  // SISI KIRI: Logo Resmi Citra, Brand 'trawangan', & Badge Instrumen
+  // SISI KIRI: Logo Resmi Citra, Brand 'cubitrade', & Badge Instrumen
   ctx.save();
   ctx.textBaseline = 'middle';
 
@@ -1792,13 +1793,13 @@ export function compositeSnapshot(
     ctx.fillText('·', currentX, centerY);
     currentX += Math.round(12 * scale);
   } else {
-    // 3b-alt. Teks Brand 'trawangan' Bawaan
+    // 3b-alt. Teks Brand 'cubitrade' Bawaan
     ctx.font = `bold ${Math.round(15 * scale)}px "Plus Jakarta Sans", -apple-system, sans-serif`;
     ctx.fillStyle = attrColors.textPrimary;
     ctx.textAlign = 'left';
-    ctx.fillText('trawangan', currentX, centerY);
+    ctx.fillText('cubitrade', currentX, centerY);
 
-    const brandWidth = ctx.measureText ? ctx.measureText('trawangan').width : 70 * scale;
+    const brandWidth = ctx.measureText ? ctx.measureText('cubitrade').width : 70 * scale;
     currentX += brandWidth + Math.round(12 * scale);
 
     // 3c. Pemisah Titik Redup
@@ -1835,7 +1836,7 @@ export function compositeSnapshot(
 
   // 3e. URL Terminal Website
   if (options.includeBrandUrl !== false) {
-    const brandUrl = 'kaleksananbarqi.github.io/trawangan';
+    const brandUrl = 'khllmi.github.io/cubitrade';
     ctx.font = `400 ${Math.round(11 * scale)}px "JetBrains Mono", monospace, sans-serif`;
     ctx.fillStyle = attrColors.textUrl;
     ctx.fillText(brandUrl, rightX, centerY);
@@ -2118,6 +2119,13 @@ export async function saveSnapshotToFile(
   filename: string,
   customDirectory?: string
 ): Promise<SaveSnapshotResult> {
+  // iPhone/iPad: Share Sheet memberi pilihan Simpan ke Foto, Files, atau kirim langsung
+  if (isIosDevice()) {
+    const url = typeof canvasOrDataUrl === 'string' ? canvasOrDataUrl : canvasOrDataUrl.toDataURL('image/png');
+    const outcome = await shareFile(dataUrlToBlob(url), filename);
+    if (outcome !== 'unavailable') return { success: true, filePath: filename, isFallback: true };
+  }
+
   // Jika berjalan di lingkungan desktop Tauri, gunakan Tauri IPC native untuk menyimpan ke folder tujuan
   if (isTauriEnvironment()) {
     try {

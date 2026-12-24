@@ -322,7 +322,7 @@ test('Mobile Share Mode: Auto-Crop, Kompositor Portrait, Mode Ringkas 9:16, dan 
       assert.strictEqual(result.height, 1920);
 
       const texts = result.getTextsDrawn();
-      assert.ok(texts.includes('trawangan'), `Logo teks 'trawangan' harus tergambar pada tema ${preset.id}`);
+      assert.ok(texts.includes('cubitrade'), `Logo teks 'cubitrade' harus tergambar pada tema ${preset.id}`);
       assert.ok(texts.some((txt: string) => txt.includes('BTCUSDT')), 'Simbol instrumen harus muncul di baris 1 attribution');
       assert.ok(texts.some((txt: string) => txt.includes('Arthex')), 'Profil trader harus muncul di baris 2 attribution');
 

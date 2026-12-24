@@ -3,9 +3,25 @@ import { sveltekit } from "@sveltejs/kit/vite";
 import process from "node:process";
 const host = process.env.TAURI_DEV_HOST;
 
+const basePath = process.env.BASE_PATH || "";
+
+/** Menambahkan prefix sub-path (mis. /cubitrade di GitHub Pages) pada path aset absolut di kode sumber. */
+function prefixStaticAssets() {
+  const pattern = /(["'`])\/((?:static\/)?(?:icons\/|logo[-.\w]*\.(?:png|svg)|no background\.(?:png|svg)|banner\.png))/g;
+  return {
+    name: "prefix-static-assets",
+    enforce: "pre",
+    /** @param {string} code @param {string} id */
+    transform(code, id) {
+      if (!basePath || !/\/src\//.test(id) || id.includes("node_modules") || !/\.(svelte|ts)$/.test(id)) return null;
+      return { code: code.replace(pattern, `$1${basePath}/$2`), map: null };
+    },
+  };
+}
+
 // https://vite.dev/config/
 export default defineConfig(() => ({
-  plugins: [sveltekit()],
+  plugins: [prefixStaticAssets(), sveltekit()],
 
   build: {
     rollupOptions: {

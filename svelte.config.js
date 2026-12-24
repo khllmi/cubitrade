@@ -9,6 +9,10 @@ import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 const config = {
   preprocess: vitePreprocess(),
   kit: {
+    // Diisi saat build PWA untuk GitHub Pages (mis. BASE_PATH=/cubitrade); kosong untuk Tauri
+    paths: { base: process.env.BASE_PATH || "" },
+    // Service worker didaftarkan manual di +layout.svelte agar tidak aktif di shell Tauri
+    serviceWorker: { register: false },
     adapter: adapter({
       fallback: "index.html",
     }),

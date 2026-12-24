@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "cubitrade",
+  "short_name": "cubitrade",
+  "description": "Terminal grafik kripto dan multi-aset tanpa paywall. Berbasis trawangan.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0F0F0F",
+  "theme_color": "#0F0F0F",
+  "icons": [
+    { "src": "icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/app-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

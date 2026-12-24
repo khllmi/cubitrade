@@ -1,4 +1,5 @@
 import type { Candle } from '../types/market';
+import { isIosDevice, shareFile } from '../utils/mobilePlatform';
 import type { SaveSnapshotResult } from './chartSnapshotService';
 import { isTauriEnvironment } from '../utils/tauriEnv';
 
@@ -64,7 +65,7 @@ export function buildCsvFilename(symbol: string, timeframe: string, providerId?:
   const cleanProv = providerId ? sanitize(providerId) : '';
   const dateStamp = new Date().toISOString().slice(0, 10);
 
-  const parts = ['trawangan', cleanProv, cleanSym, cleanTf, dateStamp].filter(Boolean);
+  const parts = ['cubitrade', cleanProv, cleanSym, cleanTf, dateStamp].filter(Boolean);
   return `${parts.join('_')}.csv`;
 }
 
@@ -76,6 +77,11 @@ export async function saveCsvToFile(
   filename: string,
   customDirectory?: string
 ): Promise<SaveSnapshotResult> {
+  if (isIosDevice()) {
+    const outcome = await shareFile(new Blob([csvContent], { type: 'text/csv' }), filename);
+    if (outcome !== 'unavailable') return { success: true, filePath: filename, isFallback: true };
+  }
+
   if (isTauriEnvironment()) {
     try {
       const { invoke } = await import('@tauri-apps/api/core');

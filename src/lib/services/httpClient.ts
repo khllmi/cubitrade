@@ -86,7 +86,8 @@ export async function universalFetch(
   }
 
   // Fallback ke global fetch (Node.js test environment, browser biasa, atau permintaan non-GET pada Tauri)
-  const defaultHeaders: Record<string, string> = {
+  // Header User-Agent hanya untuk Node.js: Safari benar-benar mengirim nilai kustom ini sehingga memicu preflight CORS yang ditolak bursa
+  const defaultHeaders: Record<string, string> = typeof document !== 'undefined' ? {} : {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
   };
 

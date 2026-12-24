@@ -158,7 +158,7 @@ describe('DiagnosticLogService', () => {
     assert.ok(sentEntries[0].message.includes('Simulasi crash modal proteksi'));
 
     const bundle = svc.buildDiagnosticBundle();
-    assert.ok(bundle.includes('=== trawangan diagnostic bundle ==='));
+    assert.ok(bundle.includes('=== cubitrade diagnostic bundle ==='));
     assert.ok(bundle.includes('Simulasi crash modal proteksi'));
     assert.ok(bundle.includes('button.prot-badge-btn'));
   });

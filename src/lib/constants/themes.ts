@@ -131,7 +131,7 @@ function createBuiltInPreset(seed: BuiltInThemeSeed): ThemeConfig {
 export const THEME_PRESETS: Record<ThemePresetId, ThemeConfig> = {
   signature: {
     id: 'signature',
-    name: 'trawangan (Signature)',
+    name: 'cubitrade (Signature)',
     badge: 'DEFAULT',
     mode: 'dark',
     description: 'Cyber-Monochrome: Ultra Dark #0F0F0F, Pure White Bull & Hot Pink Bear',

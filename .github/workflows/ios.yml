@@ -1,0 +1,47 @@
+name: IPA iPhone (tanpa tanda tangan)
+
+on:
+  push:
+    tags: ['ios-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ipa:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: npm ci
+      - name: Siapkan proyek Xcode
+        run: |
+          npm run tauri -- ios init --ci
+          npm run tauri -- icon static/icons/app-1024.png
+      - name: Build IPA
+        run: npm run tauri -- ios build --ci --no-sign --target aarch64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cubitrade-ipa
+          path: src-tauri/gen/apple/build/**/*.ipa
+          if-no-files-found: error
+      - name: Lampirkan ke Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          ipa="$(find src-tauri/gen/apple/build -name '*.ipa' | head -n 1)"
+          gh release create "$TAG" "$ipa" --prerelease --title "cubitrade iPhone $TAG" \
+            --notes "IPA belum ditandatangani Apple. Pasang lewat AltStore atau Sideloadly. Based on trawangan (https://github.com/KaleksananBarqi/trawangan), Created by Kaleksanan Barqi Aji Massani."

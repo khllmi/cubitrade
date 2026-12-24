@@ -266,7 +266,7 @@ test('Ticket 3 (#95): Interactive Snapshot Preview Modal, Multi-Chart Scope, & A
     assert.ok(comp1);
     const calls1 = targetCanvas.getDrawCalls();
     // Memastikan teks brand dan instrumen digambar
-    assert.ok(calls1.some((c: string) => c.includes('fillText(trawangan)')));
+    assert.ok(calls1.some((c: string) => c.includes('fillText(cubitrade)')));
     assert.ok(calls1.some((c: string) => c.includes('fillText(ETHUSDT · 1h · BINANCE)')));
     // Karena includePrice = false, teks harga tidak boleh digambar
     assert.strictEqual(calls1.some((c: string) => c.includes('fillText(3,200.50)')), false);

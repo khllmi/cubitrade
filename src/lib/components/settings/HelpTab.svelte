@@ -252,7 +252,7 @@
         <p class="guide-card-body">
           {$tr(
             "Gonta-ganti sumber data live antarane Binance, Indodax IDR, Bitunix Futures, Hyperliquid, lan Coinbase nang tab Data Feed Pasar. Kabeh koin spot, perpetual .P, saham IDX, lan XAUUSD langsung jalan mulus!",
-            "Ganti penyedia feed live antara Binance Futures dan Bitunix Futures di tab Data Feed. trawangan Terminal mendukung format koin perpetual standar dan simbol .P secara mulus.",
+            "Ganti penyedia feed live antara Binance Futures dan Bitunix Futures di tab Data Feed. cubitrade Terminal mendukung format koin perpetual standar dan simbol .P secara mulus.",
             "Switch live market feeds across Binance, Indodax IDR, Bitunix Futures, Hyperliquid, and Coinbase in the Data Feed tab with seamless .P perpetual symbol support.",
           )}
         </p>

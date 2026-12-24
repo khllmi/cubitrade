@@ -650,7 +650,7 @@ export class DiagnosticLogService {
   public buildDiagnosticBundle(limit = 40): string {
     const ctx = this.getEffectiveContext();
     const lines: string[] = [
-      '=== trawangan diagnostic bundle ===',
+      '=== cubitrade diagnostic bundle ===',
       `Generated: ${new Date().toISOString()}`,
       `App Version: ${ctx?.appVersion ?? this.deps.appVersion}`,
       `Environment: ${this.deps.isTauriFn() ? 'Tauri Desktop' : 'Web Browser'}`,

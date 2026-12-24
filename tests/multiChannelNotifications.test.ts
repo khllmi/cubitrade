@@ -50,7 +50,7 @@ describe('Multi-Channel Alert Notification Suite (Desktop, Telegram, Discord)', 
     assert.ok(priceHtml.includes('$95,000.00'));
     assert.ok(priceHtml.includes('$95,120.50'));
     assert.ok(priceHtml.includes('Breakout &lt;H4&gt; &amp; Reclaim'));
-    assert.ok(priceHtml.includes('<i>trawangan</i>'));
+    assert.ok(priceHtml.includes('<i>cubitrade</i>'));
 
     const pineHtml = formatTelegramAlertHtml({
       kind: 'pine',
@@ -63,10 +63,10 @@ describe('Multi-Channel Alert Notification Suite (Desktop, Telegram, Discord)', 
     assert.ok(pineHtml.includes('<b>🔔 Pine Alert: ETHUSDT</b>'));
     assert.ok(pineHtml.includes('SuperTrend &lt;Pro&gt;'));
     assert.ok(pineHtml.includes('Buy Signal &amp; Confirmation'));
-    assert.ok(pineHtml.includes('<i>trawangan</i>'));
+    assert.ok(pineHtml.includes('<i>cubitrade</i>'));
   });
 
-  test('3. Format Discord Rich Embed menggunakan warna dinamis dan footer "trawangan"', () => {
+  test('3. Format Discord Rich Embed menggunakan warna dinamis dan footer "cubitrade"', () => {
     const bullPayload: any = buildDiscordAlertEmbed({
       kind: 'price',
       symbol: 'BTCUSDT',
@@ -77,9 +77,9 @@ describe('Multi-Channel Alert Notification Suite (Desktop, Telegram, Discord)', 
       timestamp: 1731660000000,
     });
 
-    assert.equal(bullPayload.username, 'trawangan');
+    assert.equal(bullPayload.username, 'cubitrade');
     assert.equal(bullPayload.embeds[0].color, 0x00f090);
-    assert.equal(bullPayload.embeds[0].footer.text, 'trawangan');
+    assert.equal(bullPayload.embeds[0].footer.text, 'cubitrade');
     assert.ok(bullPayload.embeds[0].fields.some((f: any) => f.name === 'Catatan' && f.value === 'Long Entry'));
 
     const bearPayload: any = buildDiscordAlertEmbed({
@@ -100,7 +100,7 @@ describe('Multi-Channel Alert Notification Suite (Desktop, Telegram, Discord)', 
       timestamp: 1731660000000,
     });
     assert.equal(pinePayload.embeds[0].color, 0x38bdf8);
-    assert.equal(pinePayload.embeds[0].footer.text, 'trawangan');
+    assert.equal(pinePayload.embeds[0].footer.text, 'cubitrade');
   });
 
   test('4. sendTelegramNotification & sendDiscordWebhookNotification menangani sukses dan error HTTP', async () => {

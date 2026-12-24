@@ -5,6 +5,14 @@ Format penulisan mengacu pada standar [Keep a Changelog](https://keepachangelog.
 
 ---
 
+## [Unreleased]
+
+### 🚀 Ditambahkan (Added)
+- **Versi iPhone (cubitrade):** shell sentuh dengan navigasi bawah, PWA yang bisa dipasang dari Safari, dan build IPA lewat GitHub Actions.
+
+### 🔄 Diubah (Changed)
+- Nama, logo, dan identitas aplikasi menjadi **cubitrade**, turunan dari trawangan.
+
 ## [0.77.0] - 2026-12-23
 
 ### 🚀 Ditambahkan (Added)

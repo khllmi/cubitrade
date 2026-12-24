@@ -65,8 +65,11 @@ pub fn get_bridge_status(state: State<'_, BridgeState>) -> BridgeStatus {
 
 pub fn focus_main_window(app: &AppHandle) {
     if let Some(main_win) = app.get_webview_window("main") {
-        let _ = main_win.unminimize();
-        let _ = main_win.show();
+        #[cfg(desktop)]
+        {
+            let _ = main_win.unminimize();
+            let _ = main_win.show();
+        }
         let _ = main_win.set_focus();
     }
 }

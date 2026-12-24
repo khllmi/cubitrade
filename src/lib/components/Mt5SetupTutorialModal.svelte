@@ -213,9 +213,9 @@
                     </p>
                     <p class="wine-tip">
                       {$tr(
-                        'Catatan Linux/Wine: http://127.0.0.1 tetep nyambung langsung antar aplikasi native Linux trawangan karo MT5 nang Wine tanpa setting tambahan!',
-                        'Catatan Linux/Wine: Loopback http://127.0.0.1 terhubung langsung antara trawangan native Linux dan MT5 di dalam Wine tanpa konfigurasi port forwarding tambahan.',
-                        'Linux/Wine note: Loopback http://127.0.0.1 bridges directly between native Linux trawangan and MT5 running inside Wine.'
+                        'Catatan Linux/Wine: http://127.0.0.1 tetep nyambung langsung antar aplikasi native Linux cubitrade karo MT5 nang Wine tanpa setting tambahan!',
+                        'Catatan Linux/Wine: Loopback http://127.0.0.1 terhubung langsung antara cubitrade native Linux dan MT5 di dalam Wine tanpa konfigurasi port forwarding tambahan.',
+                        'Linux/Wine note: Loopback http://127.0.0.1 bridges directly between native Linux cubitrade and MT5 running inside Wine.'
                       )}
                     </p>
                   </div>
@@ -301,8 +301,8 @@
                 <h4>{$tr('Sinkronisasi Simbol MarketWatch Otomatis', 'Sinkronisasi Otomatis Simbol MarketWatch MT5', 'Automatic MT5 MarketWatch Symbol Sync')}</h4>
                 <p>
                   {$tr(
-                    'Sakwise EA mlaku, EA otomatis ngirim kabeh daftar simbol sing mbok tampilno nang jendela MarketWatch MT5 (Ctrl+M) saben 20 detik menyang trawangan. Nek simbol broker favoritmu durung ketok, klik kanan nang MarketWatch MT5 -> Show All utawa tambahno simbol kasebut nang MT5.',
-                    'Begitu EA aktif, daftar simbol di jendela MarketWatch MT5 (Ctrl+M) otomatis disinkronkan ke trawangan setiap 20 detik. Jika pair broker belum muncul, tampilkan simbol tersebut di MarketWatch MT5 (klik kanan -> Show All).',
+                    'Sakwise EA mlaku, EA otomatis ngirim kabeh daftar simbol sing mbok tampilno nang jendela MarketWatch MT5 (Ctrl+M) saben 20 detik menyang cubitrade. Nek simbol broker favoritmu durung ketok, klik kanan nang MarketWatch MT5 -> Show All utawa tambahno simbol kasebut nang MT5.',
+                    'Begitu EA aktif, daftar simbol di jendela MarketWatch MT5 (Ctrl+M) otomatis disinkronkan ke cubitrade setiap 20 detik. Jika pair broker belum muncul, tampilkan simbol tersebut di MarketWatch MT5 (klik kanan -> Show All).',
                     'Once the EA is active, all symbols visible in your MT5 MarketWatch (Ctrl+M) sync automatically every 20 seconds. If a broker symbol is missing, show it in MT5 MarketWatch first.'
                   )}
                 </p>
@@ -315,9 +315,9 @@
                 <h4>{$tr('Cara Nggolek & Mbukak Chart MT5 nganggo Ctrl+K (MT5:)', 'Cara Mencari & Membuka Chart MT5 lewat Ctrl+K (MT5:)', 'How to Search & Chart MT5 Symbols with Ctrl+K (MT5:)')}</h4>
                 <p>
                   {$tr(
-                    'Pencet Ctrl+K nang trawangan terus ketik awalan MT5: utawa pilih filter bursa MT5. Sufiks khusus broker (koyok huruf cilik "m", "c", ".raw", ".pro") dijaga persis opo anane!',
-                    'Tekan Ctrl+K di trawangan lalu ketik prefix MT5: (atau klik chip filter Bursa: MT5). Huruf besar/kecil sufiks broker seperti "m", "c", atau ".raw" dipertahankan secara utuh.',
-                    'Press Ctrl+K in trawangan and type the MT5: prefix (or select the MT5 exchange chip). Broker suffixes such as lowercase "m", "c", or ".raw" preserve their exact casing.'
+                    'Pencet Ctrl+K nang cubitrade terus ketik awalan MT5: utawa pilih filter bursa MT5. Sufiks khusus broker (koyok huruf cilik "m", "c", ".raw", ".pro") dijaga persis opo anane!',
+                    'Tekan Ctrl+K di cubitrade lalu ketik prefix MT5: (atau klik chip filter Bursa: MT5). Huruf besar/kecil sufiks broker seperti "m", "c", atau ".raw" dipertahankan secara utuh.',
+                    'Press Ctrl+K in cubitrade and type the MT5: prefix (or select the MT5 exchange chip). Broker suffixes such as lowercase "m", "c", or ".raw" preserve their exact casing.'
                   )}
                 </p>
                 <div class="example-row">
@@ -338,8 +338,8 @@
                 <h4>{$tr('Data Historis CopyRates, Live Tick & Tab Order Terpisah', 'Data Historis CopyRates, Live Tick & Tab Order Terpisah (ADR-0031)', 'Historical CopyRates, Live Ticks & Decoupled Order Ticket')}</h4>
                 <p>
                   {$tr(
-                    'Pas koen mbukak simbol MT5: nang chart, trawangan njaluk lilin historis langsung teko broker-mu liwat CopyRates lan langganan tick real-time (SymbolInfoTick) ben rega chart podo persis karo terminal MT5-mu. Eksekusi order (Market, Limit, Stop, Close Parsial, Modify SL/TP) tetep Opt-In lan terpisah total teko Trade Plan.',
-                    'Saat membuka simbol MT5: di grafik, trawangan mengambil bar historis via CopyRates dan menerima aliran tick real-time (SymbolInfoTick) sehingga harga grafik identik dengan terminal MT5 Anda. Eksekusi order tetap Opt-In dan terpisah mutlak dari Trade Plan.',
+                    'Pas koen mbukak simbol MT5: nang chart, cubitrade njaluk lilin historis langsung teko broker-mu liwat CopyRates lan langganan tick real-time (SymbolInfoTick) ben rega chart podo persis karo terminal MT5-mu. Eksekusi order (Market, Limit, Stop, Close Parsial, Modify SL/TP) tetep Opt-In lan terpisah total teko Trade Plan.',
+                    'Saat membuka simbol MT5: di grafik, cubitrade mengambil bar historis via CopyRates dan menerima aliran tick real-time (SymbolInfoTick) sehingga harga grafik identik dengan terminal MT5 Anda. Eksekusi order tetap Opt-In dan terpisah mutlak dari Trade Plan.',
                     'Opening an MT5: symbol fetches historical bars via CopyRates and streams real-time SymbolInfoTick updates so chart prices match your broker terminal exactly. Order execution remains opt-in and strictly decoupled from Trade Plans.'
                   )}
                 </p>
@@ -441,9 +441,9 @@
                 <strong>Token Mismatch ({$tr('Token Gak Podo', 'Token Tidak Cocok', 'Token Mismatch')})</strong>
                 <p>
                   {$tr(
-                    'Nilai InpSecretToken nang jero pengaturan EA MT5 kudu persis podo karo kolom Local Security Token nang Setelan Broker trawangan (saiki:',
-                    'Nilai parameter InpSecretToken pada EA di MT5 harus sama persis huruf besar/kecilnya dengan Local Security Token di trawangan (saat ini:',
-                    'The InpSecretToken input in your MT5 EA must match the Local Security Token in trawangan Settings character-for-character (current:'
+                    'Nilai InpSecretToken nang jero pengaturan EA MT5 kudu persis podo karo kolom Local Security Token nang Setelan Broker cubitrade (saiki:',
+                    'Nilai parameter InpSecretToken pada EA di MT5 harus sama persis huruf besar/kecilnya dengan Local Security Token di cubitrade (saat ini:',
+                    'The InpSecretToken input in your MT5 EA must match the Local Security Token in cubitrade Settings character-for-character (current:'
                   )}
                   <code class="inline-code mono-nums">{effectiveToken}</code>).
                 </p>
