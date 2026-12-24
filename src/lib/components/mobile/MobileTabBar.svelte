@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { Bell, CandlestickChart, Ellipsis, List, Target } from '@lucide/svelte';
+  import { Bell, ChartCandlestick, List, Menu, Target } from '@lucide/svelte';
   import { tr } from '../../i18n';
 
-  type MobileTab = 'chart' | 'watchlist' | 'alerts' | 'plan' | 'more';
+  type MobileTab = 'chart' | 'watchlist' | 'alerts' | 'plan' | 'menu';
 
   interface Props {
     activeTab: string;
@@ -13,13 +13,13 @@
   let { activeTab, activeAlertsCount = 0, onSelect }: Props = $props();
 
   const items = $derived([
-    { id: 'chart' as const, icon: CandlestickChart, label: $tr('Chart', 'Grafik', 'Chart') },
     { id: 'watchlist' as const, icon: List, label: 'Watchlist' },
+    { id: 'chart' as const, icon: ChartCandlestick, label: $tr('Chart', 'Grafik', 'Chart') },
     { id: 'alerts' as const, icon: Bell, label: 'Alert' },
     { id: 'plan' as const, icon: Target, label: 'Plan' },
-    { id: 'more' as const, icon: Ellipsis, label: $tr('Liyane', 'Lainnya', 'More') },
+    { id: 'menu' as const, icon: Menu, label: 'Menu' },
   ]);
-  const highlighted = $derived(items.some((i) => i.id === activeTab) ? activeTab : 'more');
+  const highlighted = $derived(items.some((i) => i.id === activeTab) ? activeTab : ['objects', 'datawindow'].includes(activeTab) ? 'chart' : 'menu');
 </script>
 
 <nav class="m-tabs" aria-label="Navigasi utama">
@@ -31,8 +31,8 @@
       aria-current={highlighted === item.id ? 'page' : undefined}
       onclick={() => onSelect(item.id)}
     >
-      <Icon size={22} />
-      <span>{item.label}</span>
+      <span class="tile"><Icon size={21} /></span>
+      <span class="label">{item.label}</span>
       {#if item.id === 'alerts' && activeAlertsCount > 0}
         <span class="m-badge mono-nums">{activeAlertsCount}</span>
       {/if}
@@ -47,7 +47,6 @@
     flex-shrink: 0;
     display: flex;
     background: var(--bg-container);
-    border-top: 1px solid var(--border-subtle);
     padding: 0 env(safe-area-inset-right) var(--m-safe-bottom, 0px) env(safe-area-inset-left);
   }
   button {
@@ -68,7 +67,18 @@
     cursor: pointer;
   }
   button.active {
-    color: var(--brand-primary);
+    color: var(--text-main);
+  }
+  .tile {
+    width: 44px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+  }
+  button.active .tile {
+    background: var(--brand-primary);
+    color: var(--on-brand-primary);
   }
   .m-badge {
     position: absolute;
@@ -81,12 +91,5 @@
     color: var(--on-bear-color, #0f0f0f);
     font-size: 10px;
     line-height: 14px;
-  }
-  @media (max-height: 500px) {
-    button {
-      height: 38px;
-      flex-direction: row;
-      gap: 6px;
-    }
   }
 </style>

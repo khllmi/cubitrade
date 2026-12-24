@@ -4,7 +4,7 @@
 Diterima, 25 Desember 2026. Mewujudkan sebagian ADR-0030.
 
 ## Keputusan
-1. **Satu basis kode, dua shell.** `mobileViewport` memilih shell sentuh pada layar sempit (maks. 700px) atau lanskap pendek dengan input sentuh. iPad dan desktop tetap memakai shell lama. Header, Right Dock Rail, dan Status Bar diganti `MobileTopBar`, `MobileTabBar`, dan `MobileMoreSheet`; panel dock tampil sebagai bottom sheet.
+1. **Satu basis kode, dua shell.** `mobileViewport` memilih shell sentuh pada layar sempit (maks. 700px) atau lanskap pendek dengan input sentuh. iPad dan desktop tetap memakai shell lama. Header, Right Dock Rail, dan Status Bar diganti `MobileChartBar` dan `MobileTabBar`. Panel dock tampil sebagai halaman penuh, kecuali Objek dan Data candle yang berupa sheet setengah layar.
 2. **Dua jalur distribusi.** PWA di GitHub Pages (`BASE_PATH`) tidak butuh akun Apple. IPA tanpa tanda tangan dibuat dengan `tauri ios build --no-sign`.
 3. **Service worker hanya menyimpan shell aplikasi.** Respons harga tidak pernah di-cache agar harga lama tidak tampil sebagai harga live. Service worker tidak didaftarkan di shell Tauri.
 4. **Dependensi desktop diisolasi** dengan `cfg(desktop)`: `single-instance`, `updater`, dan `rfd`.

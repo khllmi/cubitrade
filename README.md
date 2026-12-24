@@ -12,7 +12,7 @@ Terminal charting untuk iPhone: grafik WebGL2, Pine Script v6, watchlist multi-b
   <img src="docs/assets/iphone/chart.png" alt="Grafik" width="24%">
   <img src="docs/assets/iphone/watchlist.png" alt="Watchlist" width="24%">
   <img src="docs/assets/iphone/gambar.png" alt="Alat gambar" width="24%">
-  <img src="docs/assets/iphone/menu.png" alt="Menu Lainnya" width="24%">
+  <img src="docs/assets/iphone/menu.png" alt="Daftar alat gambar" width="24%">
 </p>
 
 <p align="center"><sub>Harga pada gambar adalah data contoh.</sub></p>
@@ -48,9 +48,11 @@ Alert harga diperiksa selama aplikasi terbuka. iOS membekukan aplikasi yang bera
 ## Cara pakai
 
 - **Geser satu jari** untuk melihat harga sebelumnya, **cubit dua jari** untuk memperbesar grafik.
-- **Ikon pensil** membuka alat gambar. Ketuk alatnya, lalu ketuk titik awal dan titik akhir di grafik.
-- **Ikon lapisan** membuka katalog indikator.
-- Menu **Lainnya** berisi Bar Replay, Pine Script, kalender ekonomi, gaya grafik, dan tombol berbagi gambar.
+- **Gulir nama simbol atau timeframe** di bilah bawah untuk berpindah cepat. Ketuk untuk membuka daftar lengkap.
+- **Ikon pensil** membuka semua alat gambar. Alat yang diberi bintang tampil di bilah mengambang.
+- **Ikon grafik garis** membuka katalog indikator.
+- **Ikon tiga titik** berisi gaya grafik, alert, Bar Replay, dan tombol berbagi gambar.
+- **Tab Menu** berisi kalender ekonomi, Pine Script, tema, dan pengaturan.
 
 ## Pengembangan
 

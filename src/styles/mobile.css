@@ -1,7 +1,7 @@
 /* Adaptasi iPhone (ADR-0030). Seluruh aturan hanya aktif saat `html.is-mobile`. */
 html.is-mobile {
   --m-safe-bottom: max(0px, env(safe-area-inset-bottom) - 12px);
-  --m-tabbar-h: calc(51px + var(--m-safe-bottom));
+  --m-tabbar-h: calc(50px + var(--m-safe-bottom));
   height: var(--app-height, 100%);
   overscroll-behavior: none;
   -webkit-text-size-adjust: 100%;
@@ -52,6 +52,7 @@ html.is-mobile .right-panel-resizer,
 html.is-mobile .side-panel-resizer {
   display: none;
 }
+/* Objek dan data candle: sheet setengah layar dengan grafik tetap terlihat */
 html.is-mobile .right-panel {
   position: fixed;
   left: 0;
@@ -59,9 +60,16 @@ html.is-mobile .right-panel {
   bottom: var(--m-tabbar-h);
   z-index: 1110;
   width: auto !important;
-  height: min(calc(var(--app-height, 100dvh) * 0.68), calc(var(--app-height, 100dvh) - var(--m-tabbar-h) - env(safe-area-inset-top) - 24px));
+  height: calc(var(--app-height, 100dvh) * 0.56);
   border-radius: 16px 16px 0 0;
   padding: 8px env(safe-area-inset-right) 0 env(safe-area-inset-left);
+}
+/* Watchlist, alert, plan, dan kalender: halaman penuh */
+html.is-mobile .mobile-page-open .right-panel {
+  top: calc(env(safe-area-inset-top) + 52px);
+  height: auto;
+  border-radius: 0;
+  padding-top: 0;
 }
 
 /* Pine IDE menutupi area grafik tanpa mengubah ukuran kanvas WebGL */
@@ -72,28 +80,47 @@ html.is-mobile .side-panel-container {
   width: 100% !important;
 }
 
-/* Bilah gambar: target sentuh lebih besar */
-html.is-mobile .drawing-toolbar {
-  width: 52px;
-  min-width: 52px;
+/* Bilah favorit melayang */
+html.is-mobile .favorites-bar {
+  gap: 0;
+  padding: 2px 4px;
+  max-width: calc(100vw - 8px);
+  border-radius: 12px;
 }
-html.is-mobile .drawing-toolbar.collapsed {
-  width: 0;
-  min-width: 0;
+html.is-mobile .favorites-bar .fav-drag-handle {
+  width: 26px;
+  height: 44px;
+  padding: 0;
 }
-html.is-mobile .drawing-toolbar .tool-btn-wrapper,
-html.is-mobile .drawing-toolbar .tool-btn {
-  width: 40px;
-  height: 40px;
+html.is-mobile .favorites-bar .fav-btn {
+  width: 44px;
+  height: 44px;
+  color: var(--text-main);
 }
-html.is-mobile .flyout-menu {
-  left: calc(56px + env(safe-area-inset-left));
-  top: calc(env(safe-area-inset-top) + 96px) !important;
-  width: min(280px, calc(100vw - 68px));
-  max-height: calc(var(--app-height, 100dvh) - 96px - var(--m-tabbar-h) - env(safe-area-inset-top) - 12px);
+html.is-mobile .favorites-bar .fav-btn svg {
+  width: 21px;
+  height: 21px;
 }
-html.is-mobile .flyout-tool-row {
-  min-height: 42px;
+html.is-mobile .favorites-bar .fav-btn.active {
+  background: var(--brand-primary);
+  color: var(--on-brand-primary);
+}
+html.is-mobile .favorites-bar :is(.fav-tpl-cue, .fav-divider, .fav-close-btn) {
+  display: none;
+}
+
+/* Legenda grafik */
+html.is-mobile .main-workspace {
+  padding-top: env(safe-area-inset-top);
+}
+html.is-mobile :is(.vela-widget-topbar, .vela-watermark) {
+  display: none !important;
+}
+html.is-mobile .vela-statusline .vela-sl-symbol {
+  font-size: 17px !important;
+}
+html.is-mobile .vela-statusline .vela-sl-meta {
+  font-size: 13px !important;
 }
 
 /* Modal menjadi layar penuh */
@@ -152,27 +179,9 @@ html.is-mobile :is(.broker-exec-toast, .mcp-mutation-toast) {
   bottom: calc(var(--m-tabbar-h) + 12px);
 }
 
-/* Bilah mengambang desktop menutupi grafik di layar sempit */
-html.is-mobile :is(.favorites-bar, .range-preset-bar) {
+/* Bilah rentang waktu menutupi volume di layar sempit */
+html.is-mobile .range-preset-bar {
   display: none !important;
-}
-html.is-mobile .flyout-menu {
-  color: var(--text-main);
-}
-html.is-mobile .flyout-menu :is(.flyout-header-title, .flyout-item-label, .tool-name) {
-  color: var(--text-main);
-  font-size: 14px;
-}
-html.is-mobile .flyout-item-row {
-  min-height: 42px;
-}
-html.is-mobile .flyout-item-shortcut {
-  display: none;
-}
-html.is-mobile .drawing-toolbar .sub-arrow-btn {
-  width: 20px;
-  height: 20px;
-  background: transparent;
 }
 
 /* Pengaturan */
@@ -257,4 +266,26 @@ html.is-mobile .watchlist-row {
 }
 html.is-mobile .watchlist-row .row-select-btn {
   min-height: 44px;
+}
+
+/* Lanskap: tab bar hanya tampil di halaman selain grafik supaya grafik mendapat ruang */
+@media (max-height: 500px) {
+  html.is-mobile .app-layout:not(.mobile-page-open) .m-tabs {
+    display: none;
+  }
+  html.is-mobile .app-layout:not(.mobile-page-open) .right-panel {
+    bottom: 0;
+    height: 70%;
+  }
+}
+
+/* Skala huruf desktop (8.5-12px) terlalu kecil untuk dibaca di iPhone */
+html.is-mobile .right-panel {
+  --font-size-2xs: 10.5px;
+  --font-size-xs: 11px;
+  --font-size-sm: 12px;
+  --font-size-base: 13px;
+  --font-size-md: 14px;
+  --font-size-lg: 15px;
+  --font-size-xl: 16px;
 }

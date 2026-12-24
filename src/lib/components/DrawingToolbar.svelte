@@ -1,40 +1,13 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import {
-    MousePointer,
     Hand,
     Eraser,
-    PencilLine,
-    TrendingUp,
-    Minus,
-    ArrowUpRight,
-    ArrowUp,
-    ArrowDown,
-    MoveHorizontal,
-    MoveVertical,
-    Crosshair,
-    Ruler,
-    Square,
-    Circle,
-    Triangle,
-    Paintbrush,
     PenTool,
-    Highlighter,
     Layers,
-    DollarSign,
-    Type,
-    MessageSquare,
-    StickyNote,
-    Tag,
-    Milestone,
-    Compass,
-    Activity,
-    ChartBar,
-    Calendar,
     Flag,
     Star,
     Search,
-    Shapes,
     Magnet,
     Pin,
     Lock,
@@ -46,8 +19,6 @@
     Redo2,
     Trash2,
     X,
-    Sparkles,
-    GitFork,
     GripVertical,
     ChevronLeft,
     CircleHelp,
@@ -78,9 +49,10 @@
     type DrawingToolItem,
   } from '../services/drawingToolsService.js';
   import { drawingTemplateService } from '../services/drawingTemplateService.js';
+  import { getIconComponent } from './drawingToolIcons';
   import DrawingTemplatePopover from './DrawingTemplatePopover.svelte';
   import { tr } from '../i18n';
-  import { onPersistenceReady } from '../services/persistence';
+  import { onPersistenceReady, storage } from '../services/persistence';
   import { tooltip } from '../services/tooltipService';
 
   interface Props {
@@ -103,6 +75,8 @@
     onClearIndicators?: () => void;
     onClearAll?: () => void;
     isCollapsed?: boolean;
+    /** Shell iPhone: hanya bilah favorit yang tampil, menempel di tepi kanan sampai digeser pengguna. */
+    isMobile?: boolean;
     onToggleCollapse?: () => void;
     onOpenGestureGuide?: () => void;
     hasActivePlans?: boolean;
@@ -130,6 +104,7 @@
     onClearIndicators,
     onClearAll,
     isCollapsed = false,
+    isMobile = false,
     onToggleCollapse,
     onOpenGestureGuide,
     hasActivePlans = false,
@@ -265,108 +240,6 @@
   }
 
   // Pemetaan Ikon Dinamis per Tool
-  function getIconComponent(toolId: DrawingToolType | null) {
-    if (!toolId || toolId === 'cursor') return MousePointer;
-    if (toolId === 'gesture') return PencilLine;
-    if (toolId === 'handpull') return Hand;
-    if (toolId === 'eraser') return Eraser;
-
-    switch (toolId) {
-      // Lines
-      case 'trendline': return TrendingUp;
-      case 'ray':
-      case 'hray':
-      case 'arrow': return ArrowUpRight;
-      case 'hline': return Minus;
-      case 'extendedline': return MoveHorizontal;
-      case 'vline': return MoveVertical;
-      case 'crossline': return Crosshair;
-      case 'infoline': return TrendingUp;
-      case 'trendangle': return Compass;
-
-      // Channels & Pitchforks
-      case 'parallelchannel':
-      case 'disjointchannel':
-      case 'flattopbottom':
-      case 'regressionchannel': return MoveHorizontal;
-      case 'pitchfork':
-      case 'schiffpitchfork':
-      case 'modifiedschiffpitchfork':
-      case 'insidepitchfork': return GitFork;
-
-      // Fib & Gann
-      case 'fibretracement':
-      case 'fibextension':
-      case 'fibextensiontrend':
-      case 'fibchannel':
-      case 'fibfan':
-      case 'fibspeedfan':
-      case 'fibspiral':
-      case 'gannfan': return Layers;
-      case 'fibtimezones':
-      case 'trendfibtime': return Calendar;
-      case 'fibcircles':
-      case 'fibarcs': return Circle;
-      case 'fibwedge': return Triangle;
-      case 'gannbox':
-      case 'gannsquare': return Square;
-      case 'dedekind': return Shapes;
-      case 'sonic':
-      case 'supersonic': return Activity;
-      case 'goldensonic':
-      case 'goldensupersonic': return Sparkles;
-
-      // Waves & Harmonics
-      case 'elliottimpulse':
-      case 'elliottcorrection':
-      case 'headshoulders': return Activity;
-      case 'xabcd':
-      case 'cypher':
-      case 'gartley':
-      case 'bat':
-      case 'butterfly':
-      case 'crab':
-      case 'shark':
-      case 'abcd': return Shapes;
-
-      // Shapes & Brushes
-      case 'box':
-      case 'rotatedrect': return Square;
-      case 'freehand': return Paintbrush;
-      case 'highlighter': return Highlighter;
-      case 'circle':
-      case 'ellipse':
-      case 'arc': return Circle;
-      case 'triangle': return Triangle;
-      case 'polyline':
-      case 'path':
-      case 'curve': return Activity;
-
-      // Measurement & Volume
-      case 'position': return DollarSign;
-      case 'datepricerange': return Calendar;
-      case 'measure': return Ruler;
-      case 'magnifier': return Search;
-      case 'anchoredvwap':
-      case 'fixedrangevp': return ChartBar;
-
-      // Annotations
-      case 'text': return Type;
-      case 'callout':
-      case 'comment': return MessageSquare;
-      case 'note': return StickyNote;
-      case 'pricenote':
-      case 'pricelabel': return Tag;
-      case 'signpost': return Milestone;
-      case 'arrowmarkup': return ArrowUp;
-      case 'arrowmarkdown': return ArrowDown;
-      case 'flagmark': return Flag;
-      case 'iconstamp': return Sparkles;
-
-      default: return TrendingUp;
-    }
-  }
-
   let flyoutTop = $state(100);
 
   function toggleFlyout(groupId: DrawingGroupId, e?: MouseEvent | Event) {
@@ -510,6 +383,23 @@
       if (openTemplateToolId) openTemplateToolId = null;
     }
   }
+
+  $effect(() => {
+    if (!isMobile || !favBarEl || isDraggingFavBar) return;
+    const width = favBarEl.offsetWidth;
+    untrack(() => {
+      const hasSaved = storage.getUiPreferenceSync('drawings_fav_pos') !== null;
+      favBarPos = clampFavoritesBarPosition(
+        hasSaved ? favBarPos : { x: window.innerWidth, y: 170 },
+        width,
+        favBarEl?.offsetHeight || 52,
+        window.innerWidth,
+        window.innerHeight - 160
+      );
+      // Disimpan agar pembaruan preferensi lain (mis. alat terakhir) tidak mengembalikan posisi bawaan desktop
+      if (!hasSaved) saveFavoritesBarPosition(favBarPos);
+    });
+  });
 </script>
 
 <svelte:window onclick={handleDocumentClick} onkeydown={handleKeyDown} />

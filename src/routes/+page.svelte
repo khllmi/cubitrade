@@ -10,9 +10,13 @@
   import AlertNotificationToast from '../lib/components/AlertNotificationToast.svelte';
   import SnapshotToast, { type SnapshotToastData } from '../lib/components/SnapshotToast.svelte';
   import RightDockRail from '../lib/components/RightDockRail.svelte';
-  import MobileTopBar from '../lib/components/mobile/MobileTopBar.svelte';
+  import MobileChartBar from '../lib/components/mobile/MobileChartBar.svelte';
   import MobileTabBar from '../lib/components/mobile/MobileTabBar.svelte';
-  import MobileMoreSheet from '../lib/components/mobile/MobileMoreSheet.svelte';
+  import MobilePageHeader from '../lib/components/mobile/MobilePageHeader.svelte';
+  import MobileMenuPage from '../lib/components/mobile/MobileMenuPage.svelte';
+  import MobileTimeframeSheet from '../lib/components/mobile/MobileTimeframeSheet.svelte';
+  import MobileDrawSheet from '../lib/components/mobile/MobileDrawSheet.svelte';
+  import MobileChartSheet from '../lib/components/mobile/MobileChartSheet.svelte';
   import MobileWelcome from '../lib/components/mobile/MobileWelcome.svelte';
   import { isIosDevice, isStandalonePwa, resolveStandaloneHeight } from '../lib/utils/mobilePlatform';
   import { mobileViewport } from '../lib/utils/mobileViewport.svelte';
@@ -309,8 +313,8 @@
 
   // Shell sentuh iPhone (ADR-0030)
   const isMobile = $derived(mobileViewport.isMobile);
-  let isMobileDrawOpen = $state(false);
-  let isMobileMoreOpen = $state(false);
+  let mobileSheet = $state<'timeframe' | 'draw' | 'chart' | null>(null);
+  let isMobileMenuOpen = $state(false);
   let isMobileWelcomeOpen = $state(false);
 
   $effect(() => {
@@ -338,20 +342,16 @@
     };
   });
 
-  function handleMobileTab(tab: 'chart' | 'watchlist' | 'alerts' | 'plan' | 'more') {
+  function handleMobileTab(tab: 'chart' | 'watchlist' | 'alerts' | 'plan' | 'menu') {
     if (workspaceMode === 'pine') handleWorkspaceModeChange('terminal');
-    if (tab === 'more') {
-      isMobileMoreOpen = !isMobileMoreOpen;
-      if (isMobileMoreOpen) workspaceShellService.closeRightDock();
-      return;
-    }
-    isMobileMoreOpen = false;
-    if (tab === 'chart') {
+    mobileSheet = null;
+    isMobileMenuOpen = tab === 'menu';
+    if (tab === 'chart' || tab === 'menu') {
       workspaceShellService.closeRightDock();
       return;
     }
     if (tab === 'plan') planActivationRequest = null;
-    workspaceShellService.toggleRightDockTab(tab);
+    workspaceShellService.openRightDockTab(tab);
   }
 
   // Panels & Modals Visibility State
@@ -372,6 +372,11 @@
 
   // Docked Structural Shell Reactive States (Unified WorkspaceShell Deep Module)
   let shellState = $state<WorkspaceShellState>(workspaceShellService.getSnapshot());
+  /** Panel ringkas tetap memperlihatkan grafik di atasnya; panel lain tampil sebagai halaman penuh. */
+  const isMobilePageOpen = $derived(
+    isMobileMenuOpen ||
+      (shellState.isRightDockOpen && !['objects', 'datawindow'].includes(shellState.activeRightDockTab ?? ''))
+  );
   const workspaceSession = new WorkspaceSession({
     getChart: () => sessionController,
     plan: chartDrawingController,
@@ -2261,32 +2266,8 @@
   }
 </script>
 
-<div class="app-layout">
-  {#if isMobile}
-    <MobileTopBar
-      {activeSymbol}
-      {activeProviderId}
-      {activeTimeframe}
-      favoriteTimeframes={appSettings.favoriteTimeframes}
-      livePrice={ticker?.price ?? null}
-      change24h={ticker?.change24h ?? null}
-      isWatchlisted={isActiveSymbolWatchlisted}
-      isDrawOpen={isMobileDrawOpen}
-      onOpenSymbolSearch={() => {
-        symbolSearchInitialQuery = '';
-        symbolSearchTriggerSource = 'explicit';
-        isSymbolSearchOpen = true;
-      }}
-      onToggleWatchlist={handleToggleActiveWatchlist}
-      onToggleDraw={() => {
-        isMobileDrawOpen = !isMobileDrawOpen;
-        if (!isMobileDrawOpen) handleSelectTool('cursor');
-        scheduleResizeDispatch(60);
-      }}
-      onOpenIndicators={() => (isIndicatorModalOpen = true)}
-      onTimeframeChange={handleTimeframeChange}
-    />
-  {:else}
+<div class="app-layout" class:mobile-page-open={isMobile && isMobilePageOpen}>
+  {#if !isMobile}
   <!-- Top Master Navigation & Titlebar -->
   <Header
     {activeSymbol}
@@ -2373,15 +2354,9 @@
         <!-- 1. DOCKED LEFT RAIL: Drawing Toolbar (Lebar 44px struktural, zero overlap lilin) -->
       {#if workspaceMode === 'terminal'}
         <DrawingToolbar
-          isCollapsed={isMobile ? !isMobileDrawOpen : shellState.isLeftRailCollapsed}
-          onToggleCollapse={() => {
-            if (isMobile) {
-              isMobileDrawOpen = false;
-              scheduleResizeDispatch(60);
-            } else {
-              workspaceShellService.toggleLeftRail();
-            }
-          }}
+          isCollapsed={isMobile || shellState.isLeftRailCollapsed}
+          {isMobile}
+          onToggleCollapse={() => workspaceShellService.toggleLeftRail()}
           activeTool={activeDrawingTool}
           {snapMode}
           {stayMode}
@@ -2456,7 +2431,7 @@
             timezone={appSettings.timezone || 'Asia/Jakarta'}
             marketSession={appSettings.marketSession ?? 'regular'}
             {syncConfig}
-            showWatermark={appSettings.showWatermark}
+            showWatermark={isMobile ? false : appSettings.showWatermark}
             showCurrentPriceLine={appSettings.showCurrentPriceLine ?? true}
             showPriceScaleCountdown={appSettings.showPriceScaleCountdown ?? false}
             showVolume={appSettings.showVolume ?? true}
@@ -2574,7 +2549,7 @@
           {/if}
         </div>
       {:else if shellState.isRightDockOpen}
-        {#if isMobile}
+        {#if isMobile && !isMobilePageOpen}
           <button
             type="button"
             class="mobile-sheet-scrim"
@@ -2705,39 +2680,108 @@
   {/if}
 
   {#if isMobile}
+    {#if !isMobilePageOpen && workspaceMode === 'terminal'}
+      <MobileChartBar
+        {activeSymbol}
+        {activeTimeframe}
+        symbols={watchlistSymbols.filter((item) => !isSectionToken(item))}
+        timeframes={appSettings.favoriteTimeframes}
+        isDrawing={activeDrawingTool !== null && activeDrawingTool !== 'cursor'}
+        indicatorCount={activeIndicators.length}
+        onSelectSymbol={(sym) => handleSymbolChange(sym)}
+        onSelectTimeframe={handleTimeframeChange}
+        onOpenSymbolSearch={() => {
+          symbolSearchInitialQuery = '';
+          symbolSearchTriggerSource = 'explicit';
+          isSymbolSearchOpen = true;
+        }}
+        onOpenTimeframes={() => (mobileSheet = 'timeframe')}
+        onOpenDraw={() => (mobileSheet = 'draw')}
+        onCancelDraw={() => handleSelectTool('cursor')}
+        onOpenIndicators={() => (isIndicatorModalOpen = true)}
+        onOpenMore={() => (mobileSheet = 'chart')}
+        onUndo={handleUndo}
+        onRedo={handleRedo}
+      />
+    {/if}
     <MobileTabBar
-      activeTab={isMobileMoreOpen
-        ? 'more'
+      activeTab={isMobileMenuOpen
+        ? 'menu'
         : shellState.isRightDockOpen
           ? (shellState.activeRightDockTab ?? 'chart')
           : 'chart'}
       activeAlertsCount={allAlerts.filter((a) => a.active && !a.triggered).length}
       onSelect={handleMobileTab}
     />
-    <MobileMoreSheet
-      isOpen={isMobileMoreOpen}
-      isNative={isTauriEnvironment()}
-      {activePriceStyle}
-      colorModePreference={appSettings.colorModePreference ?? 'system'}
-      isReplayActive={replaySnapshot.active}
-      showOrder={Boolean(appSettings.executionBridgeEnabled)}
-      onClose={() => (isMobileMoreOpen = false)}
-      onOpenDock={(tab) => workspaceShellService.openRightDockTab(tab)}
-      onOpenPine={() => {
-        workspaceShellService.closeRightDock();
-        handleWorkspaceModeChange('pine');
-      }}
-      onToggleReplay={handleToggleReplay}
-      onShareSnapshot={handleQuickDownloadSnapshot}
-      onExportCsv={handleExportCsv}
-      onPriceStyleChange={handlePriceStyleChange}
-      onCycleColorMode={handleCycleColorMode}
-      onOpenHelp={() => (isMobileWelcomeOpen = true)}
-      onOpenSettings={() => {
-        settingsInitialTab = 'general';
-        isSettingsModalOpen = true;
-      }}
-    />
+    {#if mobileSheet === 'timeframe'}
+      <MobileTimeframeSheet
+        {activeTimeframe}
+        {activeProviderId}
+        favorites={appSettings.favoriteTimeframes ?? []}
+        onSelect={handleTimeframeChange}
+        onFavoritesChange={(tfs) => handleUpdateSettings({ favoriteTimeframes: tfs })}
+        onClose={() => (mobileSheet = null)}
+      />
+    {:else if mobileSheet === 'draw'}
+      <MobileDrawSheet
+        activeTool={activeDrawingTool}
+        {snapMode}
+        isLocked={isDrawingsLocked}
+        isHidden={isDrawingsHidden}
+        onSelectTool={handleSelectTool}
+        onToggleSnap={handleToggleSnap}
+        onToggleLock={handleToggleLock}
+        onToggleHide={handleToggleHide}
+        onClear={handleClearDrawings}
+        onClose={() => (mobileSheet = null)}
+      />
+    {:else if mobileSheet === 'chart'}
+      <MobileChartSheet
+        {activeSymbol}
+        {activePriceStyle}
+        isWatchlisted={isActiveSymbolWatchlisted}
+        isReplayActive={replaySnapshot.active}
+        onClose={() => (mobileSheet = null)}
+        onPriceStyleChange={handlePriceStyleChange}
+        onToggleWatchlist={handleToggleActiveWatchlist}
+        onCreateAlert={() => handleRequestCreateAlert(activeSymbol, ticker?.price)}
+        onOpenDock={(tab) => workspaceShellService.openRightDockTab(tab)}
+        onToggleReplay={handleToggleReplay}
+        onShareSnapshot={handleQuickDownloadSnapshot}
+        onExportCsv={handleExportCsv}
+      />
+    {/if}
+    {#if isMobilePageOpen && !isMobileMenuOpen}
+      <MobilePageHeader
+        tab={shellState.activeRightDockTab ?? 'watchlist'}
+        onAddSymbol={() => {
+          symbolSearchInitialQuery = '';
+          symbolSearchTriggerSource = 'explicit';
+          isSymbolSearchOpen = true;
+        }}
+      />
+    {/if}
+    {#if isMobileMenuOpen}
+      <MobileMenuPage
+        isNative={isTauriEnvironment()}
+        colorModePreference={appSettings.colorModePreference ?? 'system'}
+        showOrder={Boolean(appSettings.executionBridgeEnabled)}
+        onOpenDock={(tab) => {
+          isMobileMenuOpen = false;
+          workspaceShellService.openRightDockTab(tab);
+        }}
+        onOpenPine={() => {
+          isMobileMenuOpen = false;
+          handleWorkspaceModeChange('pine');
+        }}
+        onCycleColorMode={handleCycleColorMode}
+        onOpenHelp={() => (isMobileWelcomeOpen = true)}
+        onOpenSettings={(tab) => {
+          settingsInitialTab = tab;
+          isSettingsModalOpen = true;
+        }}
+      />
+    {/if}
     {#if isMobileWelcomeOpen}
       <MobileWelcome
         language={appSettings.language ?? 'jv'}

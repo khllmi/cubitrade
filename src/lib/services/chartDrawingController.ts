@@ -1360,6 +1360,17 @@ export class ChartDrawingController {
       this.handleDrawingSelected(selectedId);
     };
     const onDeselect = () => this.handleDrawingSelected(null);
+    // Engine melucuti alat sekali-pakai setelah gambar selesai; samakan status UI.
+    // Ditunda satu microtask karena `setTool` juga memancarkan `null` sesaat sebelum alat baru dipasang.
+    const onToolChanged = () => {
+      queueMicrotask(() => {
+        if (chart !== this.getActiveChart() || chart.drawings?.getTool?.() !== null) return;
+        const pointerTools = [null, 'cursor', 'handpull', 'gesture', 'eraser', 'measure'];
+        if (pointerTools.includes(this.activeTool)) return;
+        this.activeTool = 'cursor';
+        this.notify();
+      });
+    };
 
     try {
       chart.on('drawing:created', onCreated);
@@ -1370,6 +1381,7 @@ export class ChartDrawingController {
       chart.on('drawing:selected', onSelected);
       chart.on('drawing:select', onSelected);
       chart.on('drawing:deselect', onDeselect);
+      chart.on('drawing:tool', onToolChanged);
     } catch (err) {
       console.warn('Gagal memasang drawing listeners ke chart:', err);
     }
@@ -1388,6 +1400,7 @@ export class ChartDrawingController {
           chart.off('drawing:selected', onSelected);
           chart.off('drawing:select', onSelected);
           chart.off('drawing:deselect', onDeselect);
+          chart.off('drawing:tool', onToolChanged);
         } catch (_) {}
       }
     };
