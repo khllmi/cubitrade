@@ -10,8 +10,8 @@
   "background_color": "#161434",
   "theme_color": "#161434",
   "icons": [
-    { "src": "icons/app-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/app-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/app-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icons/cubitrade-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/cubitrade-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/cubitrade-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
