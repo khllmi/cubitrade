@@ -21,6 +21,7 @@
     X,
     GripVertical,
     ChevronLeft,
+    ChevronRight,
     CircleHelp,
     LayoutTemplate,
   } from '@lucide/svelte';
@@ -233,10 +234,13 @@
       }
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
     }
 
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
+    // iOS membatalkan sentuhan saat gestur sistem muncul; tanpa ini bilah macet dalam mode geser
+    window.addEventListener('pointercancel', onPointerUp);
   }
 
   // Pemetaan Ikon Dinamis per Tool
@@ -384,8 +388,22 @@
     }
   }
 
+  // Mode ringkas iPhone: bilah favorit mengecil menjadi tab di tepi kanan
+  let isFavBarCollapsed = $state(false);
+  onMount(() =>
+    onPersistenceReady(() => {
+      isFavBarCollapsed = storage.getUiPreferenceSync<boolean>('drawings_fav_collapsed') === true;
+    })
+  );
+
+  function setFavBarCollapsed(collapsed: boolean) {
+    isFavBarCollapsed = collapsed;
+    void storage.setUiPreference('drawings_fav_collapsed', collapsed).catch(() => {});
+  }
+
   $effect(() => {
     if (!isMobile || !favBarEl || isDraggingFavBar) return;
+    void favoriteToolIds.length; // lebar bilah berubah saat favorit ditambah atau dihapus
     const width = favBarEl.offsetWidth;
     untrack(() => {
       const hasSaved = storage.getUiPreferenceSync('drawings_fav_pos') !== null;
@@ -918,7 +936,18 @@
 </aside>
 
 <!-- Bilah Alat Favorit Melayang (Quick Floating Favorites Bar ala TradingView) -->
-{#if isFavoritesBarVisible && favoriteToolIds.length > 0}
+{#if isMobile && isFavBarCollapsed && isFavoritesBarVisible && favoriteToolIds.length > 0}
+  <button
+    type="button"
+    class="fav-tab"
+    style="top: {favBarPos.y}px;"
+    aria-expanded="false"
+    aria-label={$tr('Bukak alat favorit', 'Buka alat favorit', 'Show favorite tools')}
+    onclick={() => setFavBarCollapsed(false)}
+  >
+    <ChevronLeft size={20} />
+  </button>
+{:else if isFavoritesBarVisible && favoriteToolIds.length > 0}
   <div
     bind:this={favBarEl}
     class="favorites-bar {isDraggingFavBar ? 'dragging' : ''}"
@@ -971,6 +1000,18 @@
         </div>
       {/if}
     {/each}
+
+    {#if isMobile}
+      <button
+        type="button"
+        class="fav-collapse-btn"
+        aria-expanded="true"
+        aria-label={$tr('Dhelikno alat favorit', 'Sembunyikan alat favorit', 'Hide favorite tools')}
+        onclick={() => setFavBarCollapsed(true)}
+      >
+        <ChevronRight size={20} />
+      </button>
+    {/if}
 
     <div class="fav-divider"></div>
 
@@ -1573,6 +1614,43 @@
   }
 
   /* ─── Floating Favorites Bar (Neo-Quant Tonal Shell) ─── */
+  .fav-tab {
+    position: fixed;
+    right: 0;
+    z-index: 60;
+    width: 32px;
+    height: 48px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 12px 0 0 12px;
+    background: var(--bg-elevated);
+    color: var(--text-main);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--border-subtle);
+  }
+
+  /* Area ketuk diperluas ke kiri tanpa menutupi grafik secara visual */
+  .fav-tab::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 -12px;
+  }
+
+  .fav-collapse-btn {
+    position: sticky;
+    right: -4px;
+    flex-shrink: 0;
+    width: 36px;
+    height: 44px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: none;
+    background: var(--bg-elevated);
+    color: var(--text-muted);
+  }
+
   .favorites-bar {
     position: fixed;
     z-index: 60;
