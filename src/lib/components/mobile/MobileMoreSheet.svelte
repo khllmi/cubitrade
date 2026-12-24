@@ -132,7 +132,7 @@
     right: 0;
     bottom: var(--m-tabbar-h);
     z-index: 1110;
-    max-height: calc(100dvh - var(--m-tabbar-h) - env(safe-area-inset-top) - 40px);
+    max-height: calc(var(--app-height, 100dvh) - var(--m-tabbar-h) - env(safe-area-inset-top) - 40px);
     overflow-y: auto;
     padding: 14px max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left));
     background: var(--bg-shell);

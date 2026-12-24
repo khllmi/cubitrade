@@ -39,3 +39,23 @@ export async function shareFile(blob: Blob, filename: string): Promise<ShareOutc
     return (err as Error)?.name === 'AbortError' ? 'cancelled' : 'unavailable';
   }
 }
+
+/**
+ * Tinggi layar penuh untuk iPhone yang dibuka dari Home Screen, atau null bila tinggi bawaan sudah benar.
+ * Dengan status bar `black-translucent`, WebKit melaporkan viewport yang lebih pendek setinggi status bar
+ * walaupun web view menutupi seluruh layar, sehingga muncul celah di bawah.
+ */
+export function resolveStandaloneHeight(env: {
+  isStandalone: boolean;
+  innerWidth: number;
+  innerHeight: number;
+  screenWidth: number;
+  screenHeight: number;
+}): number | null {
+  if (!env.isStandalone) return null;
+  // iOS tidak menukar screen.width/height saat lanskap
+  const long = Math.max(env.screenWidth, env.screenHeight);
+  const short = Math.min(env.screenWidth, env.screenHeight);
+  const full = env.innerWidth > env.innerHeight ? short : long;
+  return full > env.innerHeight ? full : null;
+}

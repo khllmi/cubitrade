@@ -1,20 +1,25 @@
 /* Adaptasi iPhone (ADR-0030). Seluruh aturan hanya aktif saat `html.is-mobile`. */
 html.is-mobile {
-  --m-tabbar-h: calc(51px + env(safe-area-inset-bottom));
+  --m-safe-bottom: max(0px, env(safe-area-inset-bottom) - 12px);
+  --m-tabbar-h: calc(51px + var(--m-safe-bottom));
+  height: var(--app-height, 100%);
   overscroll-behavior: none;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
 }
 html.is-mobile body {
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
+  height: var(--app-height, 100%);
   overscroll-behavior: none;
   -webkit-touch-callout: none;
 }
 html.is-mobile .app-layout {
-  height: 100dvh;
+  height: var(--app-height, 100dvh);
   padding: 0;
   gap: 0;
+  /* Elemen fixed (sheet, modal) mengikuti kotak ini, bukan viewport iOS yang kependekan */
+  transform: translateZ(0);
 }
 html.is-mobile .workspace-viewport {
   gap: 0;
@@ -54,7 +59,7 @@ html.is-mobile .right-panel {
   bottom: var(--m-tabbar-h);
   z-index: 1110;
   width: auto !important;
-  height: min(68dvh, calc(100dvh - var(--m-tabbar-h) - env(safe-area-inset-top) - 24px));
+  height: min(calc(var(--app-height, 100dvh) * 0.68), calc(var(--app-height, 100dvh) - var(--m-tabbar-h) - env(safe-area-inset-top) - 24px));
   border-radius: 16px 16px 0 0;
   padding: 8px env(safe-area-inset-right) 0 env(safe-area-inset-left);
 }
@@ -85,7 +90,7 @@ html.is-mobile .flyout-menu {
   left: calc(56px + env(safe-area-inset-left));
   top: calc(env(safe-area-inset-top) + 96px) !important;
   width: min(280px, calc(100vw - 68px));
-  max-height: calc(100dvh - 96px - var(--m-tabbar-h) - env(safe-area-inset-top) - 12px);
+  max-height: calc(var(--app-height, 100dvh) - 96px - var(--m-tabbar-h) - env(safe-area-inset-top) - 12px);
 }
 html.is-mobile .flyout-tool-row {
   min-height: 42px;
@@ -95,6 +100,9 @@ html.is-mobile .flyout-tool-row {
 html.is-mobile .modal-backdrop,
 html.is-mobile .settings-modal-backdrop {
   padding: 0 !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
   align-items: stretch !important;
   justify-content: stretch !important;
   z-index: 1500;

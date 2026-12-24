@@ -48,7 +48,7 @@
     display: flex;
     background: var(--bg-container);
     border-top: 1px solid var(--border-subtle);
-    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    padding: 0 env(safe-area-inset-right) var(--m-safe-bottom, 0px) env(safe-area-inset-left);
   }
   button {
     position: relative;

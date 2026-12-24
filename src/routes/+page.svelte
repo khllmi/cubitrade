@@ -14,6 +14,7 @@
   import MobileTabBar from '../lib/components/mobile/MobileTabBar.svelte';
   import MobileMoreSheet from '../lib/components/mobile/MobileMoreSheet.svelte';
   import MobileWelcome from '../lib/components/mobile/MobileWelcome.svelte';
+  import { isIosDevice, isStandalonePwa, resolveStandaloneHeight } from '../lib/utils/mobilePlatform';
   import { mobileViewport } from '../lib/utils/mobileViewport.svelte';
   import { isTauriEnvironment } from '../lib/utils/tauriEnv';
   import { loadLazyComponent, getCachedComponent } from '../lib/utils/lazyComponent';
@@ -315,6 +316,26 @@
   $effect(() => {
     document.documentElement.classList.toggle('is-mobile', isMobile);
     scheduleResizeDispatch(60);
+    if (!isMobile || !isIosDevice() || !isStandalonePwa()) return;
+
+    const root = document.documentElement;
+    const applyHeight = () => {
+      const height = resolveStandaloneHeight({
+        isStandalone: true,
+        innerWidth: window.innerWidth,
+        innerHeight: window.innerHeight,
+        screenWidth: window.screen.width,
+        screenHeight: window.screen.height,
+      });
+      if (height === null) root.style.removeProperty('--app-height');
+      else root.style.setProperty('--app-height', `${height}px`);
+    };
+    applyHeight();
+    window.addEventListener('resize', applyHeight);
+    return () => {
+      window.removeEventListener('resize', applyHeight);
+      root.style.removeProperty('--app-height');
+    };
   });
 
   function handleMobileTab(tab: 'chart' | 'watchlist' | 'alerts' | 'plan' | 'more') {
