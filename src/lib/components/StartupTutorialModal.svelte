@@ -286,7 +286,7 @@
     position: fixed;
     border: 2px solid var(--brand-primary, #FF69B4);
     border-radius: 10px;
-    box-shadow: 0 0 0 4px rgba(255, 105, 180, 0.18), 0 0 32px rgba(255, 105, 180, 0.45);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-primary) 18%, transparent), 0 0 32px color-mix(in srgb, var(--brand-primary) 45%, transparent);
     pointer-events: none;
     animation: pulseBeacon 1.8s infinite ease-in-out;
   }

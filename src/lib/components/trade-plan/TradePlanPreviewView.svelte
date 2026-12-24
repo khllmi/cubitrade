@@ -728,7 +728,7 @@
   }
 
   .bias-tag.bearish {
-    background: var(--chart-thesis-bear-glow, rgba(255, 105, 180, 0.16));
+    background: var(--chart-thesis-bear-glow, color-mix(in srgb, var(--brand-primary) 16%, transparent));
     color: var(--chart-thesis-bear, var(--bear-color));
     border: 1px solid var(--chart-thesis-bear, var(--bear-color));
   }

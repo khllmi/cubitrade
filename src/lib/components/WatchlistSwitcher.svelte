@@ -440,8 +440,8 @@
     position: relative;
     width: 100%;
     padding: 4px 10px;
-    background: #111111;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--bg-container);
+    border-bottom: 1px solid color-mix(in srgb, var(--text-main) 6%, transparent);
     box-sizing: border-box;
   }
 
@@ -451,10 +451,10 @@
     justify-content: space-between;
     width: 100%;
     padding: 6px 10px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--text-main) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--text-main) 8%, transparent);
     border-radius: 6px;
-    color: #e5e5e5;
+    color: var(--text-main);
     font-size: 11.5px;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -462,8 +462,8 @@
 
   .switcher-trigger-btn:hover,
   .switcher-trigger-btn.open {
-    background: rgba(255, 255, 255, 0.07);
-    border-color: rgba(255, 255, 255, 0.14);
+    background: color-mix(in srgb, var(--text-main) 7%, transparent);
+    border-color: color-mix(in srgb, var(--text-main) 14%, transparent);
   }
 
   .trigger-left {
@@ -474,7 +474,7 @@
   }
 
   :global(.list-icon) {
-    color: #ff69b4;
+    color: var(--brand-primary);
     flex-shrink: 0;
   }
 
@@ -487,14 +487,14 @@
 
   .count-pill {
     padding: 1px 5px;
-    background: rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--text-main) 8%, transparent);
     border-radius: 4px;
     font-size: 10px;
-    color: #888888;
+    color: var(--text-muted);
   }
 
   :global(.chevron-icon) {
-    color: #888888;
+    color: var(--text-muted);
     transition: transform 0.2s ease;
     flex-shrink: 0;
   }
@@ -515,8 +515,8 @@
     top: calc(100% + 4px);
     left: 10px;
     right: 10px;
-    background: #141414;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--bg-panel);
+    border: 1px solid color-mix(in srgb, var(--text-main) 12%, transparent);
     border-radius: 8px;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
     z-index: 999;
@@ -531,8 +531,8 @@
     align-items: center;
     justify-content: space-between;
     padding: 8px 12px;
-    background: #181818;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--bg-panel);
+    border-bottom: 1px solid color-mix(in srgb, var(--text-main) 6%, transparent);
   }
 
   .popover-title {
@@ -540,7 +540,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    color: #a3a3a3;
+    color: var(--text-muted);
   }
 
   .btn-new-watchlist {
@@ -548,10 +548,10 @@
     align-items: center;
     gap: 4px;
     padding: 3px 8px;
-    background: rgba(255, 105, 180, 0.12);
-    border: 1px solid rgba(255, 105, 180, 0.3);
+    background: color-mix(in srgb, var(--brand-primary) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--brand-primary) 30%, transparent);
     border-radius: 4px;
-    color: #ff69b4;
+    color: var(--brand-primary);
     font-size: 10.5px;
     font-weight: 600;
     cursor: pointer;
@@ -559,8 +559,8 @@
   }
 
   .btn-new-watchlist:hover {
-    background: rgba(255, 105, 180, 0.22);
-    border-color: #ff69b4;
+    background: color-mix(in srgb, var(--brand-primary) 22%, transparent);
+    border-color: var(--brand-primary);
   }
 
   .popover-scroll-area {
@@ -572,7 +572,7 @@
     padding: 6px 12px 3px 12px;
     font-size: 9.5px;
     font-weight: 700;
-    color: #666666;
+    color: var(--text-dim);
     letter-spacing: 0.6px;
   }
 
@@ -587,11 +587,11 @@
   }
 
   .watchlist-menu-row:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: color-mix(in srgb, var(--text-main) 5%, transparent);
   }
 
   .watchlist-menu-row.active-row {
-    background: rgba(255, 105, 180, 0.08);
+    background: color-mix(in srgb, var(--brand-primary) 8%, transparent);
   }
 
   .row-select-btn {
@@ -602,7 +602,7 @@
     height: 100%;
     background: transparent;
     border: none;
-    color: #d4d4d4;
+    color: var(--text-main);
     font-size: 11.5px;
     text-align: left;
     cursor: pointer;
@@ -618,7 +618,7 @@
   }
 
   :global(.active-check-icon) {
-    color: #ff69b4;
+    color: var(--brand-primary);
     flex-shrink: 0;
   }
 
@@ -635,22 +635,22 @@
   }
 
   .watchlist-menu-row.active-row .item-name {
-    color: #ffffff;
+    color: var(--text-main);
     font-weight: 600;
   }
 
   .preset-pill {
     padding: 1px 4px;
-    background: rgba(255, 255, 255, 0.06);
+    background: color-mix(in srgb, var(--text-main) 6%, transparent);
     border-radius: 3px;
     font-size: 8.5px;
-    color: #777777;
+    color: var(--text-muted);
     letter-spacing: 0.3px;
   }
 
   .item-count {
     font-size: 10.5px;
-    color: #666666;
+    color: var(--text-dim);
     margin-right: 6px;
   }
 
@@ -667,23 +667,23 @@
     background: transparent;
     border: none;
     border-radius: 4px;
-    color: #777777;
+    color: var(--text-muted);
     cursor: pointer;
     transition: all 0.12s ease;
   }
 
   .btn-row-action:hover,
   .btn-row-action.active {
-    background: rgba(255, 255, 255, 0.1);
-    color: #e5e5e5;
+    background: color-mix(in srgb, var(--text-main) 10%, transparent);
+    color: var(--text-main);
   }
 
   .sub-action-menu {
     position: absolute;
     top: 100%;
     right: 0;
-    background: #1c1c1c;
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: var(--bg-elevated);
+    border: 1px solid color-mix(in srgb, var(--text-main) 14%, transparent);
     border-radius: 6px;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6);
     z-index: 1000;
@@ -702,7 +702,7 @@
     background: transparent;
     border: none;
     border-radius: 4px;
-    color: #cccccc;
+    color: var(--text-main);
     font-size: 11px;
     text-align: left;
     cursor: pointer;
@@ -710,8 +710,8 @@
   }
 
   .sub-action-item:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
+    background: color-mix(in srgb, var(--text-main) 8%, transparent);
+    color: var(--text-main);
   }
 
   .sub-action-item.danger {
@@ -736,8 +736,8 @@
   }
 
   .switcher-modal {
-    background: #181818;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: var(--bg-panel);
+    border: 1px solid color-mix(in srgb, var(--text-main) 12%, transparent);
     border-radius: 8px;
     width: 100%;
     max-width: 340px;
@@ -751,10 +751,10 @@
     justify-content: space-between;
     padding: 10px 14px;
     background: #202020;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid color-mix(in srgb, var(--text-main) 8%, transparent);
     font-size: 12px;
     font-weight: 600;
-    color: #e5e5e5;
+    color: var(--text-main);
   }
 
   .modal-header-danger {
@@ -771,13 +771,13 @@
   .btn-close-modal {
     background: transparent;
     border: none;
-    color: #777777;
+    color: var(--text-muted);
     cursor: pointer;
     padding: 2px;
   }
 
   .btn-close-modal:hover {
-    color: #ffffff;
+    color: var(--text-main);
   }
 
   .modal-body {
@@ -789,34 +789,34 @@
 
   .modal-label {
     font-size: 11px;
-    color: #a3a3a3;
+    color: var(--text-muted);
   }
 
   .modal-input {
     width: 100%;
     padding: 7px 10px;
     background: #101010;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid color-mix(in srgb, var(--text-main) 12%, transparent);
     border-radius: 5px;
-    color: #ffffff;
+    color: var(--text-main);
     font-size: 12px;
     outline: none;
     box-sizing: border-box;
   }
 
   .modal-input:focus {
-    border-color: #ff69b4;
+    border-color: var(--brand-primary);
   }
 
   .confirm-text {
     margin: 0;
     font-size: 12px;
     line-height: 1.5;
-    color: #cccccc;
+    color: var(--text-main);
   }
 
   .confirm-text b {
-    color: #ffffff;
+    color: var(--text-main);
   }
 
   .modal-footer {
@@ -826,13 +826,13 @@
     gap: 8px;
     padding: 10px 14px;
     background: #1a1a1a;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 1px solid color-mix(in srgb, var(--text-main) 6%, transparent);
   }
 
   .btn-modal-cancel {
     padding: 6px 12px;
     background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid color-mix(in srgb, var(--text-main) 10%, transparent);
     border-radius: 5px;
     color: #aaaaaa;
     font-size: 11.5px;
@@ -840,16 +840,16 @@
   }
 
   .btn-modal-cancel:hover {
-    background: rgba(255, 255, 255, 0.05);
-    color: #ffffff;
+    background: color-mix(in srgb, var(--text-main) 5%, transparent);
+    color: var(--text-main);
   }
 
   .btn-modal-submit {
     padding: 6px 14px;
-    background: #ff69b4;
+    background: var(--brand-primary);
     border: none;
     border-radius: 5px;
-    color: #ffffff;
+    color: var(--text-main);
     font-size: 11.5px;
     font-weight: 600;
     cursor: pointer;
@@ -865,7 +865,7 @@
     background: #dc2626;
     border: none;
     border-radius: 5px;
-    color: #ffffff;
+    color: var(--text-main);
     font-size: 11.5px;
     font-weight: 600;
     cursor: pointer;

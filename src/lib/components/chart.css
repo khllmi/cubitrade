@@ -568,8 +568,8 @@
   display: inline-flex !important;
   align-items: center !important;
   gap: 5px !important;
-  background: rgba(255, 105, 180, 0.12) !important;
-  border: 1px solid rgba(255, 105, 180, 0.4) !important;
+  background: color-mix(in srgb, var(--brand-primary) 12%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--brand-primary) 40%, transparent) !important;
   color: #ff69b4 !important;
   font-weight: 600 !important;
   font-size: 12px !important;
@@ -583,10 +583,10 @@
 }
 
 .trawangan-save-default-btn:hover {
-  background: rgba(255, 105, 180, 0.22) !important;
-  border-color: rgba(255, 105, 180, 0.8) !important;
+  background: color-mix(in srgb, var(--brand-primary) 22%, transparent) !important;
+  border-color: color-mix(in srgb, var(--brand-primary) 80%, transparent) !important;
   color: #ffffff !important;
-  box-shadow: 0 0 12px rgba(255, 105, 180, 0.35) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--brand-primary) 35%, transparent) !important;
 }
 
 .trawangan-save-default-btn.saved {

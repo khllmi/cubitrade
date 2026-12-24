@@ -103,6 +103,45 @@
 }
 
 /* ─── THEME PRESETS OVERRIDES ─── */
+[data-theme="cubitrade"] {
+  --bg-shell: #100E29;
+  --bg-darkest: #161434;
+  --bg-base: #191738;
+  --bg-surface: #161434;
+  --bg-container: #1B193D;
+  --bg-panel: #1F1D45;
+  --bg-secondary: #1F1D45;
+  --bg-elevated: #2A2856;
+  --bg-hover: #343264;
+  --bg-active: #3E3C72;
+  --border-hairline: #2C2A55;
+  --border-subtle: #2A284F;
+  --border-medium: #383666;
+  --border-bright: #4A487C;
+  --border-focus: #5B9CF6;
+  --text-main: #F4F4FA;
+  --text-primary: #FFFFFF;
+  --text-muted: #A5A4BD;
+  --text-dim: #8E8DAB;
+  --text-disabled: #5F5D80;
+  --bull-color: #FFFFFF;
+  --bull-fill: #FFFFFF;
+  --bull-glow: rgba(255, 255, 255, 0.22);
+  --bear-color: #5B9CF6;
+  --bear-fill: #5B9CF6;
+  --bear-glow: rgba(91, 156, 246, 0.25);
+  --brand-primary: #5B9CF6;
+  --brand-pink: #5B9CF6;
+  --brand-cyan: #5B9CF6;
+  --bull-text: #FFFFFF;
+  --status-warn: #FBBF24;
+  --status-danger: #FF4466;
+  --on-brand-primary: #0A0A0A;
+  --on-bull-color: #0A0A0A;
+  --on-bear-color: #0A0A0A;
+  color-scheme: dark;
+}
+
 [data-theme="binance"] {
   --bg-darkest: #181A20;
   --bg-base: #1E2329;

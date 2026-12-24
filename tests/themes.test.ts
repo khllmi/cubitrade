@@ -33,6 +33,7 @@ import {
 
 describe('trawangan Theme Presets & Typography System Unit Tests', () => {
   const EXPECTED_PRESET_IDS = [
+    'cubitrade',
     'signature',
     'binance',
     'bitunix',
@@ -72,10 +73,10 @@ describe('trawangan Theme Presets & Typography System Unit Tests', () => {
     'wates_dhuwur',
   ];
 
-  test('Memastikan seluruh 37 preset tema terdaftar secara lengkap (6 bawaan + 31 tema Jawa)', () => {
+  test('Memastikan seluruh 38 preset tema terdaftar secara lengkap (7 bawaan + 31 tema Jawa)', () => {
     const presetKeys = Object.keys(THEME_PRESETS);
     assert.deepEqual(presetKeys.sort(), [...EXPECTED_PRESET_IDS].sort());
-    assert.equal(presetKeys.length, 37);
+    assert.equal(presetKeys.length, 38);
 
     const uniqueNames = new Set<string>();
     const hex6Regex = /^#[0-9A-Fa-f]{6}$/;
@@ -142,14 +143,14 @@ describe('trawangan Theme Presets & Typography System Unit Tests', () => {
     assert.equal(rf.tokens.textMain, '#4E1112');
   });
 
-  test('Kategorisasi Terang/Gelap dan keterbacaan teks konsisten untuk seluruh 37 preset', () => {
+  test('Kategorisasi Terang/Gelap dan keterbacaan teks konsisten untuk seluruh 38 preset', () => {
     const darkPresets = Object.values(THEME_PRESETS).filter((p) => p.mode === 'dark');
     const lightPresets = Object.values(THEME_PRESETS).filter((p) => p.mode === 'light');
 
-    assert.equal(darkPresets.length, 18, 'Harus ada tepat 18 tema gelap (5 legacy + 13 Jawa)');
+    assert.equal(darkPresets.length, 19, 'Harus ada tepat 19 tema gelap (6 bawaan + 13 Jawa)');
     assert.equal(lightPresets.length, 19, 'Harus ada tepat 19 tema terang (1 Warta Abang + 18 Jawa)');
 
-    const legacyIds = new Set(['signature', 'binance', 'bitunix', 'tradingview', 'coinglass']);
+    const legacyIds = new Set(['cubitrade', 'signature', 'binance', 'bitunix', 'tradingview', 'coinglass']);
 
     for (const preset of Object.values(THEME_PRESETS)) {
       const expectedDark = preset.mode === 'dark';

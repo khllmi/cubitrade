@@ -12,6 +12,7 @@ Format penulisan mengacu pada standar [Keep a Changelog](https://keepachangelog.
 
 ### 🔄 Diubah (Changed)
 - Nama, logo, dan identitas aplikasi menjadi **cubitrade**, turunan dari trawangan.
+- Tema bawaan baru **cubitrade**: latar indigo, lilin naik putih, lilin turun biru, tanpa garis grid. Logo mengikuti palet yang sama.
 
 ## [0.77.0] - 2026-12-23
 

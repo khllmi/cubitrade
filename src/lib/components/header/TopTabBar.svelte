@@ -289,7 +289,7 @@
     height: 14px;
     object-fit: contain;
     display: block;
-    filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.4));
+    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--brand-primary) 40%, transparent));
   }
 
   .brand-title {
@@ -479,11 +479,11 @@
   }
 
   .update-pill {
-    background: rgba(255, 105, 180, 0.15) !important;
-    border-color: rgba(255, 105, 180, 0.5) !important;
+    background: color-mix(in srgb, var(--brand-primary) 15%, transparent) !important;
+    border-color: color-mix(in srgb, var(--brand-primary) 50%, transparent) !important;
     color: var(--brand-primary) !important;
     font-weight: 700 !important;
-    box-shadow: 0 0 10px rgba(255, 105, 180, 0.25);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--brand-primary) 25%, transparent);
   }
 
   :global(.update-sparkle-icon) {

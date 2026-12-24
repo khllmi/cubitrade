@@ -257,7 +257,7 @@
   .trigger-mini-spinner {
     width: 12px;
     height: 12px;
-    border: 2px solid rgba(255, 105, 180, 0.2);
+    border: 2px solid color-mix(in srgb, var(--brand-primary) 20%, transparent);
     border-top-color: #ff69b4;
     border-radius: 50%;
     animation: spin 0.7s linear infinite;
@@ -354,7 +354,7 @@
   }
 
   .scale-chip-btn.active {
-    background: rgba(255, 105, 180, 0.15);
+    background: color-mix(in srgb, var(--brand-primary) 15%, transparent);
     border-color: #ff69b4;
   }
 
@@ -380,8 +380,8 @@
     align-items: center;
     gap: 6px;
     padding: 5px 8px;
-    background: rgba(255, 105, 180, 0.08);
-    border: 1px solid rgba(255, 105, 180, 0.2);
+    background: color-mix(in srgb, var(--brand-primary) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--brand-primary) 20%, transparent);
     border-radius: var(--radius-xs, 4px);
     margin: 2px 4px;
   }
@@ -389,7 +389,7 @@
   .processing-spinner {
     width: 12px;
     height: 12px;
-    border: 2px solid rgba(255, 105, 180, 0.25);
+    border: 2px solid color-mix(in srgb, var(--brand-primary) 25%, transparent);
     border-top-color: #ff69b4;
     border-radius: 50%;
     animation: spin 0.7s linear infinite;

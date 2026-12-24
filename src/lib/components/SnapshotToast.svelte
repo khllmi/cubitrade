@@ -231,9 +231,9 @@
   }
 
   .badge-success {
-    background: rgba(255, 105, 180, 0.15);
+    background: color-mix(in srgb, var(--brand-primary) 15%, transparent);
     color: var(--brand-primary, #ff69b4);
-    border: 1px solid rgba(255, 105, 180, 0.3);
+    border: 1px solid color-mix(in srgb, var(--brand-primary) 30%, transparent);
   }
 
   .badge-error {

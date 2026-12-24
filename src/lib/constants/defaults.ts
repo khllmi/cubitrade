@@ -77,6 +77,9 @@ export function resolveBrokerDefaultProtection(
 /**
  * Pengaturan bawaan aplikasi Trawangan
  */
+/** Dinaikkan setiap kali tema bawaan aplikasi berganti. */
+const DEFAULT_THEME_REVISION = 1;
+
 export const DEFAULT_APP_SETTINGS: AppSettings = {
   language: 'jv',
   hasCompletedOnboarding: false,
@@ -100,8 +103,8 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   discordNotificationEnabled: false,
   discordWebhookUrl: '',
   showWatermark: true,
-  showGrid: true,
-  gridMode: 'normal',
+  showGrid: false,
+  gridMode: 'hidden',
   showReplayBar: false,
   showCurrentPriceLine: true,
   showPriceScaleCountdown: false,
@@ -111,15 +114,16 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   hollowCandles: false,
   mainPaneObjectsOpacity: 1,
   showAlertLines: true,
-  theme: 'signature',
-  themePreset: 'signature',
-  chartThemePreset: 'signature',
+  defaultThemeRevision: DEFAULT_THEME_REVISION,
+  theme: 'cubitrade',
+  themePreset: 'cubitrade',
+  chartThemePreset: 'cubitrade',
   syncChartWithAppTheme: true,
   savedUserThemes: [],
-  colorModePreference: 'system',
-  activeDarkPreset: 'signature',
+  colorModePreference: 'dark',
+  activeDarkPreset: 'cubitrade',
   activeLightPreset: 'red_folder',
-  activeDarkChartPreset: 'signature',
+  activeDarkChartPreset: 'cubitrade',
   activeLightChartPreset: 'red_folder',
   fontFamilyUi: 'Plus Jakarta Sans',
   fontFamilyMono: 'JetBrains Mono',
@@ -293,14 +297,14 @@ export function resolveAppSettings(saved?: Partial<AppSettings> | null): AppSett
         ? saved.chartThemePreset
         : (typeof saved.themePreset === 'string' && saved.themePreset
             ? saved.themePreset
-            : (DEFAULT_APP_SETTINGS.chartThemePreset ?? 'signature')),
+            : (DEFAULT_APP_SETTINGS.chartThemePreset ?? 'cubitrade')),
     savedUserThemes: Array.isArray(saved.savedUserThemes)
       ? saved.savedUserThemes.filter((t) => t && typeof t.id === 'string' && typeof t.name === 'string' && t.palette)
       : (DEFAULT_APP_SETTINGS.savedUserThemes ?? []),
     activeDarkPreset:
       typeof saved.activeDarkPreset === 'string' && saved.activeDarkPreset
         ? saved.activeDarkPreset
-        : (DEFAULT_APP_SETTINGS.activeDarkPreset ?? 'signature'),
+        : (DEFAULT_APP_SETTINGS.activeDarkPreset ?? 'cubitrade'),
     activeLightPreset:
       typeof saved.activeLightPreset === 'string' && saved.activeLightPreset
         ? saved.activeLightPreset
@@ -310,7 +314,7 @@ export function resolveAppSettings(saved?: Partial<AppSettings> | null): AppSett
         ? saved.activeDarkChartPreset
         : (typeof saved.chartThemePreset === 'string' && saved.chartThemePreset && saved.chartThemePreset !== 'red_folder'
             ? saved.chartThemePreset
-            : (DEFAULT_APP_SETTINGS.activeDarkChartPreset ?? 'signature')),
+            : (DEFAULT_APP_SETTINGS.activeDarkChartPreset ?? 'cubitrade')),
     activeLightChartPreset:
       typeof saved.activeLightChartPreset === 'string' && saved.activeLightChartPreset
         ? saved.activeLightChartPreset
@@ -448,3 +452,24 @@ export function applyLayoutTimeframePolicy(params: LayoutTimeframePolicyParams):
   }
 }
 
+
+/**
+ * Memindahkan pemasangan lama yang masih memakai tema bawaan sebelumnya (`signature`) ke tema `cubitrade`, satu kali.
+ * Tema lain yang sengaja dipilih pengguna tidak disentuh.
+ */
+export function migrateDefaultTheme(settings: AppSettings, saved?: Partial<AppSettings> | null): AppSettings {
+  if (!saved || (saved.defaultThemeRevision ?? 0) >= DEFAULT_THEME_REVISION) return settings;
+  const next: AppSettings = { ...settings, defaultThemeRevision: DEFAULT_THEME_REVISION };
+  if ((saved.themePreset ?? 'signature') !== 'signature' || saved.customPalette) return next;
+  const swap = (id?: string) => (!id || id === 'signature' ? 'cubitrade' : id);
+  return {
+    ...next,
+    theme: 'cubitrade' as AppSettings['theme'],
+    themePreset: 'cubitrade',
+    chartThemePreset: swap(settings.chartThemePreset),
+    activeDarkPreset: swap(settings.activeDarkPreset),
+    activeDarkChartPreset: swap(settings.activeDarkChartPreset),
+    gridMode: 'hidden',
+    showGrid: false,
+  };
+}

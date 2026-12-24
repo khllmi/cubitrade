@@ -293,6 +293,7 @@ export interface ObjectTreeItem {
 }
 
 export type ThemePresetId =
+  | 'cubitrade'
   | 'signature'
   | 'binance'
   | 'bitunix'
@@ -444,6 +445,8 @@ export interface BrokerDefaultProtectionPreset {
 }
 
 export interface AppSettings {
+  /** Revisi tema bawaan yang sudah diterapkan, agar pemasangan lama ikut pindah satu kali. */
+  defaultThemeRevision?: number;
   language?: AppLanguage;
   hasCompletedOnboarding?: boolean;
   executionBridgeEnabled?: boolean;

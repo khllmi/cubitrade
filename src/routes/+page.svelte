@@ -127,6 +127,7 @@
   import {
     DEFAULT_APP_SETTINGS,
     DEFAULT_SYNC_CONFIG,
+    migrateDefaultTheme,
     resolveAppSettings
   } from '../lib/constants/defaults';
   import {
@@ -786,7 +787,10 @@
       // Muat preferensi aplikasi tersimpan dari cache sinkron PersistenceService pasca-bootstrap
       try {
         const savedSettings = storage.getSettingsSync();
-        appSettings = resolveAppSettings(savedSettings);
+        appSettings = migrateDefaultTheme(resolveAppSettings(savedSettings), savedSettings);
+        if (savedSettings && savedSettings.defaultThemeRevision !== appSettings.defaultThemeRevision) {
+          persistAppSettings();
+        }
         if (appSettings.defaultTimeframe) {
           activeInstrumentContext.hydrate({ timeframe: appSettings.defaultTimeframe }, { syncServices: false });
         }

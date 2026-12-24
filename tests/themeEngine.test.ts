@@ -230,6 +230,7 @@ describe('Deep Theme Engine Suite (Reducer, Headless Token Compiler, & DOM Seam)
     it('mengompilasi seluruh token CSS (UI Shell, Thesis Overlay ADR-0019, Vela WebGL2) menjadi DTO murni tanpa error', () => {
       const settings: AppSettings = {
         ...DEFAULT_APP_SETTINGS,
+        activeDarkPreset: 'signature',
         themePreset: 'signature',
         chartThemePreset: 'signature',
         colorModePreference: 'dark'

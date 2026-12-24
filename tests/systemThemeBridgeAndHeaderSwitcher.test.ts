@@ -90,22 +90,22 @@ describe('Tiket #148: System Theme Bridge and Header Color Mode Switcher Suite',
 
   describe('2. AppSettings & resolveAppSettings Seam Suite', () => {
     test('DEFAULT_APP_SETTINGS memuat konfigurasi mode warna bawaan', () => {
-      assert.equal(DEFAULT_APP_SETTINGS.colorModePreference, 'system');
-      assert.equal(DEFAULT_APP_SETTINGS.activeDarkPreset, 'signature');
+      assert.equal(DEFAULT_APP_SETTINGS.colorModePreference, 'dark');
+      assert.equal(DEFAULT_APP_SETTINGS.activeDarkPreset, 'cubitrade');
       assert.equal(DEFAULT_APP_SETTINGS.activeLightPreset, 'red_folder');
     });
 
     test('resolveAppSettings(null) menyertakan nilai default mode warna', () => {
       const resolved = resolveAppSettings(null);
-      assert.equal(resolved.colorModePreference, 'system');
-      assert.equal(resolved.activeDarkPreset, 'signature');
+      assert.equal(resolved.colorModePreference, 'dark');
+      assert.equal(resolved.activeDarkPreset, 'cubitrade');
       assert.equal(resolved.activeLightPreset, 'red_folder');
     });
 
     test('resolveAppSettings({}) mengisi nilai default untuk preferensi kosong', () => {
       const resolved = resolveAppSettings({});
-      assert.equal(resolved.colorModePreference, 'system');
-      assert.equal(resolved.activeDarkPreset, 'signature');
+      assert.equal(resolved.colorModePreference, 'dark');
+      assert.equal(resolved.activeDarkPreset, 'cubitrade');
       assert.equal(resolved.activeLightPreset, 'red_folder');
     });
 
@@ -121,13 +121,13 @@ describe('Tiket #148: System Theme Bridge and Header Color Mode Switcher Suite',
       assert.equal(resolved.activeLightPreset, 'red_folder');
     });
 
-    test('resolveAppSettings menormalkan nilai colorModePreference yang tidak valid menjadi "system"', () => {
+    test('resolveAppSettings menormalkan nilai colorModePreference yang tidak valid menjadi default "dark"', () => {
       const invalidSaved = {
         colorModePreference: 'neon_invalid' as any,
         activeDarkPreset: 'signature',
       };
       const resolved = resolveAppSettings(invalidSaved);
-      assert.equal(resolved.colorModePreference, 'system');
+      assert.equal(resolved.colorModePreference, 'dark');
     });
   });
 

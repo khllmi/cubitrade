@@ -447,7 +447,7 @@
       title={$tr('Bukak tab Tema & Werna', 'Buka tab Tema & Tipografi', 'Open Themes & Colors tab')}
     >
       <Palette size={13} />
-      <span>{resolveThemeConfig(settings.themePreset || 'signature', settings.savedUserThemes)?.name || 'cubitrade (Signature)'}</span>
+      <span>{resolveThemeConfig(settings.themePreset || 'signature', settings.savedUserThemes)?.name || 'cubitrade'}</span>
     </button>
   </div>
 

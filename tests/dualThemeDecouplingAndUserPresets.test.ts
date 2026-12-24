@@ -85,14 +85,14 @@ describe('Tiket #149: Dual-Theme Decoupling & User Theme Presets ("Save As") Stu
     test('resolveThemeConfig: mengembalikan preset resmi jika ID merupakan preset bawaan', () => {
       const config = resolveThemeConfig('signature');
       assert.equal(config.id, 'signature');
-      assert.equal(config.name, 'cubitrade (Signature)');
+      assert.equal(config.name, 'Signature Pink');
       assert.equal(config.mode, 'dark');
     });
 
     test('resolveThemeConfig: fallback aman ke signature jika ID tidak ditemukan', () => {
       const config = resolveThemeConfig('non_existent_theme_id', []);
       assert.equal(config.id, 'signature');
-      assert.equal(config.name, 'cubitrade (Signature)');
+      assert.equal(config.name, 'Signature Pink');
     });
 
     test('renameUserTheme: memperbarui nama tema dan updatedAt', () => {
@@ -194,16 +194,16 @@ describe('Tiket #149: Dual-Theme Decoupling & User Theme Presets ("Save As") Stu
   });
 
   describe('3. AppSettings & resolveAppSettings Seam Suite for Decoupling and Presets', () => {
-    test('DEFAULT_APP_SETTINGS memiliki default syncChartWithAppTheme true, chartThemePreset signature, dan savedUserThemes []', () => {
+    test('DEFAULT_APP_SETTINGS memiliki default syncChartWithAppTheme true, chartThemePreset cubitrade, dan savedUserThemes []', () => {
       assert.equal(DEFAULT_APP_SETTINGS.syncChartWithAppTheme, true);
-      assert.equal(DEFAULT_APP_SETTINGS.chartThemePreset, 'signature');
+      assert.equal(DEFAULT_APP_SETTINGS.chartThemePreset, 'cubitrade');
       assert.deepEqual(DEFAULT_APP_SETTINGS.savedUserThemes, []);
     });
 
     test('resolveAppSettings: menyelesaikan nilai default untuk pengaturan baru jika null', () => {
       const resolved = resolveAppSettings(null);
       assert.equal(resolved.syncChartWithAppTheme, true);
-      assert.equal(resolved.chartThemePreset, 'signature');
+      assert.equal(resolved.chartThemePreset, 'cubitrade');
       assert.deepEqual(resolved.savedUserThemes, []);
     });
 
