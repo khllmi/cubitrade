@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from '../../i18n';
   import { ChevronDown, ChevronRight, Plus, Trash2 } from '@lucide/svelte';
   import { formatConfluenceDelta, summarizeConfluenceScore } from '../../services/planParserService';
   import type { PlanFormConfluenceDraft, PlanFormDraft } from '../../services/tradePlanFormService';
@@ -99,7 +100,7 @@
       {:else}
         <ChevronRight size={13} />
       {/if}
-      <span>Narasi Tesis & Metadata</span>
+      <span>{$tr('Narasi Tesis & Metadata', 'Narasi Tesis & Metadata', 'Thesis Notes & Metadata')}</span>
       {#if filledCount > 0}
         <span class="mini-count mono-nums">{filledCount}</span>
       {/if}

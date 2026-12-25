@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { tr } from '../../i18n';
   import { ChevronDown, ChevronRight, Plus, Trash2 } from '@lucide/svelte';
   import type { ZonePolarity } from '../../services/planParserService';
   import type { PlanFormZoneDraft } from '../../services/tradePlanFormService';
@@ -47,7 +48,7 @@
       onclick={onAddZone}
     >
       <Plus size={11} />
-      <span>Zona</span>
+      <span>{$tr('Zona', 'Zona', 'Zone')}</span>
     </button>
   </div>
 

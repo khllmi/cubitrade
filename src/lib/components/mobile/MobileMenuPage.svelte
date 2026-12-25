@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Calendar, ChevronRight, CircleHelp, Code, Info, MessageSquareText, Moon, Palette, Settings, Zap } from '@lucide/svelte';
+  import { version as buildVersion } from '$app/environment';
   import { APP_VERSION } from '../../config/version';
   import { tr } from '../../i18n';
   import type { RightDockTab } from '../../services/workspaceShellService';
@@ -26,6 +27,14 @@
     onOpenSettings,
   }: Props = $props();
 
+  // Versi SvelteKit adalah waktu build, jadi pengguna bisa memastikan pembaruan sudah terpasang
+  const buildLabel = new Date(Number(buildVersion)).toLocaleString('id-ID', {
+    day: 'numeric',
+    month: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+
   const modeLabel = $derived(
     colorModePreference === 'dark'
       ? $tr('Peteng', 'Gelap', 'Dark')
@@ -47,7 +56,7 @@
     <img src="/logo.png" alt="" width="56" height="56" />
     <div>
       <h1>cubitrade</h1>
-      <p class="mono-nums">v{APP_VERSION}</p>
+      <p class="mono-nums">v{APP_VERSION} · {buildLabel}</p>
     </div>
   </div>
 

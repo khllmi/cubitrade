@@ -33,7 +33,8 @@ sw.addEventListener('fetch', (event) => {
   if (request.method !== 'GET' || url.origin !== sw.location.origin) return;
 
   if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).catch(async () => (await caches.match(SHELL)) ?? Response.error()));
+    // GitHub Pages memberi max-age 10 menit: lewati cache HTTP agar versi baru langsung terbaca
+    event.respondWith(fetch(request.url, { cache: 'no-store' }).catch(async () => (await caches.match(SHELL)) ?? Response.error()));
     return;
   }
   event.respondWith(caches.match(request).then((hit) => hit ?? fetch(request)));

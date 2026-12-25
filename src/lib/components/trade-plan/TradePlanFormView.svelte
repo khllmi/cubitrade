@@ -459,7 +459,7 @@
           inputmode="decimal"
           class="form-input mono-nums sl-input"
           value={formDraft.stopLoss}
-          placeholder="Harga SL"
+          placeholder={$tr('Rego SL', 'Harga SL', 'SL price')}
           oninput={(e) => onPatchDraft({ stopLoss: e.currentTarget.value })}
         />
       </div>
@@ -483,7 +483,7 @@
           inputmode="decimal"
           class="form-input mono-nums"
           value={liveCalculatedRiskPctText}
-          placeholder="Otomatis"
+          placeholder={$tr('Otomatis', 'Otomatis', 'Auto')}
           oninput={(e) => {
             const val = e.currentTarget.value;
             onSetCustomRiskPct(Boolean(val.trim()), val);
@@ -527,7 +527,7 @@
             inputmode="decimal"
             class="form-input mono-nums tp-price-input"
             value={tgt.price}
-            placeholder="Harga TP{idx + 1}"
+            placeholder={`${$tr('Rego', 'Harga', 'Price')} TP${idx + 1}`}
             aria-label="Harga {tgt.label || `TP${idx + 1}`}"
             oninput={(e) => onUpdateTargetPrice(idx, e.currentTarget.value)}
           />

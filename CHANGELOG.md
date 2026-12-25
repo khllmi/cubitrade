@@ -11,6 +11,7 @@ Format penulisan mengacu pada standar [Keep a Changelog](https://keepachangelog.
 - **Versi iPhone (cubitrade):** shell sentuh dengan navigasi bawah, PWA yang bisa dipasang dari Safari, dan build IPA lewat GitHub Actions.
 
 ### 🔄 Diubah (Changed)
+- PWA memperbarui diri saat dibuka atau kembali ke layar, dan waktu build tampil di tab Menu.
 - Bilah alat gambar favorit di iPhone bisa disembunyikan menjadi tab kecil di tepi kanan.
 - Tampilan iPhone ditata ulang: grafik memenuhi layar, simbol dan timeframe digulir dari bilah bawah, alat gambar favorit mengambang, dan Watchlist, Alert, serta Plan menjadi halaman penuh.
 - Nama, logo, dan identitas aplikasi menjadi **cubitrade**, turunan dari trawangan.
