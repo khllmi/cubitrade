@@ -344,6 +344,8 @@
 
   $effect(() => setCrosshairPercentEnabled(appSettings.showCrosshairPercent !== false));
 
+  let isAddingToWatchlist = $state(false);
+
   // Mode layar penuh: grafik (atau panel yang diketuk) memenuhi layar tanpa bilah bawah
   let isFullChart = $state(false);
   let fullChartRef: any = null;
@@ -2306,7 +2308,7 @@
   }
 </script>
 
-<div class="app-layout" class:mobile-page-open={isMobile && isMobilePageOpen} class:mobile-full-chart={isMobile && isFullChart}>
+<div class="app-layout" class:mobile-watchlist={isMobile && shellState.activeRightDockTab === 'watchlist'} class:mobile-page-open={isMobile && isMobilePageOpen} class:mobile-full-chart={isMobile && isFullChart}>
   {#if !isMobile}
   <!-- Top Master Navigation & Titlebar -->
   <Header
@@ -2675,6 +2677,13 @@
             handleOpenPineDraft(code, `Rembug_Draft_${new Date().toISOString().slice(11, 16).replace(':', '')}.pine`)}
           onLog={(msg, level) => addSystemLog(msg, level || 'info')}
           onRequestCreateAlert={() => handleRequestCreateAlert(activeSymbol)}
+          onCreateSymbolAlert={(sym, price) => handleRequestCreateAlert(sym, price)}
+          onAddSymbol={() => {
+            isAddingToWatchlist = true;
+            symbolSearchInitialQuery = '';
+            symbolSearchTriggerSource = 'explicit';
+            isSymbolSearchOpen = true;
+          }}
           onRequestEditAlert={(alert) => handleRequestCreateAlert(alert.symbol, alert.targetPrice, alert)}
         />
       {/if}
@@ -2800,15 +2809,8 @@
         onExportCsv={handleExportCsv}
       />
     {/if}
-    {#if isMobilePageOpen && !isMobileMenuOpen}
-      <MobilePageHeader
-        tab={shellState.activeRightDockTab ?? 'watchlist'}
-        onAddSymbol={() => {
-          symbolSearchInitialQuery = '';
-          symbolSearchTriggerSource = 'explicit';
-          isSymbolSearchOpen = true;
-        }}
-      />
+    {#if isMobilePageOpen && !isMobileMenuOpen && shellState.activeRightDockTab !== 'watchlist'}
+      <MobilePageHeader tab={shellState.activeRightDockTab ?? 'alerts'} />
     {/if}
     {#if isMobileMenuOpen}
       <MobileMenuPage
@@ -2905,7 +2907,14 @@
       {watchlistSymbols}
       initialQuery={symbolSearchInitialQuery}
       triggerSource={symbolSearchTriggerSource}
-      onSelectSymbol={handleSymbolChange}
+      onSelectSymbol={(sym: string, pId?: string) => {
+        // Dibuka dari tombol + di Watchlist: hasil yang diketuk masuk ke daftar, bukan mengganti grafik
+        if (!isAddingToWatchlist) {
+          handleSymbolChange(sym, pId);
+        } else if (!isSymbolInWatchlist(watchlistSymbols, sym, pId)) {
+          void commitWatchlistToggle(sym, pId);
+        }
+      }}
       onToggleWatchlistSymbol={handleToggleWatchlistSymbolFromSearch}
       onOpenFeedSettings={() => {
         isSymbolSearchOpen = false;
@@ -2914,6 +2923,7 @@
       }}
       onClose={() => {
         isSymbolSearchOpen = false;
+        isAddingToWatchlist = false;
         symbolSearchInitialQuery = '';
         symbolSearchTriggerSource = 'explicit';
       }}

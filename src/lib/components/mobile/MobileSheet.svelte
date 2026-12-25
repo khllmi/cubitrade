@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { X } from '@lucide/svelte';
+  import { portal } from '../../utils/portal';
   import { tr } from '../../i18n';
 
   interface Props {
@@ -13,7 +14,8 @@
 
 <svelte:window onkeydown={(e) => e.key === 'Escape' && onClose()} />
 
-<button type="button" class="mobile-sheet-scrim" aria-label={$tr('Tutup', 'Tutup', 'Close')} onclick={onClose}></button>
+<div style="display: contents"><div use:portal style="display: contents">
+<button type="button" class="mobile-sheet-scrim" style="z-index: 1290" aria-label={$tr('Tutup', 'Tutup', 'Close')} onclick={onClose}></button>
 <div class="sheet" role="dialog" aria-modal="true" aria-label={title}>
   <header>
     <h2>{title}</h2>
@@ -21,6 +23,7 @@
   </header>
   <div class="content">{@render children()}</div>
 </div>
+</div></div>
 
 <style>
   .sheet {

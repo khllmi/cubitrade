@@ -46,7 +46,7 @@ html.is-mobile .tool-shortcut-badge {
   z-index: 1100;
   border: none;
   padding: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.5) !important;
 }
 html.is-mobile .right-panel-resizer,
 html.is-mobile .side-panel-resizer {
@@ -271,13 +271,6 @@ html.is-mobile .modal-window .sidebar-nav > .nav-section-title {
   display: none;
 }
 
-/* Watchlist: baris setinggi target sentuh */
-html.is-mobile .watchlist-row {
-  min-height: 44px;
-}
-html.is-mobile .watchlist-row .row-select-btn {
-  min-height: 44px;
-}
 
 /* Lanskap: tab bar hanya tampil di halaman selain grafik supaya grafik mendapat ruang */
 @media (max-height: 500px) {
@@ -307,4 +300,56 @@ html.is-mobile .mobile-full-chart .m-tabs {
 }
 html.is-mobile .mobile-full-chart .main-workspace {
   padding-bottom: var(--m-safe-bottom);
+}
+
+/* Watchlist membawa judulnya sendiri */
+html.is-mobile .mobile-watchlist.mobile-page-open .right-panel {
+  top: 0;
+  padding-top: env(safe-area-inset-top);
+}
+html.is-mobile .mobile-watchlist .right-panel .rail-panel-body {
+  padding: 0;
+}
+
+/* Pencarian simbol: aset di kiri, bursa di kanan, setinggi layar */
+html.is-mobile .search-shell {
+  gap: 0;
+  background: var(--bg-surface);
+}
+html.is-mobile .search-shell :is(.search-input-card, .category-strip, .three-pane-card) {
+  flex-shrink: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--bg-surface);
+}
+html.is-mobile .search-shell .three-pane-card {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+}
+html.is-mobile .search-shell :is(.middle-pane, .right-pane) {
+  min-height: 0;
+}
+html.is-mobile .search-shell :is(.context-chip, .fx-toggle-btn, .asset-price-col, .venue-count-pill, .venue-right-meta, .footer-keys),
+html.is-mobile .search-shell .asset-row .star-icon-btn {
+  display: none;
+}
+html.is-mobile .search-shell :is(.asset-row, .venue-row) {
+  min-height: 52px;
+}
+html.is-mobile .search-shell :is(.asset-ticker, .venue-symbol) {
+  font-size: 15px;
+}
+html.is-mobile .search-shell :is(.asset-name, .venue-provider-name) {
+  font-size: 12px;
+}
+html.is-mobile .search-shell .venue-row .star-icon-btn {
+  min-width: 36px;
+  min-height: 44px;
+}
+html.is-mobile .search-shell .category-pill {
+  min-height: 36px;
+  font-size: 14px;
 }

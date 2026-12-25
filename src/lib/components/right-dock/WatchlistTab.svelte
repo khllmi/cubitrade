@@ -22,7 +22,7 @@
     type WatchlistSectionToken
   } from '../../services/watchlistUtils';
   import { resolveInstrumentIdentity } from '../../services/instrumentIdentity';
-  import { formatPriceLabel } from '../../services/priceScaleLabelService';
+  import { formatWatchlistPrice } from '../../utils/watchlistDisplay';
   import { resolveMacroIndexDescriptor } from '../../services/macroIndexCatalog';
   import { watchlistRegistry } from '../../services/watchlistRegistryService';
   import WatchlistSwitcher from '../WatchlistSwitcher.svelte';
@@ -259,19 +259,7 @@
     await onUpdateWatchlist(updated);
   }
 
-  function formatPrice(p?: number, sym?: string): string {
-    if (!p) return '--';
-    const macroDesc = sym ? resolveMacroIndexDescriptor(sym) : null;
-    if (macroDesc) {
-      const compact = formatPriceLabel(p, macroDesc.quoteUnit, sym);
-      return macroDesc.quoteUnit === '%' ? compact : `$${compact}`;
-    }
-    const quote = sym ? resolveInstrumentIdentity(sym).quote : undefined;
-    if (quote === 'IDR') {
-      return `Rp ${formatPriceLabel(p, 'IDR')}`;
-    }
-    return formatPriceLabel(p, quote, sym);
-  }
+  const formatPrice = formatWatchlistPrice;
 </script>
 
 <!-- Multi-Watchlist Switcher Popover -->

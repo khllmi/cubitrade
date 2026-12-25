@@ -3,6 +3,8 @@
   import { isSectionToken } from "../services/watchlistUtils";
   import { loadLazyComponent, getCachedComponent } from "../utils/lazyComponent";
   import WatchlistTab from "./right-dock/WatchlistTab.svelte";
+  import MobileWatchlist from "./mobile/MobileWatchlist.svelte";
+  import { mobileViewport } from "../utils/mobileViewport.svelte";
   import AlertsTab from "./right-dock/AlertsTab.svelte";
   import LayersTab from "./right-dock/LayersTab.svelte";
   import EventsTab from "./right-dock/EventsTab.svelte";
@@ -67,6 +69,9 @@
     onClearAllAiDrawings?: () => void;
     onWatchlistChange?: (symbols: string[]) => void;
     onRequestCreateAlert?: () => void;
+    /** Shell iPhone: buka pencarian untuk menambah simbol ke daftar aktif. */
+    onAddSymbol?: () => void;
+    onCreateSymbolAlert?: (symbol: string, price?: number) => void;
     onRequestEditAlert?: (alert: PriceAlert) => void;
     showAlertLines?: boolean;
     onToggleAlertLines?: () => void;
@@ -147,6 +152,8 @@
     onClearAllAiDrawings,
     onWatchlistChange,
     onRequestCreateAlert,
+    onAddSymbol,
+    onCreateSymbolAlert,
     onRequestEditAlert,
     showAlertLines = true,
     onToggleAlertLines,
@@ -534,6 +541,19 @@
     style="width: {effectivePanelWidth}px;"
   >
     {#if activeTab === "watchlist"}
+      {#if mobileViewport.isMobile}
+        <MobileWatchlist
+          {symbols}
+          {activeSymbol}
+          {activeProviderId}
+          {registryWatchlists}
+          {activeWatchlist}
+          {onSelectSymbol}
+          onUpdateWatchlist={applyWatchlistUpdate}
+          onAddSymbol={() => onAddSymbol?.()}
+          onCreateAlert={(sym, price) => onCreateSymbolAlert?.(sym, price)}
+        />
+      {:else}
       <WatchlistTab
         {symbols}
         {activeSymbol}
@@ -543,6 +563,7 @@
         {onSelectSymbol}
         onUpdateWatchlist={applyWatchlistUpdate}
       />
+      {/if}
     {:else if activeTab === "alerts"}
       <AlertsTab
         {activeSymbol}
