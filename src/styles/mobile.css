@@ -300,3 +300,11 @@ html.is-mobile .right-panel {
   --font-size-lg: 15px;
   --font-size-xl: 16px;
 }
+
+/* Layar penuh: hanya grafik, dengan ruang untuk indikator Home */
+html.is-mobile .mobile-full-chart .m-tabs {
+  display: none;
+}
+html.is-mobile .mobile-full-chart .main-workspace {
+  padding-bottom: var(--m-safe-bottom);
+}

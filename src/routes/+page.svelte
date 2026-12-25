@@ -12,6 +12,7 @@
   import RightDockRail from '../lib/components/RightDockRail.svelte';
   import MobileChartBar from '../lib/components/mobile/MobileChartBar.svelte';
   import MobileTabBar from '../lib/components/mobile/MobileTabBar.svelte';
+  import MobileFullChartButton from '../lib/components/mobile/MobileFullChartButton.svelte';
   import MobilePageHeader from '../lib/components/mobile/MobilePageHeader.svelte';
   import MobileMenuPage from '../lib/components/mobile/MobileMenuPage.svelte';
   import MobileTimeframeSheet from '../lib/components/mobile/MobileTimeframeSheet.svelte';
@@ -19,6 +20,7 @@
   import MobileChartSheet from '../lib/components/mobile/MobileChartSheet.svelte';
   import MobileWelcome from '../lib/components/mobile/MobileWelcome.svelte';
   import { isIosDevice, isStandalonePwa, resolveStandaloneHeight } from '../lib/utils/mobilePlatform';
+  import { setPlotDoubleTapHandler } from '../lib/services/chartPriceScaleInputGuard';
   import { mobileViewport } from '../lib/utils/mobileViewport.svelte';
   import { isTauriEnvironment } from '../lib/utils/tauriEnv';
   import { loadLazyComponent, getCachedComponent } from '../lib/utils/lazyComponent';
@@ -337,6 +339,44 @@
       window.removeEventListener('resize', applyHeight);
       root.style.removeProperty('--app-height');
     };
+  });
+
+  // Mode layar penuh: grafik (atau panel yang diketuk) memenuhi layar tanpa bilah bawah
+  let isFullChart = $state(false);
+  let fullChartRef: any = null;
+  let lastFullChartToggle = 0;
+
+  function exitFullChart() {
+    if (!isFullChart) return;
+    isFullChart = false;
+    fullChartRef?.panes?.maximize?.(null);
+    fullChartRef = null;
+    scheduleResizeDispatch(60);
+  }
+
+  $effect(() => {
+    if (!isMobile || workspaceMode !== 'terminal') {
+      untrack(exitFullChart);
+      return;
+    }
+    setPlotDoubleTapHandler(({ chart, paneId, paneCount }) => {
+      // iOS dapat mengirim ketuk ganda dan `dblclick` untuk satu gerakan yang sama
+      const now = performance.now();
+      if (now - lastFullChartToggle < 400) return;
+      lastFullChartToggle = now;
+      if (isFullChart) {
+        exitFullChart();
+        return;
+      }
+      isFullChart = true;
+      mobileSheet = null;
+      if (paneCount > 1 && paneId) {
+        chart?.panes?.maximize?.(paneId);
+        fullChartRef = chart;
+      }
+      scheduleResizeDispatch(60);
+    });
+    return () => setPlotDoubleTapHandler(null);
   });
 
   function handleMobileTab(tab: 'chart' | 'watchlist' | 'alerts' | 'plan' | 'menu') {
@@ -2263,7 +2303,7 @@
   }
 </script>
 
-<div class="app-layout" class:mobile-page-open={isMobile && isMobilePageOpen}>
+<div class="app-layout" class:mobile-page-open={isMobile && isMobilePageOpen} class:mobile-full-chart={isMobile && isFullChart}>
   {#if !isMobile}
   <!-- Top Master Navigation & Titlebar -->
   <Header
@@ -2677,7 +2717,10 @@
   {/if}
 
   {#if isMobile}
-    {#if !isMobilePageOpen && workspaceMode === 'terminal'}
+    {#if isFullChart}
+      <MobileFullChartButton onExit={exitFullChart} />
+    {/if}
+    {#if !isMobilePageOpen && !isFullChart && workspaceMode === 'terminal'}
       <MobileChartBar
         {activeSymbol}
         {activeTimeframe}

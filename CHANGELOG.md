@@ -8,6 +8,7 @@ Format penulisan mengacu pada standar [Keep a Changelog](https://keepachangelog.
 ## [Unreleased]
 
 ### 🚀 Ditambahkan (Added)
+- **Layar penuh di iPhone:** ketuk dua kali grafik atau panel indikator untuk membesarkannya, ketuk dua kali lagi atau tekan ikonnya untuk kembali.
 - **Versi iPhone (cubitrade):** shell sentuh dengan navigasi bawah, PWA yang bisa dipasang dari Safari, dan build IPA lewat GitHub Actions.
 
 ### 🔄 Diubah (Changed)

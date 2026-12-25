@@ -41,6 +41,8 @@
       <dd>{$tr('Ndelok rego sak durunge', 'Melihat harga sebelumnya', 'Move through price history')}</dd>
       <dt>{$tr('Cubit loro driji', 'Cubit dua jari', 'Pinch')}</dt>
       <dd>{$tr('Nggedhekno utawa nyilikno chart', 'Memperbesar atau memperkecil grafik', 'Zoom the chart')}</dd>
+      <dt>{$tr('Ketuk ping pindho', 'Ketuk dua kali', 'Double-tap')}</dt>
+      <dd>{$tr('Chart kebak layar, baleni kanggo metu', 'Grafik layar penuh, ulangi untuk keluar', 'Full-screen chart, repeat to exit')}</dd>
       <dt>{$tr('Gulung jeneng simbol', 'Gulir nama simbol di bawah', 'Scroll the symbol name')}</dt>
       <dd>{$tr('Ganti simbol teko watchlist', 'Berpindah simbol di watchlist', 'Step through your watchlist')}</dd>
       <dt>{$tr('Ikon potlot', 'Ikon pensil', 'Pencil icon')}</dt>

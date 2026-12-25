@@ -48,6 +48,7 @@ Alert harga diperiksa selama aplikasi terbuka. iOS membekukan aplikasi yang bera
 ## Cara pakai
 
 - **Geser satu jari** untuk melihat harga sebelumnya, **cubit dua jari** untuk memperbesar grafik.
+- **Ketuk dua kali grafik** untuk layar penuh. Ketuk dua kali lagi, atau tekan ikon kotak di kanan atas, untuk kembali.
 - **Gulir nama simbol atau timeframe** di bilah bawah untuk berpindah cepat. Ketuk untuk membuka daftar lengkap.
 - **Ikon pensil** membuka semua alat gambar. Alat yang diberi bintang tampil di bilah mengambang.
 - **Ikon grafik garis** membuka katalog indikator.

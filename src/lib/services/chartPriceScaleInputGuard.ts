@@ -22,6 +22,23 @@
  * selalu diarahkan ke `beginPriceScale` / `priceScaleBy` / `resetPriceScale`.
  */
 
+export interface PlotDoubleTap {
+  chart: any;
+  /** Panel yang diketuk, mis. `price` atau panel RSI. */
+  paneId: string | null;
+  paneCount: number;
+}
+
+let plotDoubleTapHandler: ((tap: PlotDoubleTap) => void) | null = null;
+
+/**
+ * Mengambil alih ketuk dua kali di area plot (bawaan engine: membesarkan panel) untuk mode layar penuh iPhone.
+ * Ketukan di sumbu, separator, dan objek gambar tidak sampai ke sini. `null` mengembalikan perilaku bawaan.
+ */
+export function setPlotDoubleTapHandler(handler: ((tap: PlotDoubleTap) => void) | null): void {
+  plotDoubleTapHandler = handler;
+}
+
 export function attachPriceScaleInputGuard(cellOrChart: any): void {
   if (!cellOrChart) return;
   const chart = cellOrChart.chart || cellOrChart.inner || cellOrChart;
@@ -94,6 +111,15 @@ export function attachPriceScaleInputGuard(cellOrChart: any): void {
         return null;
       }
       return origDrawingsCursor.call(deps, x, y);
+    };
+  }
+
+  const origDataDblClick = deps.dataDblClick;
+  if (typeof origDataDblClick === 'function') {
+    deps.dataDblClick = function (x: number, y: number) {
+      if (!plotDoubleTapHandler) return origDataDblClick.call(deps, x, y);
+      const pane = native.paneNodeAtY?.(y) ?? native.nearestPaneToY?.(y) ?? null;
+      plotDoubleTapHandler({ chart, paneId: pane?.id ?? null, paneCount: chart?.panes?.list?.()?.length ?? 1 });
     };
   }
 
