@@ -103,6 +103,7 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   discordNotificationEnabled: false,
   discordWebhookUrl: '',
   showWatermark: true,
+  showCrosshairPercent: true,
   showGrid: false,
   gridMode: 'hidden',
   showReplayBar: false,

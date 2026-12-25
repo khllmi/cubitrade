@@ -469,6 +469,8 @@ export interface AppSettings {
   discordNotificationEnabled?: boolean;
   discordWebhookUrl?: string;
   showWatermark: boolean;
+  /** Tampilkan jarak persen dari harga terakhir pada label garis silang. */
+  showCrosshairPercent?: boolean;
   showGrid: boolean;
   gridMode?: GridMode;
   showReplayBar: boolean;

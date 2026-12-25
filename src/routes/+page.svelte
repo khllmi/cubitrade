@@ -21,6 +21,7 @@
   import MobileWelcome from '../lib/components/mobile/MobileWelcome.svelte';
   import { isIosDevice, isStandalonePwa, resolveStandaloneHeight } from '../lib/utils/mobilePlatform';
   import { setPlotDoubleTapHandler } from '../lib/services/chartPriceScaleInputGuard';
+  import { setCrosshairPercentEnabled } from '../lib/services/crosshairPercentLabel';
   import { mobileViewport } from '../lib/utils/mobileViewport.svelte';
   import { isTauriEnvironment } from '../lib/utils/tauriEnv';
   import { loadLazyComponent, getCachedComponent } from '../lib/utils/lazyComponent';
@@ -340,6 +341,8 @@
       root.style.removeProperty('--app-height');
     };
   });
+
+  $effect(() => setCrosshairPercentEnabled(appSettings.showCrosshairPercent !== false));
 
   // Mode layar penuh: grafik (atau panel yang diketuk) memenuhi layar tanpa bilah bawah
   let isFullChart = $state(false);
@@ -2781,6 +2784,12 @@
         {activePriceStyle}
         isWatchlisted={isActiveSymbolWatchlisted}
         isReplayActive={replaySnapshot.active}
+        showPercent={appSettings.showCrosshairPercent !== false}
+        onTogglePercent={(next) => handleUpdateSettings({ showCrosshairPercent: next })}
+        onOpenChartSettings={() => {
+          settingsInitialTab = 'chart';
+          isSettingsModalOpen = true;
+        }}
         onClose={() => (mobileSheet = null)}
         onPriceStyleChange={handlePriceStyleChange}
         onToggleWatchlist={handleToggleActiveWatchlist}

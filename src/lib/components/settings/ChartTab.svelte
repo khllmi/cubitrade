@@ -331,6 +331,19 @@
     />
   </div>
 
+  <!-- Persentase ke harga yang disentuh -->
+  <div class="setting-row">
+    <div class="setting-info">
+      <span class="setting-label">{$tr('Persen nang rego sing didemek', 'Persentase ke Harga yang Disentuh', 'Percent to Touched Price')}</span>
+      <span class="setting-desc">{$tr('Pas chart didemek, ketokno pirang persen teko rego saiki nang rego iku', 'Saat grafik disentuh, tampilkan berapa persen dari harga sekarang ke harga tersebut', 'When you touch the chart, show how far that price is from the current price')}</span>
+    </div>
+    <ToggleSwitch
+      checked={settings.showCrosshairPercent !== false}
+      label={$tr('Persen nang rego sing didemek', 'Persentase ke Harga yang Disentuh', 'Percent to Touched Price')}
+      onchange={(next) => onUpdateSettings({ showCrosshairPercent: next })}
+    />
+  </div>
+
   <!-- Hitung Mundur Penutupan Lilin (Countdown to Bar Close) -->
   <div class="setting-row">
     <div class="setting-info">

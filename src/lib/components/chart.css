@@ -838,3 +838,26 @@
 
 
 
+
+/* Label garis silang: harga dan jarak persen dari harga terakhir */
+.crosshair-percent-chip {
+  position: absolute;
+  right: 0;
+  z-index: 6;
+  box-sizing: border-box;
+  padding: 3px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  transform: translateY(-50%);
+  border-radius: 6px;
+  background: var(--text-main);
+  color: var(--bg-surface);
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.crosshair-percent-chip[hidden] {
+  display: none;
+}

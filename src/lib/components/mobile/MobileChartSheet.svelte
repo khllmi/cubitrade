@@ -8,11 +8,14 @@
     ChartNoAxesCombined,
     FileSpreadsheet,
     History,
+    Percent,
+    Settings,
     Layers2,
     Share,
     Star,
     TableProperties,
   } from '@lucide/svelte';
+  import ToggleSwitch from '../common/ToggleSwitch.svelte';
   import MobileSheet from './MobileSheet.svelte';
   import { tr } from '../../i18n';
   import type { RightDockTab } from '../../services/workspaceShellService';
@@ -22,6 +25,9 @@
     activePriceStyle: string;
     isWatchlisted: boolean;
     isReplayActive: boolean;
+    showPercent: boolean;
+    onTogglePercent: (next: boolean) => void;
+    onOpenChartSettings: () => void;
     onClose: () => void;
     onPriceStyleChange: (style: string) => void;
     onToggleWatchlist: () => void;
@@ -36,6 +42,9 @@
     activePriceStyle,
     isWatchlisted,
     isReplayActive,
+    showPercent,
+    onTogglePercent,
+    onOpenChartSettings,
     onClose,
     onPriceStyleChange,
     onToggleWatchlist,
@@ -77,6 +86,15 @@
     {/each}
   </div>
 
+  <div class="entry">
+    <Percent size={21} />
+    <span class="grow">{$tr('Persen nang rego sing didemek', 'Persentase ke harga yang disentuh', 'Percent to touched price')}</span>
+    <ToggleSwitch
+      checked={showPercent}
+      label={$tr('Persen nang rego sing didemek', 'Persentase ke harga yang disentuh', 'Percent to touched price')}
+      onchange={onTogglePercent}
+    />
+  </div>
   {@render entry(BellPlus, $tr('Gawe alert rego', 'Buat alert harga', 'Create price alert'), onCreateAlert)}
   {@render entry(
     Star,
@@ -90,6 +108,7 @@
   {@render entry(History, isReplayActive ? $tr('Tutup Replay', 'Tutup Replay', 'Close Replay') : 'Bar Replay', onToggleReplay)}
   {@render entry(Share, $tr('Bagekno gambar chart', 'Bagikan gambar grafik', 'Share chart image'), onShareSnapshot)}
   {@render entry(FileSpreadsheet, $tr('Ekspor data CSV', 'Ekspor data CSV', 'Export CSV data'), onExportCsv)}
+  {@render entry(Settings, $tr('Setelan chart', 'Pengaturan grafik', 'Chart settings'), onOpenChartSettings)}
 </MobileSheet>
 
 <style>
@@ -122,7 +141,12 @@
     background: var(--brand-primary);
     color: var(--on-brand-primary);
   }
+  .grow {
+    flex: 1;
+  }
   .entry {
+    box-sizing: border-box;
+    color: var(--text-main);
     width: 100%;
     min-height: 50px;
     padding: 0;

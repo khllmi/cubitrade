@@ -22,6 +22,8 @@
  * selalu diarahkan ke `beginPriceScale` / `priceScaleBy` / `resetPriceScale`.
  */
 
+import { attachCrosshairPercentLabel } from './crosshairPercentLabel';
+
 export interface PlotDoubleTap {
   chart: any;
   /** Panel yang diketuk, mis. `price` atau panel RSI. */
@@ -67,6 +69,7 @@ export function attachPriceScaleInputGuard(cellOrChart: any): void {
   }
 
   const deps = input.deps;
+  attachCrosshairPercentLabel(native);
 
   /**
    * Memeriksa apakah suatu koordinat kanvas (x, y) berada di luar area data plot
