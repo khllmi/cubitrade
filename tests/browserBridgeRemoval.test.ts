@@ -26,13 +26,9 @@ describe('Penghapusan End-to-End Browser Bridge & Smart Clipboard Watcher (#169)
       );
     }
 
-    // Pastikan peluncur tautan eksternal standar tetap dipertahankan untuk Buy Me Coffee dsb.
+    // Pastikan peluncur tautan eksternal standar tetap dipertahankan
     assert.equal(existsSync(resolve(process.cwd(), 'src/lib/services/urlService.ts')), true);
     assert.equal(existsSync(resolve(process.cwd(), 'tests/urlService.test.ts')), true);
-
-    const statusBarSrc = readRepoFile('src/lib/components/StatusBar.svelte');
-    assert.match(statusBarSrc, /openExternalUrl/);
-    assert.match(statusBarSrc, /Buy Me Coffee/);
   });
 
   test('2. SettingsModal memperbarui label tab system serta GeneralTab, SystemTab, dan HelpTab bersih dari Browser Bridge', () => {

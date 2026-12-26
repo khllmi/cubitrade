@@ -10,18 +10,14 @@ describe('localizeBrokerBridgeError: pesan error Rust dipetakan ke 3 bahasa', ()
     ['Gagal membaca socket: reset', /socket/i, /socket/i, /socket/i],
     ['Timeout menunggu konfirmasi (ACK) dari EA TrawanganMT5Bridge.mq5. Pastikan x', /ACK/, /ACK/, /ACK/],
   ];
-  for (const [raw, jv, id, en] of cases) {
+  for (const [raw, , id, en] of cases) {
     test(`memetakan "${raw.slice(0, 32)}"`, () => {
-      const outJv = localizeBrokerBridgeError(raw, 'jv');
       const outId = localizeBrokerBridgeError(new Error(raw), 'id');
       const outEn = localizeBrokerBridgeError(raw, 'en');
-      assert.notEqual(outJv, raw);
       assert.notEqual(outId, raw);
       assert.notEqual(outEn, raw);
-      assert.match(outJv, jv);
       assert.match(outId, id);
       assert.match(outEn, en);
-      assert.notEqual(outJv, outId);
       assert.notEqual(outId, outEn);
     });
   }

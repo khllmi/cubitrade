@@ -1,10 +1,8 @@
 /**
- * Arekan Localization Engine (`src/lib/i18n/index.ts`)
+ * Mesin lokalisasi (`src/lib/i18n/index.ts`): Bahasa Indonesia (default) dan English.
  *
- * Sistem lokalisasi 3 bahasa ringan (Zero External Bloat) dengan:
- * - `jv` (Default): Basa Jawa Ngoko Arekan Cadas / Suroboyoan
- * - `id`: Bahasa Indonesia
- * - `en`: English
+ * Teks Jawa bawaan proyek asal sudah tidak bisa dipilih. Argumen pertama `$tr(...)` dan
+ * `trInstant(...)` masih berupa teks itu agar pemanggil lama tetap cocok, tetapi diabaikan.
  *
  * Istilah teknis pasar (Candlestick, Timeframe, Watchlist, Entry, Stop Loss, Take Profit,
  * Bullish, Bearish, Leverage, Lot, R-Multiple) tetap dipertahankan dalam bahasa Inggris standar.
@@ -21,145 +19,11 @@ export const SUPPORTED_LANGUAGES: ReadonlyArray<{
   label: string;
   badge: string;
 }> = [
-  { code: 'jv', shortLabel: 'JV', label: 'Jawa Ngoko Arekan (Default)', badge: 'ꦗꦮ' },
   { code: 'id', shortLabel: 'ID', label: 'Bahasa Indonesia', badge: 'ID' },
   { code: 'en', shortLabel: 'EN', label: 'English', badge: 'EN' }
 ] as const;
 
 const dictionaries: Record<AppLanguage, Record<string, string>> = {
-  jv: {
-    // Common
-    'common.done': 'Beres, Gas!',
-    'common.close': 'Tutupen',
-    'common.cancel': 'Gak Sido',
-    'common.save': 'Simpenen',
-    'common.delete': 'Busek',
-    'common.copied': 'Wis Kesalin!',
-    'common.reset': 'Balikno Awal',
-
-    // Top bar & Header
-    'header.searchPlaceholder': 'Golek koin, saham IDX, emas utawa makro (Ctrl+K)...',
-    'header.settings': 'Setelan',
-    'header.tutorial': 'Tutorial',
-    'header.indicators': 'Indikator',
-    'header.addTab': 'Bukak tab chart anyar',
-    'header.langTooltip': 'Ganti Basa (Jawa Arekan / Indo / Inggris)',
-    'header.watchlistAdd': 'Lebokno nang Watchlist',
-    'header.watchlistRemove': 'Busek teko Watchlist',
-    'header.providerSwitch': 'Ganti Bursa / Sumber Data',
-
-    // Right Dock Rail
-    'dock.watchlist': 'Watchlist & Rega Live',
-    'dock.alerts': 'Price Alerts',
-    'dock.objects': 'Object Tree & Indikator',
-    'dock.datawindow': 'Data Window Inspector',
-    'dock.plan': 'Trade Plan: Preview, Form, Teks & Vault',
-    'dock.events': 'Kalender Makroekonomi',
-    'dock.chat': 'Rembug (AI Chat)',
-    'dock.order': 'Order Manual & Broker (Opsional)',
-    'dock.pine': 'Pine Script v6 IDE & Backtester',
-    'dock.hidePanel': 'Singidno Panel',
-    'dock.openPanel': 'Bukak Panel',
-
-    // Trade Plan & Docked Thesis Preview
-    'plan.tabPreview': 'Preview',
-    'plan.tabForm': 'Form',
-    'plan.tabText': 'Teks',
-    'plan.tabHistory': 'Riwayat',
-    'plan.editBtn': 'Edit',
-    'plan.editInForm': 'Oprek plan iki nang Form',
-    'plan.copyMarkdown': 'Salin tabel Markdown plan iki',
-    'plan.newPlan': 'Gawe Plan Anyar',
-    'plan.deletePlan': 'Busek Plan iki teko Chart',
-    'plan.emptyPreviewTitle': 'Durung Ono Setup Plan Aktif, Rek!',
-    'plan.emptyPreviewDesc': 'Ojok asal pencet Buy/Sell koyok wong ngawur, Cok! Gawe trade plan dhisik nang tab Form utawa paste draf Markdown (Ctrl+V) ben R-multiple karo SL-mu jelas.',
-    'plan.createFirstPlan': 'Gas Gawe Trade Plan',
-    'plan.autoAlerts': 'Pasang Alert Otomatis (Entry, SL & TP)',
-    'plan.applyChanges': 'Simpen Oprekan Plan',
-    'plan.applyToChart': 'Gas Pasang nang Chart',
-
-    // Settings Modal
-    'settings.title': 'Setelan Terminal & Telemetri Sistem',
-    'settings.navGeneral': 'Umum, Basa & Audio',
-    'settings.navAppearance': 'Tema & Werna',
-    'settings.navTypography': 'Tipografi & Teks',
-    'settings.navChart': 'Kanvas & Grafik',
-    'settings.navProfile': 'Profil & Watermark',
-    'settings.navFeed': 'Data Feed Pasar',
-    'settings.navBroker': 'Broker & Eksekusi',
-    'settings.navMcp': 'Local MCP Bridge',
-    'settings.navRembug': 'Rembug (AI Chat)',
-    'rembug.title': 'Rembug',
-    'rembug.emptyNoProfileTitle': 'Durung Ono Profil LLM',
-    'rembug.emptyNoProfileDesc': 'Sambungna Ollama, LM Studio, utawa API cloud pilihanmu nang setelan. Nol paywall, API key dienkripsi lokal.',
-    'rembug.emptyReadyDesc': 'Ayo rembug setup chart, risiko, utawa Pine Script iki, Rek.',
-    'rembug.openSettingsBtn': 'Atur Profil LLM',
-    'rembug.inputPlaceholder': 'Takok struktur chart, plan, utawa Pine...',
-    'rembug.setupFirstPlaceholder': 'Atur profil LLM dhisik nang Settings...',
-    'settings.navSystem': 'Sistem & Telemetri',
-    'settings.navAbout': 'Tentang & Lisensi',
-    'settings.navHelp': 'Bantuan & Shortcut',
-    'settings.langLabel': 'Basa Terminal (Language)',
-    'settings.langDesc': 'Pilih basa antarmuka terminal. Default nggawe Basa Jawa Ngoko Arekan Cadas!',
-    'settings.replayTutorialLabel': 'Tutorial Start-Up Interaktif',
-    'settings.replayTutorialDesc': 'Bingung cara nggawe Draw by Holding, Trade Plan, utawa konek Broker? Puterno maneh tutorial awal.',
-    'settings.replayTutorialBtn': 'Puterno Tutorial Maneh',
-
-    // About & License
-    'about.tagline': 'Penerawangan Tajem Nembus Kabut Manipulasi Pasar · Gratis Pol Selawase!',
-    'about.desc': 'Terminal charting multi-aset & kripto desktop super entheng (~45 MB RAM) tenogo Tauri v2 Rust, WebGL2 Vela 120 FPS, lan Pine Script v6 lokal. Charting murni tanpa paywall, ditambah opsi koneksi eksekusi broker manual nek koen butuh.',
-    'about.licenseTitle': 'Lisensi Apache 2.0 + Atribusi Wajib (NOTICE)',
-    'about.licenseBody': 'Dirilis nganggo Apache License 2.0. Bebas dioprek lan di-fork, TAPI sopo wae sing nge-fork utawa nyebarno ulang WAJIB nyantumno kredit asli secara JELAS & KLIR nang dokumentasi lan menu Tentang Aplikasi sesuai berkas NOTICE. Dilarang ndaku karya wong liyo, Cok!',
-
-    // Startup Spotlight Tour
-    'tour.badge': 'PANDUAN KILAT CUBITRADE',
-    'tour.skip': 'Skip Wae Lah',
-    'tour.prev': 'Mbalik',
-    'tour.next': 'Lanjut Gas',
-    'tour.finish': 'Sikat! Mulai Nganalisa',
-    'tour.step1Title': 'Sugeng Rawuh nang cubitrade, Rek!',
-    'tour.step1Body': 'Terminal charting desktop gratis pol, entheng puol (~45 MB RAM), gak pake langganan larang-larang! Sakdurunge gas nganalisa market, pilih dhisik basa lan mode werna sing paling cocok karo matamu.',
-    'tour.step2Title': 'Golek Koin, Saham IDX, Emas & Makro (Ctrl+K)',
-    'tour.step2Body': 'Ketik langsung huruf opo wae nang kanvas utawa pencet Ctrl+K! Kabeh ono: Kripto (Binance, Indodax IDR, Bitunix), Indeks Makro (TOTAL, TOTAL2, BTC.D), Saham Indo (BBCA.JK), sampek Emas COMEX (XAUUSD / GC=F), gratis tanpa API key!',
-    'tour.step3Title': 'Draw by Holding (Shift+D / ~) & Scribble Erase',
-    'tour.step3Body': 'Gak perlu klak-klik toolbar bolak-balik! Tahan tombol ~ utawa pencet Shift+D, terus goresno kursor nang chart: garis lurus dadi Trendline, kotak dadi Box, zig-zag langsung mbusek gambar! Cepet pol gawe nandani SNR & FVG.',
-    'tour.step4Title': 'Tab Plan & Docked Thesis Preview (Ctrl+Shift+P)',
-    'tour.step4Body': 'Kartu tesis saiki wis dipindah rapi nang jero Tab Plan panel tengen (sub-tab Preview) ben chart-mu resik gak ketutupan! Koen isok nulis nang Form, paste tabel Markdown (Ctrl+V), ngitung Dual-Entry + R-Multiple otomatis, lan nyimpen nang Vault.',
-    'tour.step5Title': 'Pine Script v6 IDE (Alt+E) & Snapshot Ultra HD 6x',
-    'tour.step5Body': 'Pasang indikator sak karepmu tanpa kuota! Bukak editor Pine v6 nang sebelah chart (Alt+E) sing mlaku nang Web Worker lokal. Nek analisa wis mateng, pencet Ctrl+Shift+S gawe ekspor gambar bening sampek 6x resolusi lengkap karo Thesis Side Panel!',
-    'tour.step6Title': 'Koneksi Broker Opsional (Binance, Bitunix, MT5 CFD)',
-    'tour.step6Body': 'Default-e cubitrade iku murni charting ben koen gak gampang FOMO pencet Buy/Sell, Cok! Tapi nek koen wis siap tempur, bukak Setelan -> Broker & Eksekusi gawe ngaktifno Manual Order Ticket nang Binance, Bitunix, utawa MT5 CFD lokal.',
-
-    // Broker & Execution Bridge
-    'broker.tabTitle': 'Opt-In Execution Bridge (Binance, Bitunix & MT5 CFD)',
-    'broker.tabSubtitle': '100% Opsional (Default OFF). Order dieksekusi MANUAL teko tab Order, terpisah tegas teko Trade Plan.',
-    'broker.step1Title': 'Tahap 1: Persetujuan Risiko Mandiri (Wajib)',
-    'broker.step1Warn': 'PERINGATAN KERAS: Kabeh API Key & Secret disimpen terenkripsi LOKAL nang laptop/PC-mu dewe tanpa server cloud cubitrade. Risiko salah input lot, leverage, likuidasi, utawa rugi market 100% tanggung jawabmu pribadi!',
-    'broker.step1ConfirmPlaceholder': 'Ketik GAS utawa SETUJU gawe mbukak kunci...',
-    'broker.step1UnlockBtn': 'Bukak Kunci Setelan Broker',
-    'broker.masterSwitchLabel': 'Aktifno Tab Manual Order Ticket nang Dock Kanan',
-    'broker.masterSwitchDesc': 'Nek dipateni, kabeh tombol Buy/Sell lan ikon tab Order ilang resik teko layar.',
-    'broker.orderTabTitle': 'MANUAL ORDER TICKET',
-    'broker.planSeparatedNotice': 'Terpisah tegas teko Trade Plan: kabeh angka order wajib koen lebokno manual!',
-    // Local MCP Bridge
-    'mcp.tabTitle': 'Local MCP Bridge (Konteks & Kanvas AI Lokal)',
-    'mcp.tabSubtitle': '100% Opsional (Default OFF). Secara bawaan Read-Only; mutasi kanvas kudu diidini dewe lan nul akses order broker.',
-    'mcp.enableLabel': 'Aktifno Server MCP Lokal (127.0.0.1)',
-    'mcp.enableDesc': 'Ngebukak endpoint Streamable HTTP lokal + nulis berkas runtime gawe proxy stdio `trawangan-mcp`.',
-    'mcp.readOnlyGuard': '27 Tool (16 Baca + 11 Mutasi Opt-In), 13 Resource, 8 Prompt + Push Subscriptions. Terisolasi mutlak teko Opt-In Execution Bridge.',
-    'mcp.allowMutationsLabel': 'Idini Mutasi Chart, Indikator, Coretan, Plan & Alert (Otonom)',
-    'mcp.allowMutationsDesc': 'Default OFF. Nek murup, agen AI isok pindah pair, coret kanvas (`source: mcp`), masang indikator, gawe Trade Plan, & pasang Price Alert langsung tanpa popup.',
-    'mcp.mutationsWarning': 'Mode Otonom Urup: Agen isok gerak bebas nang kanvas, tapi eksekusi order broker/MT5 tetep DIBLOKIR total (`ADR-0031`).',
-    'mcp.portLabel': 'Port Loopback Streamable HTTP',
-    'mcp.applyPort': 'Simpen Port',
-    'mcp.tokenLabel': 'Bearer Token Lokal (256-bit)',
-    'mcp.regenerateToken': 'Gawe Token Anyar',
-    'mcp.copyClaudeConfig': 'Salin Config Claude Desktop (stdio)',
-    'mcp.copyHttpConfig': 'Salin Config Streamable HTTP',
-    'mcp.selfTest': 'Self-Test (server/discover)',
-    'mcp.recentActivity': 'Aktivitas MCP Keri Dewe (20 Terakhir)',
-    'mcp.subscribersLabel': 'Subscriber Aktif'
-  },
   id: {
     // Common
     'common.done': 'Selesai',
@@ -176,7 +40,7 @@ const dictionaries: Record<AppLanguage, Record<string, string>> = {
     'header.tutorial': 'Tutorial',
     'header.indicators': 'Indikator',
     'header.addTab': 'Buka tab chart baru',
-    'header.langTooltip': 'Ganti Bahasa (Jawa Arekan / Indonesia / English)',
+    'header.langTooltip': 'Ganti Bahasa (Indonesia / English)',
     'header.watchlistAdd': 'Tambahkan ke Watchlist',
     'header.watchlistRemove': 'Hapus dari Watchlist',
     'header.providerSwitch': 'Ganti Bursa / Data Feed',
@@ -233,7 +97,7 @@ const dictionaries: Record<AppLanguage, Record<string, string>> = {
     'settings.navAbout': 'Tentang Aplikasi',
     'settings.navHelp': 'Bantuan & Shortcut',
     'settings.langLabel': 'Bahasa Antarmuka (Language)',
-    'settings.langDesc': 'Pilih bahasa tampilan aplikasi (Jawa Ngoko Arekan, Indonesia, atau Inggris).',
+    'settings.langDesc': 'Pilih bahasa tampilan aplikasi (Indonesia atau Inggris).',
     'settings.replayTutorialLabel': 'Panduan Tutorial Start-Up',
     'settings.replayTutorialDesc': 'Putar ulang tur pengenalan fitur utama cubitrade dari awal.',
     'settings.replayTutorialBtn': 'Buka Tutorial Start-Up',
@@ -309,7 +173,7 @@ const dictionaries: Record<AppLanguage, Record<string, string>> = {
     'header.tutorial': 'Tutorial',
     'header.indicators': 'Indicators',
     'header.addTab': 'Open new chart tab',
-    'header.langTooltip': 'Switch Language (Javanese Arekan / Indonesian / English)',
+    'header.langTooltip': 'Switch Language (Indonesian / English)',
     'header.watchlistAdd': 'Add to Active Watchlist',
     'header.watchlistRemove': 'Remove from Active Watchlist',
     'header.providerSwitch': 'Switch Exchange / Data Feed',
@@ -428,44 +292,40 @@ const dictionaries: Record<AppLanguage, Record<string, string>> = {
   }
 };
 
-export const currentLanguage = writable<AppLanguage>('jv');
+export const currentLanguage = writable<AppLanguage>('id');
 
 export function getAppLanguage(): AppLanguage {
   return get(currentLanguage);
 }
 
 export function setAppLanguage(lang: AppLanguage | undefined | null): void {
-  const valid: AppLanguage = lang === 'id' || lang === 'en' || lang === 'jv' ? lang : 'jv';
+  const valid: AppLanguage = lang === 'en' ? 'en' : 'id';
   currentLanguage.set(valid);
   if (typeof document !== 'undefined') {
     document.documentElement.lang = valid;
   }
 }
 
-export function getNextLanguage(current: AppLanguage = 'jv'): AppLanguage {
-  if (current === 'jv') return 'id';
-  if (current === 'id') return 'en';
-  return 'jv';
+export function getNextLanguage(current: AppLanguage = 'id'): AppLanguage {
+  return current === 'id' ? 'en' : 'id';
 }
 
 export function translateInstant(lang: AppLanguage, key: string): string {
-  return dictionaries[lang]?.[key] ?? dictionaries.jv[key] ?? key;
+  return dictionaries[lang]?.[key] ?? dictionaries.id[key] ?? key;
 }
 
-export function trInstant(jv: string, id: string, en: string, lang?: AppLanguage): string {
+export function trInstant(_legacy: string, id: string, en: string, lang?: AppLanguage): string {
   const active = lang ?? get(currentLanguage);
-  if (active === 'id') return id;
-  if (active === 'en') return en;
-  return jv;
+  return active === 'en' ? en : id;
 }
 
 export const t: Readable<(key: string) => string> = derived(
   currentLanguage,
-  ($lang) => (key: string) => dictionaries[$lang]?.[key] ?? dictionaries.jv[key] ?? key
+  ($lang) => (key: string) => dictionaries[$lang]?.[key] ?? dictionaries.id[key] ?? key
 );
 
-export const tr: Readable<(jv: string, id: string, en: string) => string> = derived(
+export const tr: Readable<(_legacy: string, id: string, en: string) => string> = derived(
   currentLanguage,
-  ($lang) => (jv: string, id: string, en: string) =>
-    $lang === 'id' ? id : $lang === 'en' ? en : jv
+  ($lang) => (_legacy: string, id: string, en: string) =>
+    $lang === 'en' ? en : id
 );

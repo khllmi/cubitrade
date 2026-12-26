@@ -24,7 +24,7 @@ describe('URL Service Unit Tests', () => {
       }
     };
 
-    const targetUrl = 'https://saweria.co/arthex1204';
+    const targetUrl = 'https://github.com/khllmi/cubitrade';
     await openExternalUrl(targetUrl);
 
     assert.equal(openedUrl, targetUrl);

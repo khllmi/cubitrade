@@ -63,6 +63,7 @@
     getFavoriteTools,
     hydrateDrawingToolsFromPersistence,
     toggleFavoritesBarVisible,
+    setFavoritesBarVisible,
   } from '../lib/services/drawingToolsService';
   import {
     ensureNotificationPermission,
@@ -228,9 +229,9 @@
     registerUserThemes(appSettings.savedUserThemes || []);
   });
 
-  // Sinkronisasi bahasa reaktif (default 'jv' Jawa Ngoko Arekan)
+  // Sinkronisasi bahasa reaktif (default Indonesia)
   $effect(() => {
-    setAppLanguage(appSettings.language ?? 'jv');
+    setAppLanguage(appSettings.language ?? 'id');
   });
 
   // Jika fitur Broker Execution Bridge dimatikan saat tab 'order' sedang terbuka, kembalikan ke 'watchlist'
@@ -913,10 +914,15 @@
       if (mobileViewport.isMobile) {
         // Panel dock tersimpan tidak dibuka otomatis agar grafik langsung terlihat penuh
         workspaceShellService.closeRightDock();
+      } else if (!storage.getUiPreferenceSync<boolean>('desktop_compact_applied')) {
+        // Sekali saja: mulai dari tampilan ringkas. Setelah itu pilihan pengguna yang berlaku.
+        workspaceShellService.closeRightDock();
+        setFavoritesBarVisible(false);
+        void storage.setUiPreference('desktop_compact_applied', true).catch(() => {});
       }
       if (!appSettings.hasCompletedOnboarding) {
         if (mobileViewport.isMobile) {
-          handleUpdateSettings({ language: 'id', colorModePreference: 'dark' });
+          handleUpdateSettings({ colorModePreference: 'dark' });
           isMobileWelcomeOpen = true;
         } else {
           isStartupTutorialOpen = true;
@@ -2382,7 +2388,7 @@
       void sessionController?.setCfdPriceSide(side);
       workspaceSession.triggerAutoSave();
     }}
-    language={appSettings.language ?? 'jv'}
+    language={appSettings.language ?? 'id'}
     onLanguageChange={(lang) => handleUpdateSettings({ language: lang })}
     onOpenStartupTutorial={() => (isStartupTutorialOpen = true)}
   />
@@ -2835,7 +2841,7 @@
     {/if}
     {#if isMobileWelcomeOpen}
       <MobileWelcome
-        language={appSettings.language ?? 'jv'}
+        language={appSettings.language ?? 'id'}
         onLanguageChange={(lang) => handleUpdateSettings({ language: lang })}
         onDone={() => {
           isMobileWelcomeOpen = false;
@@ -2847,6 +2853,7 @@
   {:else}
   <!-- Bottom System Status Bar (Fixed 26px) -->
   <StatusBar
+    chartController={workspaceMode === 'terminal' ? sessionController : null}
     isConsoleOpen={isConsoleDrawerOpen}
     settings={appSettings}
     session={chartSessionState.session}
@@ -3172,8 +3179,8 @@
     height: 100vh;
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    padding: 2px;
+    gap: 1px;
+    padding: 0;
     background-color: var(--bg-shell, #08080A);
     color: var(--text-main);
     overflow: hidden;
@@ -3185,7 +3192,7 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 1px;
     min-height: 0;
     overflow: hidden;
     position: relative;
@@ -3196,7 +3203,7 @@
     display: flex;
     flex-direction: row;
     flex: 1;
-    gap: 2px;
+    gap: 1px;
     width: 100%;
     height: 100%;
     min-height: 0;

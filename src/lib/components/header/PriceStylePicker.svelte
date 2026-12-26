@@ -71,12 +71,12 @@
 <div class="price-style-picker-group">
   <button
     type="button"
+    aria-label="Gaya Grafik: {currentOption.label}"
     class="style-trigger-btn {showMenu ? 'open' : ''}"
     use:tooltip={{ label: `Gaya Grafik: ${currentOption.label}`, commandId: 'cycle-price-style', placement: 'bottom' }}
     onclick={() => (showMenu = !showMenu)}
   >
     <ActiveIcon size={13} class="trigger-icon {activePriceStyle === 'heikinashi' ? 'text-brand' : 'text-cyan-accent'}" />
-    <span class="trigger-label">{currentOption.label}</span>
     <ChevronDown size={11} class="dropdown-chevron {showMenu ? 'open' : ''}" />
   </button>
 
@@ -157,9 +157,9 @@
   .style-trigger-btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    height: 26px;
-    padding: 0 8px;
+    gap: 3px;
+    height: 24px;
+    padding: 0 5px;
     background: transparent;
     border: 1px solid transparent;
     border-radius: 4px;
@@ -194,10 +194,6 @@
 
   :global(.text-cyan-accent) {
     color: var(--color-cyan, #06b6d4);
-  }
-
-  .trigger-label {
-    letter-spacing: -0.01em;
   }
 
   .dropdown-chevron {

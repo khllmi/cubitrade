@@ -81,7 +81,7 @@ export function resolveBrokerDefaultProtection(
 const DEFAULT_THEME_REVISION = 1;
 
 export const DEFAULT_APP_SETTINGS: AppSettings = {
-  language: 'jv',
+  language: 'id',
   hasCompletedOnboarding: false,
   executionBridgeEnabled: false,
   executionRiskAccepted: false,
@@ -230,9 +230,7 @@ export function resolveAppSettings(saved?: Partial<AppSettings> | null): AppSett
     ...DEFAULT_APP_SETTINGS,
     ...sanitizedSaved,
     language:
-      saved.language === 'jv' || saved.language === 'id' || saved.language === 'en'
-        ? saved.language
-        : 'jv',
+      saved.language === 'en' ? 'en' : 'id',
     hasCompletedOnboarding:
       typeof saved.hasCompletedOnboarding === 'boolean'
         ? saved.hasCompletedOnboarding

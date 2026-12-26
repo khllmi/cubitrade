@@ -102,6 +102,16 @@
     z-index: 15;
   }
 
+  /* Desktop: teks polos di bilah bawah, bukan panel melayang di atas grafik */
+  .range-preset-bar.in-status-bar {
+    gap: 1px;
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    flex-shrink: 0;
+  }
+
   .range-chip-btn {
     appearance: none;
     background: transparent;

@@ -108,7 +108,6 @@
     {:else}
       <Camera size={13} class="camera-icon" />
     {/if}
-    <span class="btn-text">{isProcessing ? 'Rendering...' : 'Snapshot'}</span>
     <ChevronDown size={10} class="dropdown-chevron {showMenu ? 'open' : ''}" />
   </button>
 
@@ -230,10 +229,10 @@
   .snapshot-trigger-btn {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 3px 9px;
-    height: 26px;
-    background-color: var(--bg-elevated);
+    gap: 3px;
+    padding: 0 5px;
+    height: 24px;
+    background: transparent;
     border: none;
     border-radius: var(--radius-sm, 5px);
     color: var(--text-muted);
@@ -270,11 +269,6 @@
   .camera-icon {
     color: var(--brand-primary);
     flex-shrink: 0;
-  }
-
-  .btn-text {
-    font-size: 11px;
-    font-weight: 500;
   }
 
   .dropdown-chevron {

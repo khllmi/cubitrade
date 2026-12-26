@@ -167,7 +167,7 @@
     cfdPriceSide = 'bid',
     cfdQuote = null,
     onCfdPriceSideChange,
-    language = 'jv',
+    language = 'id',
     onLanguageChange,
     onOpenStartupTutorial,
   }: Props = $props();
@@ -431,16 +431,6 @@
       {onToggleHollowCandles}
     />
 
-    <div class="divider"></div>
-
-    <DerivativesTelemetryStrip
-      snapshot={resolvedTelemetry}
-      {livePrice}
-      {liveChange24h}
-    />
-
-    <div class="spacer"></div>
-
     <WorkspaceLayoutMenu
       {currentLayout}
       {onLayoutChange}
@@ -451,23 +441,6 @@
       {onLoadWorkspace}
       {onNewWorkspace}
       {onLog}
-    />
-
-    <div class="divider"></div>
-
-    <ActionsMenu
-      {isReplayActive}
-      {isDrawingToolbarVisible}
-      {currentLayout}
-      {syncConfig}
-      {onToggleReplay}
-      {onToggleDrawingToolbar}
-      {onToggleSyncCrosshair}
-      {onToggleSyncViewport}
-      {onToggleSyncSymbol}
-      {onToggleSyncDrawings}
-      {onToggleSyncIndicators}
-      {onToggleSyncStyle}
     />
 
     <div class="divider"></div>
@@ -493,8 +466,34 @@
           <span class="count-badge mono-nums">{activeIndicators.length}</span>
         {/if}
       </button>
+    </div>
 
-      <SnapshotMenu
+    <ActionsMenu
+      {isReplayActive}
+      {isDrawingToolbarVisible}
+      {currentLayout}
+      {syncConfig}
+      {onToggleReplay}
+      {onToggleDrawingToolbar}
+      {onToggleSyncCrosshair}
+      {onToggleSyncViewport}
+      {onToggleSyncSymbol}
+      {onToggleSyncDrawings}
+      {onToggleSyncIndicators}
+      {onToggleSyncStyle}
+    />
+
+    <div class="spacer"></div>
+
+    <DerivativesTelemetryStrip
+      snapshot={resolvedTelemetry}
+      {livePrice}
+      {liveChange24h}
+    />
+
+    <div class="divider"></div>
+
+    <SnapshotMenu
         {onRequestQuickCopySnapshot}
         {onRequestQuickDownloadSnapshot}
         {onExportCsv}
@@ -504,7 +503,6 @@
         isProcessing={isSnapshotProcessing}
         {chartDimensions}
       />
-    </div>
   </div>
 </header>
 
@@ -518,17 +516,19 @@
   }
 
   .chart-sub-header {
-    height: 36px;
+    height: 32px;
     background-color: var(--bg-container);
     display: flex;
     align-items: center;
-    padding: 0 10px;
-    gap: 7px;
+    padding: 0 6px;
+    gap: 3px;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   .divider {
     width: 1px;
-    height: 14px;
+    height: 16px;
+    margin: 0 3px;
     background-color: var(--border-subtle);
     flex-shrink: 0;
   }
@@ -536,7 +536,7 @@
   .symbol-section {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 1px;
     position: relative;
     flex-shrink: 0;
   }
@@ -545,9 +545,9 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 3px 9px;
-    height: 26px;
-    background-color: var(--bg-elevated);
+    padding: 0 6px;
+    height: 24px;
+    background-color: transparent;
     border: none;
     border-radius: var(--radius-sm, 5px);
     cursor: pointer;
@@ -569,10 +569,10 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     padding: 0;
-    background-color: var(--bg-elevated);
+    background-color: transparent;
     border: none;
     border-radius: var(--radius-sm, 5px);
     color: var(--text-muted);
@@ -588,7 +588,6 @@
 
   .watchlist-star-btn.active {
     color: var(--status-warn);
-    background-color: color-mix(in srgb, var(--status-warn) 14%, transparent);
   }
 
   .watchlist-star-btn.active:hover {
@@ -729,9 +728,9 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    padding: 3px 9px;
-    height: 26px;
-    background-color: var(--bg-elevated);
+    padding: 0 6px;
+    height: 24px;
+    background-color: transparent;
     border: none;
     border-radius: var(--radius-sm, 5px);
     color: var(--text-muted);
@@ -746,7 +745,7 @@
   }
 
   .indicator-header-btn {
-    color: var(--brand-cyan);
+    color: var(--text-main);
   }
 
   .indicator-header-btn:hover {

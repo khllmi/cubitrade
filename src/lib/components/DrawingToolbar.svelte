@@ -1055,8 +1055,8 @@
 <style>
   /* ─── Main Vertical Toolbar (Docked Structural Rail) ─── */
   .drawing-toolbar {
-    width: 44px;
-    min-width: 44px;
+    width: 36px;
+    min-width: 36px;
     height: 100%;
     background-color: var(--bg-container, #141414);
     border: none;
@@ -1091,7 +1091,7 @@
     overflow-y: auto;
     overflow-x: visible;
     scrollbar-width: none;
-    padding: 0 4px;
+    padding: 0 2px;
   }
 
   .toolbar-scroll-container::-webkit-scrollbar {
@@ -1180,12 +1180,12 @@
     position: absolute;
     right: 0;
     bottom: 0;
-    width: 14px;
-    height: 14px;
+    width: 12px;
+    height: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(0, 0, 0, 0.45);
+    background: transparent;
     border: none;
     border-top-left-radius: 4px;
     border-bottom-right-radius: 3px;
@@ -1200,7 +1200,7 @@
   }
 
   .sub-arrow {
-    font-size: 8px;
+    font-size: 7px;
     color: var(--text-dim, #888888);
     line-height: 1;
     transition: transform 0.12s ease;

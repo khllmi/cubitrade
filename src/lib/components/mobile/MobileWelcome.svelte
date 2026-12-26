@@ -14,7 +14,6 @@
 
   const languages: { id: Language; label: string }[] = [
     { id: 'id', label: 'Indonesia' },
-    { id: 'jv', label: 'Jawa' },
     { id: 'en', label: 'English' },
   ];
   const showInstallHint = isIosDevice() && !isStandalonePwa() && !isTauriEnvironment();

@@ -47,7 +47,7 @@
       id: 'welcome',
       title: $t('tour.step1Title'),
       body: $t('tour.step1Body'),
-      shortcut: 'Jawa Arekan · ID · EN',
+      shortcut: 'Indonesia · English',
       highlightRegion: 'center'
     },
     {
@@ -178,7 +178,7 @@
               </span>
               <div class="setup-pills">
                 {#each SUPPORTED_LANGUAGES as lang (lang.code)}
-                  {@const active = (settings.language ?? 'jv') === lang.code}
+                  {@const active = (settings.language ?? 'id') === lang.code}
                   <button
                     type="button"
                     class="setup-pill {active ? 'active' : ''}"

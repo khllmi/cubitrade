@@ -1,7 +1,6 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
   import {
-    Coffee,
     RefreshCw,
     Sparkles,
     Info,
@@ -108,17 +107,6 @@
 
       <!-- Hero Action Buttons -->
       <div class="about-actions-row">
-        <button
-          type="button"
-          class="btn-coffee-saweria"
-          onclick={() => openExternalUrl('https://saweria.co/arthex1204')}
-          title={$tr('Traktir kopi dev trawangan (proyek asal) nang Saweria rek!', 'Dukung pengembang asli trawangan di Saweria', 'Support the original trawangan developer on Saweria')}
-        >
-          <Coffee size={14} class="saweria-coffee-icon" />
-          <span>{$tr('Tukokno Kopi Cak (Saweria)', 'Belikan Saya Kopi (Saweria)', 'Buy Me a Coffee (Saweria)')}</span>
-          <ExternalLink size={12} class="external-pill-icon" />
-        </button>
-
         <button
           type="button"
           class="btn-check-update"
@@ -528,21 +516,6 @@
         </div>
         <span class="link-arrow">↗</span>
       </button>
-
-      <button
-        type="button"
-        class="about-link-card coffee-variant"
-        onclick={() => openExternalUrl('https://saweria.co/arthex1204')}
-      >
-        <div class="link-card-left">
-          <Coffee size={14} class="text-amber" />
-          <div class="link-card-text">
-            <span class="link-card-title">{$tr('Traktir Kopi Saweria (@arthex1204)', 'Saweria Donasi (@arthex1204)', 'Saweria Tip Jar (@arthex1204)')}</span>
-            <span class="link-card-sub">{$tr('Suntikan bensin kopi ben proyek iki tetep gaspol gratis!', 'Dukungan kopi pengembang untuk kelanjutan proyek', 'Support independent development with a coffee')}</span>
-          </div>
-        </div>
-        <span class="link-arrow">↗</span>
-      </button>
     </div>
   </div>
 
@@ -858,7 +831,6 @@
     margin-top: 4px;
   }
 
-  .btn-coffee-saweria,
   .btn-check-update {
     display: inline-flex;
     align-items: center;
@@ -869,16 +841,6 @@
     border-radius: 4px;
     cursor: pointer;
     transition: all 0.15s ease;
-  }
-
-  .btn-coffee-saweria {
-    background: rgba(245, 158, 11, 0.12);
-    border: 1px solid rgba(245, 158, 11, 0.3);
-    color: #f59e0b;
-  }
-
-  .btn-coffee-saweria:hover {
-    background: rgba(245, 158, 11, 0.2);
   }
 
   .btn-check-update {

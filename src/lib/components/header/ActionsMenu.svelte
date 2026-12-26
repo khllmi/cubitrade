@@ -65,7 +65,7 @@
     onclick={() => (showMenu = !showMenu)}
   >
     <SlidersHorizontal size={13} class="trigger-icon" />
-    <span>{$tr('Aksi', 'Actions', 'Actions')}</span>
+    <span>{$tr('Aksi', 'Aksi', 'Actions')}</span>
     {#if isReplayActive}
       <span class="replay-dot" title="Bar Replay Active"></span>
     {/if}
@@ -219,10 +219,10 @@
   .actions-trigger-btn {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 3px 9px;
-    height: 26px;
-    background-color: var(--bg-elevated);
+    gap: 3px;
+    padding: 0 5px;
+    height: 24px;
+    background: transparent;
     border: none;
     border-radius: var(--radius-sm, 5px);
     color: var(--text-muted);

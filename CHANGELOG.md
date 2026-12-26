@@ -13,6 +13,9 @@ Format penulisan mengacu pada standar [Keep a Changelog](https://keepachangelog.
 - **Versi iPhone (cubitrade):** shell sentuh dengan navigasi bawah, PWA yang bisa dipasang dari Safari, dan build IPA lewat GitHub Actions.
 
 ### 🔄 Diubah (Changed)
+- Tampilan desktop lebih ringkas: satu baris toolbar dengan timeframe sebagai menu, tombol sekunder berupa ikon, rel samping lebih ramping, dan preset rentang waktu pindah ke bilah bawah. FPS dan RAM tampil saat Terminal Logs dibuka.
+- Bahasa bawaan menjadi Indonesia. Pilihan Jawa Ngoko Arekan dihapus dan pengaturan lama otomatis pindah ke Indonesia.
+- Tautan donasi Saweria dihapus dari bilah bawah dan Tentang Aplikasi.
 - Watchlist di iPhone ditata ulang: tab untuk setiap daftar, baris besar dengan harga dan perubahan 24 jam, detail simbol, dan urutan yang bisa digeser dengan jari.
 - PWA memperbarui diri saat dibuka atau kembali ke layar, dan waktu build tampil di tab Menu.
 - Bilah alat gambar favorit di iPhone bisa disembunyikan menjadi tab kecil di tepi kanan.

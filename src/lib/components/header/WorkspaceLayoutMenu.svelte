@@ -195,21 +195,15 @@
 
 <div class="workspace-layout-group">
   <button
+    aria-label={activeWorkspace ? `${activeWorkspace.name} (${currentLayoutLabel})` : currentLayoutLabel}
     class="menu-trigger-btn {activeWorkspace ? 'has-active' : ''}"
-    use:tooltip={{ label: 'Pilih Layout Grid & Kelola Workspace', placement: 'bottom' }}
+    use:tooltip={{ label: `Layout & Workspace · ${activeWorkspace ? `${activeWorkspace.name} (${currentLayoutLabel})` : currentLayoutLabel}`, placement: 'bottom' }}
     onclick={() => {
       showMenu = !showMenu;
       if (showMenu) loadWorkspacesList();
     }}
   >
     <LayoutGrid size={13} class="trigger-icon" />
-    <span class="trigger-label">
-      {#if activeWorkspace}
-        {activeWorkspace.name} <small class="layout-badge">({currentLayoutLabel})</small>
-      {:else}
-        {currentLayoutLabel}
-      {/if}
-    </span>
     {#if isAutoSaveWorkspace && activeWorkspace}
       <span class="autosave-dot" title="Auto-Save aktif untuk {activeWorkspace.name}"></span>
     {/if}
@@ -408,10 +402,10 @@
   .menu-trigger-btn {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 3px 9px;
-    height: 26px;
-    background-color: var(--bg-elevated);
+    gap: 3px;
+    padding: 0 5px;
+    height: 24px;
+    background: transparent;
     border: none;
     border-radius: var(--radius-sm, 5px);
     color: var(--text-muted);
@@ -429,7 +423,7 @@
 
   .menu-trigger-btn.has-active {
     color: var(--brand-primary);
-    background-color: color-mix(in srgb, var(--brand-primary) 14%, transparent);
+    background: transparent;
   }
 
   .menu-trigger-btn.has-active:hover {
@@ -439,18 +433,6 @@
   .trigger-icon {
     color: var(--brand-primary);
     flex-shrink: 0;
-  }
-
-  .trigger-label {
-    max-width: 140px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .layout-badge {
-    font-size: 10px;
-    color: var(--text-dim);
-    font-weight: 400;
   }
 
   .autosave-dot {

@@ -56,7 +56,6 @@
   import { THEME_PRESETS, resolveThemeConfig } from '../constants/themes';
   import { isDarkColor } from '../utils/colorUtils';
   import ChartContextMenu from './ChartContextMenu.svelte';
-  import RangePresetBar from './RangePresetBar.svelte';
   import MacroEventStripOverlay from './MacroEventStripOverlay.svelte';
   import { brokerSessionStore } from '../services/brokerSessionStore';
   import ChartTradingOverlay from './chart/ChartTradingOverlay.svelte';
@@ -1743,8 +1742,4 @@
     isLightCanvas={isLightChartCanvas}
   />
 
-  <!-- Bilah Toolbar Preset Rentang Waktu (1D, 5D, 1M, 3M, 6M, YTD, 1Y, ALL) -->
-  <div class="chart-viewport-footer-presets">
-    <RangePresetBar {controller} />
-  </div>
 </div>

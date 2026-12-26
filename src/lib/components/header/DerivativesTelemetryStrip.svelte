@@ -132,6 +132,13 @@
     flex-shrink: 0;
   }
 
+  /* Jendela sempit: harga saja; volume, OI & funding muncul bila ada ruang */
+  @media (max-width: 1360px) {
+    .metric-col {
+      display: none;
+    }
+  }
+
   .metric-label {
     font-size: 8.5px;
     font-weight: 700;

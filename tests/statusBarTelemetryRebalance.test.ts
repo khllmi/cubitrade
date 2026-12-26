@@ -134,7 +134,7 @@ describe('Tiket #168: StatusBar Simplification and Left-Cluster Live Telemetry R
       );
     });
 
-    test('.right-cluster mempertahankan Jam Aktif, Market Sessions Pill, Events Pill, Buy Me Coffee, dan Terminal Logs [CTRL+`]', () => {
+    test('.right-cluster mempertahankan Jam Aktif, Market Sessions Pill, Events Pill, dan Terminal Logs [CTRL+`]', () => {
       const source = readStatusBarSource();
       const rightCluster = extractClusterBlock(source, 'right-cluster');
 
@@ -146,12 +146,7 @@ describe('Tiket #168: StatusBar Simplification and Left-Cluster Live Telemetry R
       assert.match(timezonePickerSource, /\{activeClock\.time\}\s*\{activeClock\.tzLabel\}/, 'TimezonePickerPill harus merender jam aktif dan label zona waktu');
       assert.match(rightCluster, /<NextEventPill\b/, 'NextEventPill harus berada di .right-cluster');
       assert.match(rightCluster, /<MarketSessionsPill\b/, 'MarketSessionsPill harus berada di .right-cluster');
-      assert.match(
-        rightCluster,
-        /openExternalUrl\(['"]https:\/\/saweria\.co\/arthex1204['"]\)/,
-        'Tombol Buy Me Coffee harus tetap memanggil openExternalUrl di .right-cluster'
-      );
-      assert.match(rightCluster, /Buy Me Coffee/, 'Teks tombol Buy Me Coffee harus tetap ada di .right-cluster');
+      assert.doesNotMatch(source, /saweria|Coffee/i, 'Tautan donasi tidak boleh ada di StatusBar');
       assert.match(rightCluster, /onclick=\{onToggleConsole\}/, 'Tombol Terminal Logs harus tetap terhubung ke onToggleConsole');
       assert.match(rightCluster, /Terminal Logs \[CTRL\+\`\]/, 'Teks Terminal Logs [CTRL+`] harus tetap ada di .right-cluster');
     });

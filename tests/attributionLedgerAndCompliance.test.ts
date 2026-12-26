@@ -59,7 +59,6 @@ describe('Upstream Attribution Ledger & Compliance (ADR-0033)', () => {
       assert.ok(!entry.role.jv.includes('\u2014') && !entry.role.id.includes('\u2014') && !entry.role.en.includes('\u2014'));
     }
 
-    assert.equal(resolveLocalizedAttributionText(TRADEMARK_DISCLAIMER, 'jv'), TRADEMARK_DISCLAIMER.jv);
     assert.equal(resolveLocalizedAttributionText(TRADEMARK_DISCLAIMER, 'id'), TRADEMARK_DISCLAIMER.id);
     assert.equal(resolveLocalizedAttributionText(TRADEMARK_DISCLAIMER, 'en'), TRADEMARK_DISCLAIMER.en);
 

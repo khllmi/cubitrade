@@ -421,8 +421,6 @@
                       {mt5St.state === 'CLOSE_ONLY' ? 'CLOSE-ONLY' : 'CLOSED'}
                     </span>
                   {/if}
-                {:else}
-                  <span class="type-tag spot mono-nums">SPOT</span>
                 {/if}
               </div>
 

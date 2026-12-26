@@ -162,7 +162,7 @@
     </div>
     <div class="city-chips-group">
       {#each SUPPORTED_LANGUAGES as lang (lang.code)}
-        {@const isActiveLang = (settings.language ?? 'jv') === lang.code}
+        {@const isActiveLang = (settings.language ?? 'id') === lang.code}
         <button
           type="button"
           class="chip-toggle {isActiveLang ? 'active' : ''}"

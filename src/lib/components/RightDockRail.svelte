@@ -180,8 +180,8 @@
 
 <style>
   .right-dock-rail {
-    width: 38px;
-    min-width: 38px;
+    width: 34px;
+    min-width: 34px;
     height: 100%;
     background-color: var(--bg-container);
     border: none;
@@ -212,8 +212,8 @@
 
   .dock-btn {
     position: relative;
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
     display: flex;
     align-items: center;
     justify-content: center;

@@ -58,7 +58,7 @@
     colorModeTooltip = 'Ganti mode warna tema',
     onCycleColorMode,
     onOpenSettingsModal,
-    language = 'jv',
+    language = 'id',
     onLanguageChange,
     onOpenStartupTutorial,
   }: Props = $props();
@@ -101,7 +101,6 @@
   <div class="top-bar-left">
     <div class="brand-badge" title="cubitrade · Professional Crypto Charting Terminal">
       <img src="/no background.svg" alt="cubitrade logo" class="brand-logo-img" />
-      <span class="brand-title">cubitrade</span>
     </div>
 
     <div class="tabs-strip" role="tablist" aria-label="Quick Chart Tabs">
@@ -175,12 +174,11 @@
     <button
       type="button"
       class="omni-search-box"
+      aria-label={$t('header.searchPlaceholder')}
       use:tooltip={{ label: 'Cari simbol atau pair', commandId: 'search-symbol', placement: 'bottom' }}
       onclick={() => onOpenSymbolSearch?.()}
     >
       <Search size={12} class="omni-search-icon" />
-      <span class="omni-placeholder">{$t('header.searchPlaceholder')}</span>
-      <kbd class="omni-kbd mono-nums">Ctrl+K</kbd>
     </button>
 
     {#if updateState && shouldShowUpdateBadge(updateState) && updateState.updateInfo}
@@ -215,12 +213,12 @@
     {#if onOpenStartupTutorial}
       <button
         type="button"
-        class="top-action-btn"
+        class="top-action-btn icon-only"
+        aria-label={$t('header.tutorial')}
         use:tooltip={{ label: $t('settings.replayTutorialDesc'), placement: 'bottom' }}
         onclick={() => onOpenStartupTutorial?.()}
       >
         <HelpCircle size={12} />
-        <span>{$t('header.tutorial')}</span>
       </button>
     {/if}
 
@@ -242,26 +240,26 @@
 
     <button
       type="button"
-      class="top-action-btn"
+      class="top-action-btn icon-only"
+      aria-label={$t('header.settings')}
       use:tooltip={{ label: $t('settings.title'), commandId: 'open-settings', placement: 'bottom' }}
       onclick={() => onOpenSettingsModal?.('general')}
     >
       <Settings size={13} />
-      <span>{$t('header.settings')}</span>
     </button>
   </div>
 </div>
 
 <style>
   .top-tab-bar {
-    height: 32px;
+    height: 28px;
     background-color: var(--bg-container, var(--bg-surface));
     border-bottom: 1px solid var(--border-subtle);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 8px;
-    gap: 8px;
+    padding: 0 4px;
+    gap: 6px;
     min-width: 0;
   }
 
@@ -277,9 +275,7 @@
     display: flex;
     align-items: center;
     gap: 5px;
-    background-color: var(--bg-elevated);
-    border: none;
-    padding: 3px 7px;
+    padding: 3px 6px;
     border-radius: var(--radius-sm, 5px);
     flex-shrink: 0;
   }
@@ -290,15 +286,6 @@
     object-fit: contain;
     display: block;
     filter: drop-shadow(0 0 5px color-mix(in srgb, var(--brand-primary) 40%, transparent));
-  }
-
-  .brand-title {
-    font-family: var(--font-brand);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--text-main);
-    text-transform: lowercase;
   }
 
   .tabs-strip {
@@ -318,7 +305,7 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    height: 24px;
+    height: 22px;
     padding: 0 8px;
     border-radius: var(--radius-sm, 5px);
     border: none;
@@ -391,7 +378,7 @@
     padding: 0;
     border-radius: var(--radius-sm, 5px);
     border: none;
-    background-color: var(--bg-elevated);
+    background-color: transparent;
     color: var(--text-muted);
     cursor: pointer;
     flex-shrink: 0;
@@ -406,7 +393,7 @@
   .top-bar-right {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 1px;
     flex-shrink: 0;
   }
 
@@ -415,9 +402,8 @@
     align-items: center;
     gap: 6px;
     height: 24px;
-    min-width: 200px;
     padding: 0 8px;
-    background-color: var(--bg-surface);
+    background-color: transparent;
     border: none;
     border-radius: var(--radius-sm, 5px);
     color: var(--text-dim);
@@ -436,31 +422,13 @@
     opacity: 0.8;
   }
 
-  .omni-placeholder {
-    flex: 1;
-    text-align: left;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .omni-kbd {
-    font-size: 9px;
-    color: var(--text-dim);
-    background-color: var(--bg-elevated);
-    border: none;
-    padding: 0 4px;
-    border-radius: var(--radius-xs, 4px);
-    line-height: 15px;
-  }
-
   .top-action-btn {
     display: inline-flex;
     align-items: center;
     gap: 4px;
     height: 24px;
     padding: 0 8px;
-    background-color: var(--bg-elevated);
+    background-color: transparent;
     border: none;
     border-radius: var(--radius-sm, 5px);
     color: var(--text-muted);

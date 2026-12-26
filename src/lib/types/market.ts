@@ -418,7 +418,7 @@ export interface SecurityWatermarkConfig {
 
 export type GridMode = 'normal' | 'dimmed' | 'hidden';
 
-export type AppLanguage = 'jv' | 'id' | 'en';
+export type AppLanguage = 'id' | 'en';
 
 export type BrokerId = 'binance' | 'bitunix' | 'mt5';
 

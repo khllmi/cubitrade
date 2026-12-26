@@ -3,15 +3,11 @@
   import {
     HardDrive,
     Terminal,
-    ChevronUp,
-    ChevronDown,
     Wifi,
     Zap,
-    Coffee,
     Sparkles,
     Download,
     RefreshCw,
-    Calendar,
     EyeOff
   } from '@lucide/svelte';
   import { telemetryService, type TelemetryData } from '../services/telemetryService';
@@ -22,11 +18,12 @@
     getUpdatePillContent,
     type UpdateState
   } from '../services/updateService';
-  import { openExternalUrl } from '../services/urlService';
   import { marketFeed } from '../services/market';
   import type { MarketSession } from '../services/marketSessionService';
   import type { FeedConnectionStatus } from '../services/market/types';
   import type { AppSettings } from '../types/market';
+  import RangePresetBar from './RangePresetBar.svelte';
+  import type { ChartSessionController } from '../services/chartSessionController';
   import NextEventPill from './statusbar/NextEventPill.svelte';
   import MarketSessionsPill from './statusbar/MarketSessionsPill.svelte';
   import TimezonePickerPill from './statusbar/TimezonePickerPill.svelte';
@@ -47,6 +44,7 @@
     onToggleSession?: () => void;
     areIndicatorsHidden?: boolean;
     onRestoreIndicators?: () => void;
+    chartController?: ChartSessionController | null;
   }
 
   let {
@@ -61,7 +59,8 @@
     sessionAvailable = false,
     onToggleSession,
     areIndicatorsHidden = false,
-    onRestoreIndicators
+    onRestoreIndicators,
+    chartController = null
   }: Props = $props();
 
   let nowDate = $state(new Date());
@@ -112,6 +111,9 @@
 </script>
 
 <footer class="system-status-bar">
+  {#if chartController}
+    <RangePresetBar controller={chartController} className="in-status-bar" />
+  {/if}
   <!-- Kluster Kiri: Notifikasi Update & Telemetri Runtime Live -->
   <div class="left-cluster">
     {#if areIndicatorsHidden}
@@ -145,6 +147,8 @@
       <div class="divider"></div>
     {/if}
 
+    <!-- FPS & RAM hanya berguna saat menelusuri masalah: tampil bersama Terminal Logs -->
+    {#if isConsoleOpen}
     <!-- Metrik FPS Render Real-Time -->
     <div
       class="telemetry-pill interactive mono-nums"
@@ -157,6 +161,7 @@
     </div>
 
     <div class="divider"></div>
+    {/if}
 
     <!-- Metrik Latensi Jaringan (Ping) & Indikator Feed Connection Guard -->
     <div
@@ -182,6 +187,7 @@
       {/if}
     </div>
 
+    {#if isConsoleOpen}
     <div class="divider"></div>
 
     <!-- Metrik Pemakaian RAM Real-Time -->
@@ -192,22 +198,13 @@
       <span class="icon-dim"><HardDrive size={11} /></span>
       <span class="pill-text">RAM: {telemetry.memoryMb !== null ? `${telemetry.memoryMb.toFixed(1)}MB` : '--'}</span>
     </div>
+    {/if}
   </div>
 
   <!-- Kluster Kanan: Next Event Pill, Ikon Kalender, Market Sessions Pill, Jam Aktif, Toggle Sesi RTH/ETH, Dukungan & Terminal Logs -->
   <div class="right-cluster">
     <div class="clocks-cluster">
       <NextEventPill timezone={settings?.timezone} {onOpenEventsTab} />
-
-      <button
-        type="button"
-        class="telemetry-pill calendar-icon-btn interactive"
-        aria-label="Buka tab Events"
-        use:tooltip={{ label: 'Events & Kalender Makroekonomi', commandId: 'toggle-events-dock', placement: 'top' }}
-        onclick={() => onOpenEventsTab?.()}
-      >
-        <Calendar size={11} />
-      </button>
 
       {#if settings?.showWorldClocks !== false}
         <MarketSessionsPill
@@ -244,34 +241,18 @@
       </button>
     {/if}
 
-    <!-- Buy Me Coffee Button -->
-    <button
-      type="button"
-      class="coffee-btn"
-      use:tooltip={{ label: $tr('Traktir kopi dev trawangan (proyek asal) di Saweria', 'Dukung pengembang di Saweria', 'Support development on Saweria'), placement: 'top' }}
-      onclick={() => openExternalUrl('https://saweria.co/arthex1204')}
-    >
-      <Coffee size={11} class="coffee-icon" />
-      <span>{$tr('Tukokno Kopi Cak', 'Buy Me Coffee', 'Buy Me a Coffee')}</span>
-    </button>
-
     <div class="divider"></div>
 
     <!-- Terminal Log Button -->
     <button
+      aria-label="Terminal Logs [CTRL+`]"
       class="terminal-log-btn {isConsoleOpen ? 'active' : ''} {diagnosticErrorCount > 0 ? 'has-errors' : ''}"
       use:tooltip={{ label: $tr('Buka / Tutup Terminal Logs', 'Buka / Tutup Terminal Logs', 'Toggle Terminal Logs'), commandId: 'toggle-console', placement: 'top' }}
       onclick={onToggleConsole}
     >
       <Terminal size={12} />
-      <span>Terminal Logs [CTRL+`]</span>
       {#if diagnosticErrorCount > 0}
         <span class="err-count-pill">{diagnosticErrorCount}</span>
-      {/if}
-      {#if isConsoleOpen}
-        <ChevronDown size={12} />
-      {:else}
-        <ChevronUp size={12} />
       {/if}
     </button>
   </div>
@@ -279,13 +260,14 @@
 
 <style>
   .system-status-bar {
-    height: 26px;
+    height: 24px;
     background-color: var(--bg-container);
     border: none;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0 10px;
+    gap: 10px;
+    padding: 0 6px;
+    white-space: nowrap;
     font-size: 10px;
     font-family: var(--font-mono);
     color: var(--text-dim);
@@ -297,6 +279,10 @@
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+
+  .right-cluster {
+    margin-left: auto;
   }
 
   .telemetry-pill {
@@ -393,10 +379,10 @@
     display: flex;
     align-items: center;
     gap: 5px;
-    background-color: var(--bg-base);
-    border: 1px solid var(--border-hairline);
+    background-color: transparent;
+    border: 1px solid transparent;
     color: var(--text-muted);
-    padding: 2px 7px;
+    padding: 2px 5px;
     border-radius: var(--radius-xs);
     font-size: 10px;
     font-family: var(--font-mono);
@@ -430,60 +416,10 @@
     line-height: 1.3;
   }
 
-  .coffee-btn {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    background-color: var(--bg-base);
-    border: 1px solid var(--border-hairline);
-    color: #f59e0b;
-    padding: 2px 7px;
-    border-radius: var(--radius-xs);
-    font-size: 10px;
-    font-family: var(--font-mono);
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-
-  .coffee-btn:hover {
-    color: #fbbf24;
-    background-color: rgba(245, 158, 11, 0.12);
-    border-color: rgba(245, 158, 11, 0.4);
-    box-shadow: 0 0 8px rgba(245, 158, 11, 0.2);
-  }
-
-  :global(.coffee-icon) {
-    color: #f59e0b;
-    transition: transform 0.2s ease;
-  }
-
-  .coffee-btn:hover :global(.coffee-icon) {
-    transform: rotate(-10deg) scale(1.1);
-  }
-
   .clocks-cluster {
     display: flex;
     align-items: center;
     gap: 5px;
-  }
-
-  .calendar-icon-btn {
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: var(--radius-xs);
-    padding: 2px 4px;
-    color: var(--text-dim);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.12s ease;
-  }
-
-  .calendar-icon-btn:hover {
-    color: var(--text-main);
-    background-color: var(--bg-hover);
-    border-color: var(--border-hairline);
   }
 
   .session-toggle-pill {

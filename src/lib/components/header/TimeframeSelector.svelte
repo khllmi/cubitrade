@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Plus, Clock, X, Star, Trash2, RotateCcw } from '@lucide/svelte';
+  import { Plus, Clock, ChevronDown, X, Star, Trash2, RotateCcw } from '@lucide/svelte';
   import type { Timeframe } from '../../types/market';
   import {
     isSubMinuteTimeframe,
@@ -147,48 +147,20 @@
 <svelte:window onclick={handleGlobalClick} onkeydown={handleGlobalKeyDown} />
 
 <div class="timeframe-section">
-  <div class="timeframe-bar">
-    {#each sortedFavoriteTimeframes as tf}
-      {@const isBlockedSubMin = isSubMinuteTimeframe(tf) && !isSubMinuteSupported}
-      <button
-        class="tf-btn mono-nums {activeTimeframe === tf ? 'active' : ''} {isBlockedSubMin ? 'subminute-disabled' : ''}"
-        disabled={isBlockedSubMin}
-        use:tooltip={{
-          label: isBlockedSubMin
-            ? $tr('Timeframe detik mung didhukung Binance & Hyperliquid', 'Timeframe detik hanya didukung Binance & Hyperliquid', 'Sub-minute timeframes are only supported on Binance & Hyperliquid')
-            : $tr(`Ganti timeframe ke ${tf}`, `Ganti timeframe ke ${tf}`, `Switch timeframe to ${tf}`),
-          placement: 'bottom',
-        }}
-        onclick={() => onTimeframeChange(tf)}
-      >
-        {tf}
-      </button>
-    {/each}
-
-    <!-- Smart Active Indicator jika timeframe aktif tidak ada di daftar favorit -->
-    {#if !favoriteTimeframes.includes(activeTimeframe)}
-      <button
-        class="tf-btn mono-nums active temporary"
-        title="Timeframe aktif saat ini ({activeTimeframe}) - Belum disematkan"
-        onclick={() => onTimeframeChange(activeTimeframe)}
-      >
-        {activeTimeframe}
-      </button>
-    {/if}
-
-    <!-- Tombol Plus / Kelola Timeframe -->
-    <button
-      class="tf-add-btn {showTimeframeEditor ? 'active' : ''}"
-      aria-label="Kelola Timeframe & Favorit"
-      use:tooltip={{ label: 'Kelola Timeframe & Favorit', keys: ['0-9'], placement: 'bottom' }}
-      onclick={(e) => {
-        e.stopPropagation();
-        showTimeframeEditor = !showTimeframeEditor;
-      }}
-    >
-      <Plus size={11} />
-    </button>
-  </div>
+  <button
+    type="button"
+    class="tf-trigger-btn mono-nums {showTimeframeEditor ? 'open' : ''}"
+    aria-label="Timeframe {activeTimeframe}"
+    aria-expanded={showTimeframeEditor}
+    use:tooltip={{ label: 'Timeframe', keys: ['0-9'], placement: 'bottom' }}
+    onclick={(e) => {
+      e.stopPropagation();
+      showTimeframeEditor = !showTimeframeEditor;
+    }}
+  >
+    <span>{activeTimeframe}</span>
+    <ChevronDown size={11} />
+  </button>
 
   <!-- Popover Dropdown Kelola Timeframe & Favorit (Obsidian Precision) -->
   {#if showTimeframeEditor}
@@ -209,6 +181,29 @@
             <X size={12} />
           </button>
         </div>
+      </div>
+
+      <!-- Favorit: satu klik untuk pindah -->
+      <div class="timeframe-bar">
+        {#each sortedFavoriteTimeframes as tf}
+          {@const isBlockedSubMin = isSubMinuteTimeframe(tf) && !isSubMinuteSupported}
+          <button
+            class="tf-btn mono-nums {activeTimeframe === tf ? 'active' : ''} {isBlockedSubMin ? 'subminute-disabled' : ''}"
+            disabled={isBlockedSubMin}
+            use:tooltip={{
+              label: isBlockedSubMin
+                ? $tr('Timeframe detik mung didhukung Binance & Hyperliquid', 'Timeframe detik hanya didukung Binance & Hyperliquid', 'Sub-minute timeframes are only supported on Binance & Hyperliquid')
+                : $tr(`Ganti timeframe ke ${tf}`, `Ganti timeframe ke ${tf}`, `Switch timeframe to ${tf}`),
+              placement: 'bottom',
+            }}
+            onclick={() => {
+              onTimeframeChange(tf);
+              showTimeframeEditor = false;
+            }}
+          >
+            {tf}
+          </button>
+        {/each}
       </div>
 
       <!-- Daftar Kategori Timeframe Standar -->
@@ -399,6 +394,7 @@
   .timeframe-bar {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 3px;
     background-color: var(--bg-base);
     padding: 2px 4px;
@@ -429,27 +425,23 @@
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
   }
 
-  .tf-btn.temporary {
-    border: 1px dashed var(--brand-primary);
-    color: var(--brand-primary);
-  }
-
-  .tf-add-btn {
+  .tf-trigger-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 24px;
+    padding: 0 6px;
     background: transparent;
     border: none;
-    color: var(--text-dim);
+    border-radius: var(--radius-sm, 5px);
+    color: var(--text-main);
+    font-size: 12px;
+    font-weight: 700;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 3px;
-    border-radius: var(--radius-xs);
-    transition: all 0.12s ease;
   }
 
-  .tf-add-btn:hover,
-  .tf-add-btn.active {
-    color: var(--brand-primary);
+  .tf-trigger-btn:hover,
+  .tf-trigger-btn.open {
     background-color: var(--bg-hover);
   }
 
@@ -457,7 +449,7 @@
     position: absolute;
     top: calc(100% + 6px);
     left: 0;
-    width: 270px;
+    width: 292px;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-medium);
     border-radius: var(--radius-sm);

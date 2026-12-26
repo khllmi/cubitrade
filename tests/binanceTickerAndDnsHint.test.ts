@@ -186,7 +186,7 @@ describe('Tiket #259: Binance Spot Ticker Fallback & Saran DNS Cloudflare', () =
       const headline = getFeedConnectionHeadline({ providerId: 'binance', state });
       const hint = getFeedConnectionActionHint({ providerId: 'binance', state });
 
-      for (const lang of ['jv', 'id', 'en'] as const) {
+      for (const lang of ['id', 'en'] as const) {
         const text = `${headline[lang]} ${hint[lang]}`;
         assert.match(text, /Cloudflare/i, `Harus menyebut Cloudflare untuk ${state} (${lang})`);
         assert.match(text, /1\.1\.1\.1/, `Harus menyebut 1.1.1.1 untuk ${state} (${lang})`);
@@ -206,7 +206,7 @@ describe('Tiket #259: Binance Spot Ticker Fallback & Saran DNS Cloudflare', () =
     const headline = getFeedConnectionHeadline({ providerId: 'bitunix', state: 'blocked' });
     const hint = getFeedConnectionActionHint({ providerId: 'bitunix', state: 'blocked' });
 
-    for (const lang of ['jv', 'id', 'en'] as const) {
+    for (const lang of ['id', 'en'] as const) {
       const text = `${headline[lang]} ${hint[lang]}`;
       assert.match(text, /BITUNIX/);
       assert.match(text, /Indodax/i);

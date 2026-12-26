@@ -22,6 +22,7 @@ export type UiPreferenceKey =
   | 'drawings_fav_pos'
   | 'drawings_fav_collapsed'
   | 'drawings_fav_visible'
+  | 'desktop_compact_applied'
   | 'fav_indicators'
   | 'recent_searches'
   | 'dismissed_update_version'

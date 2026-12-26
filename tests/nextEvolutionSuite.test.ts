@@ -9,23 +9,24 @@ import { isRiskAcknowledgementValid } from '../src/lib/services/brokerBridgeServ
 import { generateMt5ExpertAdvisorSource } from '../src/lib/data/mt5BridgeAdvisorTemplate';
 
 describe('Next Evolution Suite (ADR-0030, ADR-0031, ADR-0032)', () => {
-  it('1. Default settings: bahasa default "jv" (Arekan), onboarding false, dan Broker Bridge OFF', () => {
-    assert.equal(DEFAULT_APP_SETTINGS.language, 'jv');
+  it('1. Default settings: bahasa default "id", onboarding false, dan Broker Bridge OFF', () => {
+    assert.equal(DEFAULT_APP_SETTINGS.language, 'id');
     assert.equal(DEFAULT_APP_SETTINGS.hasCompletedOnboarding, false);
     assert.equal(DEFAULT_APP_SETTINGS.executionBridgeEnabled, false);
     assert.equal(DEFAULT_APP_SETTINGS.executionRiskAccepted, false);
 
     const normalized = resolveAppSettings({ language: 'invalid' as any });
-    assert.equal(normalized.language, 'jv');
+    assert.equal(normalized.language, 'id');
+    // Pilihan Jawa yang tersimpan dari versi lama pindah ke Indonesia
+    assert.equal(resolveAppSettings({ language: 'jv' as any }).language, 'id');
+    assert.equal(resolveAppSettings({ language: 'en' }).language, 'en');
     assert.equal(normalized.executionBridgeEnabled, false);
   });
 
-  it('2. Arekan Localization Engine mendukung 3 bahasa (jv, id, en) dan rotasi bahasa', () => {
-    assert.equal(getNextLanguage('jv'), 'id');
+  it('2. Lokalisasi mendukung 2 bahasa (id, en) dan rotasi bahasa', () => {
     assert.equal(getNextLanguage('id'), 'en');
-    assert.equal(getNextLanguage('en'), 'jv');
+    assert.equal(getNextLanguage('en'), 'id');
 
-    assert.ok(translateInstant('jv', 'plan.emptyPreviewTitle').includes('Rek'));
     assert.ok(translateInstant('id', 'plan.emptyPreviewTitle').includes('Trade Plan'));
     assert.ok(translateInstant('en', 'plan.emptyPreviewTitle').includes('Trade Plan'));
   });

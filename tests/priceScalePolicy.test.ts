@@ -554,7 +554,7 @@ describe('Kebijakan Skala Harga Main Chart: Scale Price Only & Smart Clamp', () 
     );
   });
 
-  it('11. Tooltip dan aria-label tombol P mengikuti lokalisasi 3 bahasa Arekan (jv/id/en)', () => {
+  it('11. Tooltip dan aria-label tombol P mengikuti lokalisasi bahasa aktif (id/en)', () => {
     const prevLang = getAppLanguage();
     try {
       const harness = createFakeVelaCellForPriceScale();
@@ -563,10 +563,6 @@ describe('Kebijakan Skala Harga Main Chart: Scale Price Only & Smart Clamp', () 
 
       const pBtn = harness.axisScaleButtons.__trawanganPriceOnlyBtn;
       assert.ok(pBtn);
-
-      setAppLanguage('jv');
-      harness.axisScaleButtons.sync();
-      assert.equal(pBtn.getAttribute('aria-label'), 'Skala Rega Wae (Alt+P)');
 
       setAppLanguage('id');
       harness.axisScaleButtons.sync();
