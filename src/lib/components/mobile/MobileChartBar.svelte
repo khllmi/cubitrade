@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ChartSpline, Ellipsis, PencilLine, Redo2, Undo2, X } from '@lucide/svelte';
+  import { ArrowLeft, ChartSpline, Ellipsis, PencilLine, X } from '@lucide/svelte';
   import MobileWheel from './MobileWheel.svelte';
   import { tr } from '../../i18n';
   import type { Timeframe } from '../../types/market';
@@ -19,8 +19,9 @@
     onCancelDraw: () => void;
     onOpenIndicators: () => void;
     onOpenMore: () => void;
-    onUndo: () => void;
-    onRedo: () => void;
+    onBack: () => void;
+    /** Tertutup halaman lain: tetap terpasang supaya tinggi grafik tidak berubah. */
+    isCovered?: boolean;
   }
 
   let {
@@ -38,8 +39,8 @@
     onCancelDraw,
     onOpenIndicators,
     onOpenMore,
-    onUndo,
-    onRedo,
+    onBack,
+    isCovered = false,
   }: Props = $props();
 
   // Entri watchlist bisa memakai awalan bursa (mis. "YAHOO:BBCA.JK")
@@ -64,7 +65,7 @@
   );
 </script>
 
-<div class="bar" role="toolbar" aria-label={$tr('Alat chart', 'Alat grafik', 'Chart tools')}>
+<div class="bar" inert={isCovered} role="toolbar" aria-label={$tr('Alat chart', 'Alat grafik', 'Chart tools')}>
   <div class="symbol">
     <MobileWheel
       items={symbolItems}
@@ -102,8 +103,12 @@
     <Ellipsis size={23} />
   </button>
   <span class="divider"></span>
-  <button type="button" class="quiet" aria-label="Undo" onclick={onUndo}><Undo2 size={21} /></button>
-  <button type="button" class="quiet" aria-label="Redo" onclick={onRedo}><Redo2 size={21} /></button>
+  <button
+    type="button"
+    class="back"
+    aria-label={$tr('Balik nang watchlist', 'Kembali ke watchlist', 'Back to watchlist')}
+    onclick={onBack}><ArrowLeft size={23} /></button
+  >
 </div>
 
 <style>
@@ -111,12 +116,12 @@
     position: relative;
     z-index: 50;
     flex-shrink: 0;
-    height: 56px;
+    height: calc(56px + var(--m-safe-bottom, 0px));
+    box-sizing: border-box;
     display: flex;
     align-items: center;
-    padding: 0 max(4px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+    padding: 0 max(12px, env(safe-area-inset-right)) var(--m-safe-bottom, 0px) max(16px, env(safe-area-inset-left));
     background: var(--bg-container);
-    border-bottom: 1px solid var(--border-subtle);
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -148,9 +153,10 @@
     background: transparent;
     color: var(--text-main);
   }
-  .bar > button.quiet {
-    flex-basis: 40px;
-    color: var(--text-muted);
+  .bar > button.back {
+    flex-basis: 56px;
+    border-radius: 22px;
+    background: var(--bg-active, var(--bg-elevated));
   }
   .bar > button.active {
     background: var(--brand-primary);
@@ -174,7 +180,7 @@
   .divider {
     flex: 0 0 1px;
     height: 28px;
-    margin: 0 2px;
+    margin: 0 10px 0 6px;
     background: var(--border-bright);
   }
 </style>

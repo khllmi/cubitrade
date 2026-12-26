@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { untrack } from 'svelte';
+  import { tick, untrack } from 'svelte';
 
   interface Props {
     items: { id: string; label: string }[];
@@ -14,27 +14,67 @@
 
   const ROW = 28;
   let el: HTMLButtonElement | null = $state(null);
+  /** Jari masih menempel di roda. */
+  let isTouching = false;
+  /** Gulungan berasal dari pengguna, jadi posisi akhirnya adalah pilihan. */
   let isUserScroll = false;
   let settleTimer: ReturnType<typeof setTimeout> | null = null;
 
   const index = $derived(Math.max(0, items.findIndex((i) => i.id === value)));
+  const count = $derived(items.length);
 
+  function align() {
+    if (el && Math.abs(el.scrollTop - index * ROW) > 1) el.scrollTop = index * ROW;
+  }
+
+  // Nilai dari luar (daftar timeframe, watchlist, pintasan) selalu menang atas posisi roda
   $effect(() => {
-    const top = index * ROW;
-    void items.length;
+    void index;
+    void count;
     untrack(() => {
-      if (el && !isUserScroll) el.scrollTop = top;
+      isUserScroll = false;
+      align();
     });
   });
 
-  function handleScroll() {
-    if (!isUserScroll) return;
+  // Posisi gulir hilang saat roda disembunyikan (layar penuh, lanskap): pulihkan saat tampil lagi
+  $effect(() => {
+    if (!el) return;
+    const observer = new ResizeObserver(() => {
+      if (!isTouching && !isUserScroll) align();
+    });
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      if (settleTimer) clearTimeout(settleTimer);
+    };
+  });
+
+  function settle() {
+    if (isTouching) return;
+    const wasUser = isUserScroll;
+    isUserScroll = false;
+    if (!el?.clientHeight) return;
+    const next = items[Math.round(el.scrollTop / ROW)];
+    if (wasUser && next && next.id !== value) onChange(next.id);
+    // Roda tidak pernah boleh berhenti di pilihan yang bukan nilai aktif
+    void tick().then(align);
+  }
+
+  function scheduleSettle() {
     if (settleTimer) clearTimeout(settleTimer);
-    settleTimer = setTimeout(() => {
-      isUserScroll = false;
-      const next = items[Math.round((el?.scrollTop ?? 0) / ROW)];
-      if (next && next.id !== value) onChange(next.id);
-    }, 160);
+    settleTimer = setTimeout(settle, 160);
+  }
+
+  function handleTouchStart() {
+    isTouching = true;
+    isUserScroll = true;
+  }
+
+  // Ketukan tanpa gulungan juga berakhir di sini, sehingga roda kembali mengikuti nilai aktif
+  function handleTouchEnd() {
+    isTouching = false;
+    scheduleSettle();
   }
 </script>
 
@@ -43,9 +83,11 @@
   class="wheel"
   bind:this={el}
   aria-label="{label}: {items[index]?.label ?? ''}"
-  ontouchstart={() => (isUserScroll = true)}
+  ontouchstart={handleTouchStart}
+  ontouchend={handleTouchEnd}
+  ontouchcancel={handleTouchEnd}
   onwheel={() => (isUserScroll = true)}
-  onscroll={handleScroll}
+  onscroll={scheduleSettle}
   onclick={onTap}
 >
   {#each items as item (item.id)}

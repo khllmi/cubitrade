@@ -912,8 +912,8 @@
       isPageMounted = true;
 
       if (mobileViewport.isMobile) {
-        // Panel dock tersimpan tidak dibuka otomatis agar grafik langsung terlihat penuh
-        workspaceShellService.closeRightDock();
+        // Watchlist adalah halaman utama di iPhone; grafik dibuka dari sana
+        workspaceShellService.openRightDockTab('watchlist');
       } else if (!storage.getUiPreferenceSync<boolean>('desktop_compact_applied')) {
         // Sekali saja: mulai dari tampilan ringkas. Setelah itu pilihan pengguna yang berlaku.
         workspaceShellService.closeRightDock();
@@ -2314,7 +2314,7 @@
   }
 </script>
 
-<div class="app-layout" class:mobile-watchlist={isMobile && shellState.activeRightDockTab === 'watchlist'} class:mobile-page-open={isMobile && isMobilePageOpen} class:mobile-full-chart={isMobile && isFullChart}>
+<div class="app-layout" class:mobile-watchlist={isMobile && shellState.activeRightDockTab === 'watchlist'} class:mobile-page-open={isMobile && isMobilePageOpen} class:mobile-full-chart={isMobile && isFullChart} class:mobile-pine={isMobile && workspaceMode !== 'terminal'}>
   {#if !isMobile}
   <!-- Top Master Navigation & Titlebar -->
   <Header
@@ -2738,7 +2738,7 @@
     {#if isFullChart}
       <MobileFullChartButton onExit={exitFullChart} />
     {/if}
-    {#if !isMobilePageOpen && !isFullChart && workspaceMode === 'terminal'}
+    {#if !isFullChart && workspaceMode === 'terminal'}
       <MobileChartBar
         {activeSymbol}
         {activeTimeframe}
@@ -2758,10 +2758,12 @@
         onCancelDraw={() => handleSelectTool('cursor')}
         onOpenIndicators={() => (isIndicatorModalOpen = true)}
         onOpenMore={() => (mobileSheet = 'chart')}
-        onUndo={handleUndo}
-        onRedo={handleRedo}
+        isCovered={isMobilePageOpen}
+        onBack={() => handleMobileTab('watchlist')}
       />
     {/if}
+    <!-- Di grafik bilah tab disembunyikan: jalan pulangnya tombol kembali di MobileChartBar -->
+    {#if isMobilePageOpen || workspaceMode !== 'terminal'}
     <MobileTabBar
       activeTab={isMobileMenuOpen
         ? 'menu'
@@ -2771,6 +2773,7 @@
       activeAlertsCount={allAlerts.filter((a) => a.active && !a.triggered).length}
       onSelect={handleMobileTab}
     />
+    {/if}
     {#if mobileSheet === 'timeframe'}
       <MobileTimeframeSheet
         {activeTimeframe}
@@ -2807,6 +2810,8 @@
         }}
         onClose={() => (mobileSheet = null)}
         onPriceStyleChange={handlePriceStyleChange}
+        onUndo={handleUndo}
+        onRedo={handleRedo}
         onToggleWatchlist={handleToggleActiveWatchlist}
         onCreateAlert={() => handleRequestCreateAlert(activeSymbol, ticker?.price)}
         onOpenDock={(tab) => workspaceShellService.openRightDockTab(tab)}

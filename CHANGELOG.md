@@ -13,6 +13,9 @@ Format penulisan mengacu pada standar [Keep a Changelog](https://keepachangelog.
 - **Versi iPhone (cubitrade):** shell sentuh dengan navigasi bawah, PWA yang bisa dipasang dari Safari, dan build IPA lewat GitHub Actions.
 
 ### 🔄 Diubah (Changed)
+- Di iPhone, Watchlist menjadi halaman utama dan bilah tab disembunyikan saat grafik dibuka. Tombol kembali menggantikan undo dan redo di bilah grafik.
+- Menu titik tiga di grafik dikelompokkan menjadi Mode candle, Setup (termasuk undo dan redo), dan Tools.
+- Bilah tab iPhone berbentuk kapsul berisi ikon saja, dengan latar lonjong pada tab aktif dan titik merah saat ada alert aktif.
 - Tampilan desktop lebih ringkas: satu baris toolbar dengan timeframe sebagai menu, tombol sekunder berupa ikon, rel samping lebih ramping, dan preset rentang waktu pindah ke bilah bawah. FPS dan RAM tampil saat Terminal Logs dibuka.
 - Bahasa bawaan menjadi Indonesia. Pilihan Jawa Ngoko Arekan dihapus dan pengaturan lama otomatis pindah ke Indonesia.
 - Tautan donasi Saweria dihapus dari bilah bawah dan Tentang Aplikasi.
@@ -22,6 +25,9 @@ Format penulisan mengacu pada standar [Keep a Changelog](https://keepachangelog.
 - Tampilan iPhone ditata ulang: grafik memenuhi layar, simbol dan timeframe digulir dari bilah bawah, alat gambar favorit mengambang, dan Watchlist, Alert, serta Plan menjadi halaman penuh.
 - Nama, logo, dan identitas aplikasi menjadi **cubitrade**, turunan dari trawangan.
 - Tema bawaan baru **cubitrade**: latar hitam, lilin naik putih, lilin turun biru, tanpa garis grid. Logo mengikuti palet yang sama.
+
+### 🐛 Diperbaiki (Fixed)
+- Roda timeframe dan simbol di iPhone tertinggal di pilihan lama setelah diketuk untuk membuka daftar.
 
 ## [0.77.0] - 2026-12-23
 

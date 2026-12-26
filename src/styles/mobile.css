@@ -1,7 +1,8 @@
 /* Adaptasi iPhone (ADR-0030). Seluruh aturan hanya aktif saat `html.is-mobile`. */
 html.is-mobile {
   --m-safe-bottom: max(0px, env(safe-area-inset-bottom) - 12px);
-  --m-tabbar-h: calc(50px + var(--m-safe-bottom));
+  /* 5px jarak atas + kapsul 54px + jarak bawah di atas indikator Home */
+  --m-tabbar-h: calc(59px + max(8px, var(--m-safe-bottom)));
   height: var(--app-height, 100%);
   overscroll-behavior: none;
   -webkit-text-size-adjust: 100%;
@@ -272,15 +273,23 @@ html.is-mobile .modal-window .sidebar-nav > .nav-section-title {
 }
 
 
-/* Lanskap: tab bar hanya tampil di halaman selain grafik supaya grafik mendapat ruang */
+/* Sheet setengah layar di atas grafik: bilah tab tidak ada, jadi menempel ke dasar layar */
+html.is-mobile .app-layout {
+  position: relative;
+}
+html.is-mobile .app-layout:not(.mobile-page-open) .right-panel {
+  bottom: 0;
+  padding-bottom: var(--m-safe-bottom);
+  box-sizing: border-box;
+}
 @media (max-height: 500px) {
-  html.is-mobile .app-layout:not(.mobile-page-open) .m-tabs {
-    display: none;
-  }
   html.is-mobile .app-layout:not(.mobile-page-open) .right-panel {
-    bottom: 0;
     height: 70%;
   }
+}
+/* Pine IDE tidak punya bilah grafik, jadi sisakan ruang untuk bilah tab */
+html.is-mobile .mobile-pine .main-workspace {
+  padding-bottom: var(--m-tabbar-h);
 }
 
 /* Skala huruf desktop (8.5-12px) terlalu kecil untuk dibaca di iPhone */
@@ -295,9 +304,6 @@ html.is-mobile .right-panel {
 }
 
 /* Layar penuh: hanya grafik, dengan ruang untuk indikator Home */
-html.is-mobile .mobile-full-chart .m-tabs {
-  display: none;
-}
 html.is-mobile .mobile-full-chart .main-workspace {
   padding-bottom: var(--m-safe-bottom);
 }

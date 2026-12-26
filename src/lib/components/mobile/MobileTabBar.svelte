@@ -13,83 +13,93 @@
   let { activeTab, activeAlertsCount = 0, onSelect }: Props = $props();
 
   const items = $derived([
-    { id: 'watchlist' as const, icon: List, label: 'Watchlist' },
-    { id: 'chart' as const, icon: ChartCandlestick, label: $tr('Chart', 'Grafik', 'Chart') },
-    { id: 'alerts' as const, icon: Bell, label: 'Alert' },
-    { id: 'plan' as const, icon: Target, label: 'Plan' },
-    { id: 'menu' as const, icon: Menu, label: 'Menu' },
+    { id: 'watchlist' as const, icon: List, canFill: false, label: 'Watchlist' },
+    { id: 'chart' as const, icon: ChartCandlestick, canFill: false, label: $tr('Chart', 'Grafik', 'Chart') },
+    { id: 'alerts' as const, icon: Bell, canFill: true, label: 'Alert' },
+    { id: 'plan' as const, icon: Target, canFill: false, label: 'Plan' },
+    { id: 'menu' as const, icon: Menu, canFill: false, label: 'Menu' },
   ]);
   const highlighted = $derived(items.some((i) => i.id === activeTab) ? activeTab : ['objects', 'datawindow'].includes(activeTab) ? 'chart' : 'menu');
 </script>
 
-<nav class="m-tabs" aria-label="Navigasi utama">
-  {#each items as item (item.id)}
-    {@const Icon = item.icon}
-    <button
-      type="button"
-      class:active={highlighted === item.id}
-      aria-current={highlighted === item.id ? 'page' : undefined}
-      onclick={() => onSelect(item.id)}
-    >
-      <span class="tile"><Icon size={21} /></span>
-      <span class="label">{item.label}</span>
-      {#if item.id === 'alerts' && activeAlertsCount > 0}
-        <span class="m-badge mono-nums">{activeAlertsCount}</span>
-      {/if}
-    </button>
-  {/each}
+<nav class="m-tabs" aria-label={$tr('Navigasi utama', 'Navigasi utama', 'Main navigation')}>
+  <div class="capsule">
+    {#each items as item (item.id)}
+      {@const Icon = item.icon}
+      {@const isActive = highlighted === item.id}
+      {@const hasAlerts = item.id === 'alerts' && activeAlertsCount > 0}
+      <button
+        type="button"
+        class:active={isActive}
+        aria-label={hasAlerts ? `${item.label} (${activeAlertsCount})` : item.label}
+        aria-current={isActive ? 'page' : undefined}
+        onclick={() => onSelect(item.id)}
+      >
+        <span class="icon">
+          <Icon
+            size={24}
+            strokeWidth={isActive ? 2.5 : 2}
+            fill={isActive && item.canFill ? 'currentColor' : 'none'}
+          />
+          {#if hasAlerts}<span class="dot"></span>{/if}
+        </span>
+      </button>
+    {/each}
+  </div>
 </nav>
 
 <style>
   .m-tabs {
-    position: relative;
+    position: absolute;
+    inset: auto 0 0;
     z-index: 1200;
-    flex-shrink: 0;
+    height: var(--m-tabbar-h);
+    box-sizing: border-box;
+    background: var(--bg-surface);
+    padding: 5px max(22px, env(safe-area-inset-right)) 0 max(22px, env(safe-area-inset-left));
+  }
+  .capsule {
     display: flex;
-    background: var(--bg-container);
-    padding: 0 env(safe-area-inset-right) var(--m-safe-bottom, 0px) env(safe-area-inset-left);
+    height: 54px;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 3px;
+    box-sizing: border-box;
+    border: 1px solid color-mix(in srgb, var(--text-main) 16%, transparent);
+    border-radius: 27px;
+    background: var(--bg-elevated);
   }
   button {
-    position: relative;
-    flex: 1;
-    height: 50px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    border: none;
-    background: transparent;
-    color: var(--text-muted);
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  button.active {
-    color: var(--text-main);
-  }
-  .tile {
-    width: 44px;
-    height: 26px;
+    flex: 1 1 0;
+    min-width: 0;
     display: grid;
     place-items: center;
-    border-radius: 9px;
+    padding: 0;
+    border: none;
+    border-radius: 23px;
+    background: transparent;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
   }
-  button.active .tile {
-    background: var(--brand-primary);
-    color: var(--on-brand-primary);
+  button.active {
+    background: color-mix(in srgb, var(--text-main) 24%, transparent);
   }
-  .m-badge {
+  /* Ikon grafik: hanya badan lilin yang terisi, bukan garis sumbunya */
+  button.active :global(svg rect) {
+    fill: currentColor;
+  }
+  .icon {
+    position: relative;
+    display: grid;
+  }
+  .dot {
     position: absolute;
-    top: 4px;
-    left: calc(50% + 6px);
-    min-width: 16px;
-    padding: 1px 4px;
-    border-radius: 8px;
-    background: var(--bear-color);
-    color: var(--on-bear-color, #0f0f0f);
-    font-size: 10px;
-    line-height: 14px;
+    right: -4px;
+    bottom: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff3040;
   }
 </style>
