@@ -3,6 +3,10 @@ import type { MarketProviderAdapter } from '../types';
 import type { Candle, TickerInfo, MarketSearchResult } from '../../../types/market';
 import { YahooFinanceProvider } from '../../yahooFinanceProvider';
 import { universalFetch } from '../../httpClient';
+import { needsYahooProxy } from '../../yahooProxy';
+
+// Harga Yahoo tertunda 15 menit, jadi polling 4 detik lewat proxy hanya menghabiskan kuota
+const WEB_TICKER_TTL_MS = 30_000;
 
 /**
  * Menentukan harga penutupan sesi sebelumnya secara akurat dari respons Yahoo Chart API.
@@ -42,8 +46,24 @@ export class YahooFinanceAdapter implements MarketProviderAdapter {
   name = 'Yahoo Finance (Delayed 15m)';
   private provider = new YahooFinanceProvider();
 
+  private webTickers = new Map<string, { at: number; ticker: Promise<TickerInfo> }>();
+
   async fetchTicker(symbol: string): Promise<TickerInfo> {
     const clean = this.provider.cleanYahooTicker(symbol);
+    if (typeof document === 'undefined' || !needsYahooProxy()) return this.requestTicker(clean);
+
+    const cached = this.webTickers.get(clean);
+    if (cached && Date.now() - cached.at < WEB_TICKER_TTL_MS) return cached.ticker;
+    const ticker = this.requestTicker(clean);
+    this.webTickers.set(clean, { at: Date.now(), ticker });
+    // Kegagalan tidak disimpan supaya percobaan berikutnya langsung mengambil lagi
+    void ticker.then((t) => {
+      if (!(t.price > 0)) this.webTickers.delete(clean);
+    });
+    return ticker;
+  }
+
+  private async requestTicker(clean: string): Promise<TickerInfo> {
     const encoded = encodeURIComponent(clean);
     // Gunakan range=5d agar tetap memiliki minimal 2 bar perdagangan harian saat akhir pekan/libur
     const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encoded}?interval=1d&range=5d`;

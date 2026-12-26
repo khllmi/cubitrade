@@ -1,5 +1,7 @@
 <script lang="ts">
   import { Bell, ChartCandlestick, List, Menu, Target } from '@lucide/svelte';
+  import { cubicOut } from 'svelte/easing';
+  import { prefersReducedMotion } from 'svelte/motion';
   import { tr } from '../../i18n';
 
   type MobileTab = 'chart' | 'watchlist' | 'alerts' | 'plan' | 'menu';
@@ -20,10 +22,21 @@
     { id: 'menu' as const, icon: Menu, canFill: false, label: 'Menu' },
   ]);
   const highlighted = $derived(items.some((i) => i.id === activeTab) ? activeTab : ['objects', 'datawindow'].includes(activeTab) ? 'chart' : 'menu');
+  const activeIndex = $derived(items.findIndex((i) => i.id === highlighted));
+  /** Kapsul terbuka dari tombol kembali di MobileChartBar (54px di tepi kanan) dan menutup ke sana. */
+  function unfold(_node: Element) {
+    return {
+      duration: prefersReducedMotion.current ? 0 : 320,
+      easing: cubicOut,
+      css: (t: number) =>
+        `clip-path: inset(0 0 0 calc(${1 - t} * (100% - 54px)) round 27px); opacity: ${Math.min(1, t * 5)};`,
+    };
+  }
 </script>
 
 <nav class="m-tabs" aria-label={$tr('Navigasi utama', 'Navigasi utama', 'Main navigation')}>
-  <div class="capsule">
+  <div class="capsule" transition:unfold|global>
+    <span class="pill" style:transform="translateX({activeIndex * 100}%)" aria-hidden="true"></span>
     {#each items as item (item.id)}
       {@const Icon = item.icon}
       {@const isActive = highlighted === item.id}
@@ -55,21 +68,33 @@
     z-index: 1200;
     height: var(--m-tabbar-h);
     box-sizing: border-box;
-    background: var(--bg-surface);
-    padding: 5px max(22px, env(safe-area-inset-right)) 0 max(22px, env(safe-area-inset-left));
+    padding: 5px max(var(--m-dock-x), env(safe-area-inset-right)) 0 max(var(--m-dock-x), env(safe-area-inset-left));
+    pointer-events: none;
   }
   .capsule {
+    position: relative;
     display: flex;
     height: 54px;
     max-width: 440px;
-    margin: 0 auto;
+    margin: 0 0 0 auto;
+    pointer-events: auto;
     padding: 3px;
     box-sizing: border-box;
     border: 1px solid color-mix(in srgb, var(--text-main) 16%, transparent);
     border-radius: 27px;
     background: var(--bg-elevated);
   }
+  /* Satu penanda yang meluncur antar-tab, bukan latar di tiap tombol */
+  .pill {
+    position: absolute;
+    inset: 3px auto 3px 3px;
+    width: calc((100% - 6px) / 5);
+    border-radius: 23px;
+    background: color-mix(in srgb, var(--text-main) 24%, transparent);
+    transition: transform 0.38s cubic-bezier(0.3, 1.25, 0.5, 1);
+  }
   button {
+    position: relative;
     flex: 1 1 0;
     min-width: 0;
     display: grid;
@@ -80,10 +105,18 @@
     background: transparent;
     color: var(--text-main);
     cursor: pointer;
-    transition: background-color 0.15s ease;
+    transition: background-color 0.2s ease;
   }
-  button.active {
-    background: color-mix(in srgb, var(--text-main) 24%, transparent);
+  button:active .icon {
+    transform: scale(0.84);
+  }
+  @media (hover: hover) {
+    button:not(.active):hover {
+      background: color-mix(in srgb, var(--text-main) 10%, transparent);
+    }
+    button:not(.active):hover .icon {
+      transform: scale(1.12);
+    }
   }
   /* Ikon grafik: hanya badan lilin yang terisi, bukan garis sumbunya */
   button.active :global(svg rect) {
@@ -92,6 +125,7 @@
   .icon {
     position: relative;
     display: grid;
+    transition: transform 0.2s cubic-bezier(0.3, 1.4, 0.5, 1);
   }
   .dot {
     position: absolute;
@@ -101,5 +135,11 @@
     height: 7px;
     border-radius: 50%;
     background: #ff3040;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pill,
+    .icon {
+      transition: none;
+    }
   }
 </style>

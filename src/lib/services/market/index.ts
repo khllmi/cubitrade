@@ -109,6 +109,10 @@ export function resolveSymbolProvider(
   if (!resolved.symbol || resolved.isSectionToken) {
     return { providerId: '', cleanSymbol: '' };
   }
+  // Saat grafik saham terbuka, pasangan kripto tanpa awalan bursa tetap milik Binance: Yahoo tidak mengenalnya
+  if (resolved.providerId === 'yahoo' && !rawSymbol.includes(':') && /(USDT|USDC|FDUSD|BUSD)(\.P)?$/i.test(resolved.symbol)) {
+    return { providerId: 'binance', cleanSymbol: resolved.symbol };
+  }
   return {
     providerId: resolved.providerId,
     cleanSymbol: resolved.symbol,

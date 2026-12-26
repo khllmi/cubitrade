@@ -10,15 +10,21 @@
   import type { ProviderConfig } from '../../types/market';
   import { marketFeed } from '../../services/market';
   import { tr, trInstant } from '../../i18n';
+  import { needsYahooProxy } from '../../services/yahooProxy';
+  import YahooProxyCard from './YahooProxyCard.svelte';
 
   interface Props {
     activeProviderId?: string;
     onProviderChange?: (providerId: string) => void | Promise<void>;
+    yahooProxyUrl?: string;
+    onYahooProxyChange?: (url: string) => void;
   }
 
   let {
     activeProviderId = 'binance',
-    onProviderChange
+    onProviderChange,
+    yahooProxyUrl = '',
+    onYahooProxyChange
   }: Props = $props();
 
   let providersList = $state<ProviderConfig[]>([]);
@@ -159,6 +165,9 @@
 </script>
 
 <div class="section-group">
+  {#if needsYahooProxy() && onYahooProxyChange}
+    <YahooProxyCard value={yahooProxyUrl} onSave={onYahooProxyChange} />
+  {/if}
   <!-- Status Header Banner -->
   <div class="feed-status-card">
     <div class="feed-status-left">

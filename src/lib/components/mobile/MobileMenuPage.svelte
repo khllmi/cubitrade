@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Calendar, ChevronRight, CircleHelp, Code, Info, MessageSquareText, Moon, Palette, Settings, Zap } from '@lucide/svelte';
+  import { Calendar, ChartNoAxesColumn, ChevronRight, CircleHelp, Code, Info, MessageSquareText, Moon, Palette, Settings, Zap } from '@lucide/svelte';
   import { version as buildVersion } from '$app/environment';
   import { APP_VERSION } from '../../config/version';
   import { tr } from '../../i18n';
@@ -10,16 +10,18 @@
     isNative: boolean;
     colorModePreference: string;
     showOrder: boolean;
+    hasStockProxy: boolean;
     onOpenDock: (tab: RightDockTab) => void;
     onOpenPine: () => void;
     onCycleColorMode: () => void;
     onOpenHelp: () => void;
-    onOpenSettings: (tab: 'general' | 'appearance' | 'about') => void;
+    onOpenSettings: (tab: 'general' | 'appearance' | 'about' | 'feed') => void;
   }
   let {
     isNative,
     colorModePreference,
     showOrder,
+    hasStockProxy,
     onOpenDock,
     onOpenPine,
     onCycleColorMode,
@@ -63,6 +65,7 @@
   <div class="group">
     {@render entry(Calendar, $tr('Kalender ekonomi', 'Kalender ekonomi', 'Economic calendar'), () => onOpenDock('events'))}
     {@render entry(Code, 'Pine Script', onOpenPine)}
+    {#if !isNative}{@render entry(ChartNoAxesColumn, $tr('', 'Data saham', 'Stock data'), () => onOpenSettings('feed'), hasStockProxy ? $tr('', 'Aktif', 'On') : $tr('', 'Belum diatur', 'Not set up'))}{/if}
     {#if isNative}{@render entry(MessageSquareText, 'Rembug (AI)', () => onOpenDock('chat'))}{/if}
     {#if showOrder}{@render entry(Zap, 'Order', () => onOpenDock('order'))}{/if}
   </div>
@@ -85,6 +88,7 @@
     overflow-y: auto;
     padding: calc(env(safe-area-inset-top) + 20px) max(16px, env(safe-area-inset-right)) 20px
       max(16px, env(safe-area-inset-left));
+    border-radius: 0 0 var(--m-page-radius) var(--m-page-radius);
     background: var(--bg-surface);
     color: var(--text-main);
   }

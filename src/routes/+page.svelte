@@ -21,6 +21,7 @@
   import MobileWelcome from '../lib/components/mobile/MobileWelcome.svelte';
   import { isIosDevice, isStandalonePwa, resolveStandaloneHeight } from '../lib/utils/mobilePlatform';
   import { setPlotDoubleTapHandler } from '../lib/services/chartPriceScaleInputGuard';
+  import { setYahooProxyUrl } from '../lib/services/yahooProxy';
   import { setCrosshairPercentEnabled } from '../lib/services/crosshairPercentLabel';
   import { mobileViewport } from '../lib/utils/mobileViewport.svelte';
   import { isTauriEnvironment } from '../lib/utils/tauriEnv';
@@ -423,7 +424,15 @@
   const workspaceSession = new WorkspaceSession({
     getChart: () => sessionController,
     plan: chartDrawingController,
-    shell: workspaceShellService,
+    // Di iPhone panel dock adalah halaman, jadi workspace tidak boleh memindahkan pengguna dari Watchlist
+    shell: {
+      openRightDockTab: (tab) => {
+        if (!mobileViewport.isMobile) workspaceShellService.openRightDockTab(tab as Parameters<typeof workspaceShellService.openRightDockTab>[0]);
+      },
+      closeRightDock: () => {
+        if (!mobileViewport.isMobile) workspaceShellService.closeRightDock();
+      },
+    },
     readContext: () => ({
       symbol: activeSymbol,
       timeframe: activeTimeframe,
@@ -857,6 +866,8 @@
       try {
         const savedSettings = storage.getSettingsSync();
         appSettings = migrateDefaultTheme(resolveAppSettings(savedSettings), savedSettings);
+        // Sebelum watchlist dan grafik meminta data pertama kali
+        setYahooProxyUrl(appSettings.yahooProxyUrl);
         if (savedSettings && savedSettings.defaultThemeRevision !== appSettings.defaultThemeRevision) {
           persistAppSettings();
         }
@@ -1840,6 +1851,7 @@
       nextSettings.customPalette = undefined;
     }
     appSettings = nextSettings;
+    if (newSettings.yahooProxyUrl !== undefined) setYahooProxyUrl(newSettings.yahooProxyUrl);
     if (newSettings.syncConfig !== undefined) {
       syncConfig = { ...newSettings.syncConfig };
     }
@@ -2741,6 +2753,7 @@
     {#if !isFullChart && workspaceMode === 'terminal'}
       <MobileChartBar
         {activeSymbol}
+        {activeProviderId}
         {activeTimeframe}
         symbols={watchlistSymbols.filter((item) => !isSectionToken(item))}
         timeframes={appSettings.favoriteTimeframes}
@@ -2828,6 +2841,7 @@
         isNative={isTauriEnvironment()}
         colorModePreference={appSettings.colorModePreference ?? 'system'}
         showOrder={Boolean(appSettings.executionBridgeEnabled)}
+        hasStockProxy={Boolean(appSettings.yahooProxyUrl)}
         onOpenDock={(tab) => {
           isMobileMenuOpen = false;
           workspaceShellService.openRightDockTab(tab);

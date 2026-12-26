@@ -39,7 +39,7 @@ Pembaruan berikutnya terpasang otomatis saat aplikasi dibuka lagi.
 | :--- | :---: | :---: |
 | Grafik, indikator, alat gambar, Trade Plan, Pine Script | Ya | Ya |
 | Kripto dari bursa yang mengizinkan akses browser | Ya | Ya |
-| Saham IDX, emas, dan indeks AS (Yahoo Finance) | Tidak | Ya |
+| Saham IDX, emas, dan indeks AS (Yahoo Finance) | Ya, lewat [Cloudflare Worker](cloudflare/yahoo-proxy/README.md) sendiri | Ya |
 | Rembug (AI chat) dan koneksi broker | Tidak | Ya |
 | Penyimpanan | Browser di iPhone | SQLite di iPhone |
 

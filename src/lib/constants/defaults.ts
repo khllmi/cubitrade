@@ -104,6 +104,7 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   discordWebhookUrl: '',
   showWatermark: true,
   showCrosshairPercent: true,
+  yahooProxyUrl: '',
   showGrid: false,
   gridMode: 'hidden',
   showReplayBar: false,

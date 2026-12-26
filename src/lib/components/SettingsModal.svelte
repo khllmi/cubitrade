@@ -277,7 +277,12 @@
                 {onSetSession}
               />
             {:else if activeTab === 'feed'}
-              <ActiveTabComp {activeProviderId} {onProviderChange} />
+              <ActiveTabComp
+                {activeProviderId}
+                {onProviderChange}
+                yahooProxyUrl={settings.yahooProxyUrl ?? ''}
+                onYahooProxyChange={(url: string) => onUpdateSettings({ yahooProxyUrl: url })}
+              />
             {:else if activeTab === 'help'}
               <ActiveTabComp onOpenGestureGuide={() => { onClose(); onOpenGestureGuide?.(); }} />
             {:else}

@@ -471,6 +471,8 @@ export interface AppSettings {
   showWatermark: boolean;
   /** Tampilkan jarak persen dari harga terakhir pada label garis silang. */
   showCrosshairPercent?: boolean;
+  /** Alamat Cloudflare Worker untuk data Yahoo di versi web (cloudflare/yahoo-proxy). */
+  yahooProxyUrl?: string;
   showGrid: boolean;
   gridMode?: GridMode;
   showReplayBar: boolean;

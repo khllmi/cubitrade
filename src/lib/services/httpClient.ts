@@ -19,6 +19,7 @@ export interface UniversalFetchOptions {
 }
 
 import { isTauriEnvironment } from '../utils/tauriEnv';
+import { resolveYahooProxy } from './yahooProxy';
 
 export const DEFAULT_HTTP_TIMEOUT_MS = 10000;
 
@@ -124,7 +125,7 @@ export async function universalFetch(
     fetchInit.body = options.body;
   }
 
-  const fetchPromise = globalThis.fetch(url, fetchInit);
+  const fetchPromise = globalThis.fetch(resolveYahooProxy(url), fetchInit);
 
   // Pasang pengaman timeout nyata bahkan jika implementasi fetch tidak langsung menghormati AbortSignal
   // Timer dibiarkan ref selama await aktif agar event loop tidak berhenti sebelum timeout terpicu (dibersihkan di finally)

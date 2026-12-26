@@ -3,6 +3,10 @@ html.is-mobile {
   --m-safe-bottom: max(0px, env(safe-area-inset-bottom) - 12px);
   /* 5px jarak atas + kapsul 54px + jarak bawah di atas indikator Home */
   --m-tabbar-h: calc(59px + max(8px, var(--m-safe-bottom)));
+  /* Area bawah: bilah tab dan gelembung grafik memakai ukuran dan warna yang sama */
+  --m-dock-x: 14px;
+  --m-dock-bg: var(--bg-panel);
+  --m-page-radius: 22px;
   height: var(--app-height, 100%);
   overscroll-behavior: none;
   -webkit-text-size-adjust: 100%;
@@ -40,6 +44,12 @@ html.is-mobile .tool-shortcut-badge {
   display: none !important;
 }
 
+@media (max-width: 374px) {
+  html.is-mobile {
+    --m-dock-x: 8px;
+  }
+}
+
 /* Panel dock menjadi bottom sheet */
 .mobile-sheet-scrim {
   position: fixed;
@@ -69,7 +79,7 @@ html.is-mobile .right-panel {
 html.is-mobile .mobile-page-open .right-panel {
   top: calc(env(safe-area-inset-top) + 52px);
   height: auto;
-  border-radius: 0;
+  border-radius: 0 0 var(--m-page-radius) var(--m-page-radius);
   padding-top: 0;
 }
 
@@ -121,7 +131,13 @@ html.is-mobile .favorites-bar :is(.fav-tpl-cue, .fav-divider, .fav-close-btn) {
 }
 
 /* Legenda grafik */
+html.is-mobile .app-layout {
+  background: var(--m-dock-bg);
+  gap: 0;
+}
 html.is-mobile .main-workspace {
+  border-radius: 0 0 var(--m-page-radius) var(--m-page-radius);
+  overflow: hidden;
   background: var(--bg-surface);
   padding-top: env(safe-area-inset-top);
 }
@@ -305,6 +321,7 @@ html.is-mobile .right-panel {
 
 /* Layar penuh: hanya grafik, dengan ruang untuk indikator Home */
 html.is-mobile .mobile-full-chart .main-workspace {
+  border-radius: 0;
   padding-bottom: var(--m-safe-bottom);
 }
 
