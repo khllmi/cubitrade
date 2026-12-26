@@ -104,26 +104,26 @@
 
 /* ─── THEME PRESETS OVERRIDES ─── */
 [data-theme="cubitrade"] {
-  --bg-shell: #100E29;
-  --bg-darkest: #161434;
-  --bg-base: #191738;
-  --bg-surface: #161434;
-  --bg-container: #1B193D;
-  --bg-panel: #1F1D45;
-  --bg-secondary: #1F1D45;
-  --bg-elevated: #2A2856;
-  --bg-hover: #343264;
-  --bg-active: #3E3C72;
-  --border-hairline: #2C2A55;
-  --border-subtle: #2A284F;
-  --border-medium: #383666;
-  --border-bright: #4A487C;
+  --bg-shell: #000000;
+  --bg-darkest: #000000;
+  --bg-base: #0A0A0A;
+  --bg-surface: #000000;
+  --bg-container: #0A0A0A;
+  --bg-panel: #111111;
+  --bg-secondary: #111111;
+  --bg-elevated: #1A1A1A;
+  --bg-hover: #242424;
+  --bg-active: #2E2E2E;
+  --border-hairline: #262626;
+  --border-subtle: #1F1F1F;
+  --border-medium: #333333;
+  --border-bright: #4A4A4A;
   --border-focus: #5B9CF6;
-  --text-main: #F4F4FA;
+  --text-main: #F5F5F5;
   --text-primary: #FFFFFF;
-  --text-muted: #A5A4BD;
-  --text-dim: #8E8DAB;
-  --text-disabled: #5F5D80;
+  --text-muted: #A8A8A8;
+  --text-dim: #8C8C8C;
+  --text-disabled: #5E5E5E;
   --bull-color: #FFFFFF;
   --bull-fill: #FFFFFF;
   --bull-glow: rgba(255, 255, 255, 0.22);
