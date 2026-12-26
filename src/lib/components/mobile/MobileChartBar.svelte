@@ -83,6 +83,7 @@
       />
     </button>
     <div class="symbol">
+      <span class="sizer" aria-hidden="true">{bare(activeSymbol)}</span>
       <MobileWheel
         items={symbolItems}
         value={activeSymbolId}
@@ -92,6 +93,7 @@
       />
     </div>
     <div class="timeframe">
+      <span class="sizer" aria-hidden="true">{activeTimeframe}</span>
       <MobileWheel
         items={timeframeItems}
         value={activeTimeframe}
@@ -182,44 +184,65 @@
     opacity: 0;
   }
 
+  /* Lebar mengikuti isinya, jadi jarak logo, nama, timeframe, dan tepi selalu sama untuk pair apa pun */
   .pair {
-    flex: 1 1 0;
+    flex: 0 1 auto;
     min-width: 0;
-    max-width: 260px;
-    padding: 0 11px 0 12px;
-    gap: 7px;
+    padding: 0 18px 0 13px;
   }
   .logo {
     flex: 0 0 26px;
     height: 52px;
   }
-  .symbol {
-    flex: 1 1 0;
-    min-width: 0;
+  .symbol,
+  .timeframe {
+    position: relative;
+    height: 56px;
+    font-size: 14px;
+    font-weight: 600;
   }
-  .symbol :global(.wheel) {
+  .sizer {
+    display: block;
+    visibility: hidden;
+    white-space: nowrap;
+  }
+  .pair :global(.wheel) {
+    position: absolute;
+    inset: 0;
     width: 100%;
   }
   .pair :global(.wheel span) {
     font-size: 14px;
     text-overflow: clip;
   }
-  /* Nama panjang memudar di tepi, bukan terpotong tajam */
+  /* Nama yang tidak muat memudar di 6px terakhir, bukan terpotong tajam */
   .symbol {
-    mask-image: linear-gradient(to right, #000 calc(100% - 8px), transparent);
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 8px), transparent);
+    flex: 0 1 auto;
+    min-width: 0;
+    margin-left: 8px;
+    padding-right: 6px;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, #000 calc(100% - 6px), transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 6px), transparent);
   }
   .timeframe {
-    flex: 0 0 29px;
+    flex: 0 0 auto;
+    margin-left: 5px;
   }
+  /* Area sentuh melebar sampai tepi gelembung walau tulisannya pendek */
   .timeframe :global(.wheel) {
-    width: 29px;
-    text-align: right;
+    inset: 0 -18px 0 -5px;
+    width: auto;
+    padding-left: 5px;
+    padding-right: 0;
   }
 
+  /* Mengisi sisa lebar supaya celah antargelembung selalu sama */
   .tools {
-    flex: 0 0 auto;
+    flex: 1 0 auto;
+    max-width: 200px;
     margin-left: auto;
+    justify-content: space-evenly;
     padding: 0 4px;
   }
   .tool {
@@ -274,7 +297,7 @@
       display: none;
     }
     .pair {
-      padding-left: 15px;
+      padding-left: 9px;
     }
     .bar {
       gap: 6px;
