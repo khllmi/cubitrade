@@ -23,19 +23,25 @@
   ]);
   const highlighted = $derived(items.some((i) => i.id === activeTab) ? activeTab : ['objects', 'datawindow'].includes(activeTab) ? 'chart' : 'menu');
   const activeIndex = $derived(items.findIndex((i) => i.id === highlighted));
-  /** Kapsul terbuka dari tombol kembali di MobileChartBar (54px di tepi kanan) dan menutup ke sana. */
-  function unfold(_node: Element) {
+  /**
+   * Kapsul melebar dari tombol kembali di MobileChartBar (lingkaran 54px di tepi kiri) dan menyusut ke sana.
+   * Yang dianimasikan lebarnya, bukan clip-path, supaya garis tepinya utuh; isinya memakai lebar penuh yang tetap.
+   */
+  function unfold(node: HTMLElement) {
+    const full = node.offsetWidth;
+    node.style.setProperty('--full', `${full}px`);
     return {
-      duration: prefersReducedMotion.current ? 0 : 320,
+      duration: prefersReducedMotion.current ? 0 : 340,
       easing: cubicOut,
-      css: (t: number) =>
-        `clip-path: inset(0 0 0 calc(${1 - t} * (100% - 54px)) round 27px); opacity: ${Math.min(1, t * 5)};`,
+      // Ikon memudar lebih dulu, jadi yang tersisa di ujung animasi hanya lingkaran tombol kembali
+      css: (t: number) => `width: ${54 + t * (full - 54)}px; --reveal: ${Math.min(1, Math.max(0, t * 2.2 - 0.25))}; opacity: ${Math.min(1, t * 14)};`,
     };
   }
 </script>
 
 <nav class="m-tabs" aria-label={$tr('Navigasi utama', 'Navigasi utama', 'Main navigation')}>
-  <div class="capsule" style:--tabs={items.length} transition:unfold|global>
+  <div class="capsule" style:--tabs={items.length} transition:unfold|global onintroend={(e) => e.currentTarget.style.removeProperty('--full')}>
+    <div class="row">
     <span class="pill" style:transform="translateX({activeIndex * 100}%)" aria-hidden="true"></span>
     {#each items as item (item.id)}
       {@const Icon = item.icon}
@@ -57,6 +63,7 @@
         </span>
       </button>
     {/each}
+    </div>
   </div>
 </nav>
 
@@ -71,17 +78,28 @@
     pointer-events: none;
   }
   .capsule {
-    position: relative;
-    display: flex;
     height: 54px;
     max-width: 440px;
-    margin: 0 0 0 auto;
-    pointer-events: auto;
-    padding: 3px;
     box-sizing: border-box;
     border: 1px solid color-mix(in srgb, var(--text-main) 16%, transparent);
     border-radius: 27px;
     background: var(--bg-elevated);
+    overflow: hidden;
+    pointer-events: auto;
+  }
+  .row {
+    position: relative;
+    display: flex;
+    /* Selama animasi `--full` menahan lebar isi supaya ikon tidak ikut terhimpit */
+    width: calc(var(--full, 100%) - 2 * var(--edge));
+    --edge: 0px;
+    height: 100%;
+    padding: 3px;
+    box-sizing: border-box;
+    opacity: var(--reveal, 1);
+  }
+  .capsule[style*='--full'] .row {
+    --edge: 1px;
   }
   /* Satu penanda yang meluncur antar-tab, bukan latar di tiap tombol */
   .pill {
@@ -102,9 +120,15 @@
     border: none;
     border-radius: 23px;
     background: transparent;
-    color: var(--text-main);
+    /* Tab tidak aktif memudar, tetapi tetap cukup kontras untuk dibaca */
+    color: color-mix(in srgb, var(--text-main) 48%, var(--bg-elevated));
     cursor: pointer;
-    transition: background-color 0.2s ease;
+    transition:
+      background-color 0.2s ease,
+      color 0.25s ease;
+  }
+  button.active {
+    color: var(--text-main);
   }
   button:active .icon {
     transform: scale(0.84);

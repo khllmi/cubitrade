@@ -16,6 +16,8 @@ Format penulisan mengacu pada standar [Keep a Changelog](https://keepachangelog.
 - **Versi iPhone (cubitrade):** shell sentuh dengan navigasi bawah, PWA yang bisa dipasang dari Safari, dan build IPA lewat GitHub Actions.
 
 ### 🔄 Diubah (Changed)
+- Tombol kembali di grafik iPhone pindah ke kiri, dan animasinya mengikuti: bilah tab terbuka dari kiri.
+- Ikon tab yang tidak aktif di iPhone memudar, sehingga tab aktif lebih jelas.
 - Persentase naik selalu hijau dan turun merah di watchlist, screener, pencarian, dan angka di atas grafik. Warna candle tidak berubah.
 - Bilah tab iPhone menjadi Watchlist, Grafik, Screener, dan Menu. Alert harga dan trading plan pindah ke halaman Menu.
 - Bilah bawah grafik di iPhone menjadi tiga gelembung: pair dan timeframe, alat gambar dan indikator, serta tombol kembali.

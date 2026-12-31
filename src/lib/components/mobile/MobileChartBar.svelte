@@ -74,6 +74,15 @@
 </script>
 
 <div class="bar" class:covered={isCovered} inert={isCovered} role="toolbar" aria-label={$tr('Alat chart', 'Alat grafik', 'Chart tools')}>
+  <button
+    type="button"
+    class="bubble back"
+    aria-label={backLabel}
+    onclick={onBack}
+  >
+    <span class="icon"><ArrowLeft size={23} /></span>
+  </button>
+
   <div class="bubble pair">
     <button type="button" class="logo" tabindex="-1" aria-hidden="true" onclick={onOpenSymbolSearch}>
       <SymbolLogo
@@ -126,15 +135,6 @@
       <span class="icon"><Ellipsis size={22} /></span>
     </button>
   </div>
-
-  <button
-    type="button"
-    class="bubble back"
-    aria-label={backLabel}
-    onclick={onBack}
-  >
-    <span class="icon"><ArrowLeft size={23} /></span>
-  </button>
 </div>
 
 <style>
@@ -169,21 +169,29 @@
     color: var(--text-main);
   }
 
-  /* Saat kembali, dua gelembung menyusut masuk ke tombol kembali, tempat bilah tab lalu terbuka */
+  /*
+   * Saat kembali, dua gelembung meluncur masuk ke tombol kembali di kiri, dan bilah tab terbuka dari
+   * tombol yang sama di atasnya. Durasi dan kurvanya disamakan dengan `unfold` di MobileTabBar.
+   */
   .pair,
   .tools {
-    transform-origin: right center;
+    transform-origin: left center;
     transition:
-      transform 0.34s cubic-bezier(0.3, 1.15, 0.5, 1),
-      opacity 0.2s ease;
+      transform 0.34s cubic-bezier(0.215, 0.61, 0.355, 1),
+      opacity 0.22s ease-out;
+  }
+  /* Saat grafik dibuka, gelembung alat menyusul sedikit di belakang gelembung pair */
+  .tools {
+    transition-delay: 0.04s;
   }
   .covered .pair {
-    transform: translateX(calc(100% - 10px)) scale(0.3);
+    transform: translateX(-62px) scale(0.6);
     opacity: 0;
   }
   .covered .tools {
-    transform: translateX(62px) scale(0.3);
+    transform: translateX(-150px) scale(0.6);
     opacity: 0;
+    transition-delay: 0s;
   }
 
   /* Lebar mengikuti isinya, jadi jarak logo, nama, timeframe, dan tepi selalu sama untuk pair apa pun */
@@ -243,7 +251,6 @@
   .tools {
     flex: 1 0 auto;
     max-width: 200px;
-    margin-left: auto;
     justify-content: space-evenly;
     padding: 0 4px;
   }
