@@ -17,6 +17,7 @@
     RotateCcw,
     Trash2,
   } from '@lucide/svelte';
+  import MobileNamePrompt from './MobileNamePrompt.svelte';
   import MobileSheet from './MobileSheet.svelte';
   import SymbolLogo from '../common/SymbolLogo.svelte';
   import { marketFeed } from '../../services/market';
@@ -33,7 +34,6 @@
     reorderWatchlistItems,
   } from '../../services/watchlistUtils';
   import { formatCompactVolume, formatWatchlistPrice } from '../../utils/watchlistDisplay';
-  import { portal } from '../../utils/portal';
   import { tr } from '../../i18n';
   import type { WatchlistRecord } from '../../types/market';
 
@@ -68,7 +68,6 @@
   let detailEntry = $state<string | null>(null);
   let isEditing = $state(false);
   let namePrompt = $state<{ mode: 'create' | 'rename'; value: string } | null>(null);
-  let nameInput: HTMLInputElement | null = $state(null);
   let tabsEl: HTMLElement | null = $state(null);
 
   $effect(() => {
@@ -134,17 +133,14 @@
     if (id !== activeWatchlist.id) void watchlistRegistry.setActiveWatchlistId(id);
   }
 
-  async function openNamePrompt(mode: 'create' | 'rename') {
+  function openNamePrompt(mode: 'create' | 'rename') {
     sheet = null;
     namePrompt = { mode, value: mode === 'rename' ? activeWatchlist.name : '' };
-    await tick();
-    nameInput?.focus();
   }
 
-  async function submitName() {
+  async function submitName(name: string) {
     const prompt = namePrompt;
-    const name = prompt?.value.trim();
-    if (!prompt || !name) return;
+    if (!prompt) return;
     namePrompt = null;
     if (prompt.mode === 'rename') {
       await watchlistRegistry.renameWatchlist(activeWatchlist.id, name);
@@ -383,7 +379,7 @@
       <div><dt>{$tr('Rego', 'Harga', 'Last')}</dt><dd>{formatWatchlistPrice(detail.ticker?.price, detail.symbol)}</dd></div>
       <div>
         <dt>24h</dt>
-        <dd>{detail.ticker ? `${detail.ticker.change24h >= 0 ? '+' : ''}${detail.ticker.change24h.toFixed(2)}%` : '--'}</dd>
+        <dd style:color={detail.ticker ? (detail.ticker.change24h >= 0 ? 'var(--change-up)' : 'var(--change-down)') : null}>{detail.ticker ? `${detail.ticker.change24h >= 0 ? '+' : ''}${detail.ticker.change24h.toFixed(2)}%` : '--'}</dd>
       </div>
       <div><dt>{$tr('Paling dhuwur 24h', 'Tertinggi 24h', '24h high')}</dt><dd>{formatWatchlistPrice(detail.ticker?.high24h, detail.symbol)}</dd></div>
       <div><dt>{$tr('Paling endhek 24h', 'Terendah 24h', '24h low')}</dt><dd>{formatWatchlistPrice(detail.ticker?.low24h, detail.symbol)}</dd></div>
@@ -413,22 +409,13 @@
 {/if}
 
 {#if namePrompt}
-  <div style="display: contents"><div use:portal style="display: contents">
-  <button type="button" class="mobile-sheet-scrim prompt-scrim" style="z-index: 1400" aria-label={$tr('Batal', 'Batal', 'Cancel')} onclick={() => (namePrompt = null)}></button>
-  <!-- Di bagian atas layar supaya tidak tertutup keyboard iPhone -->
-  <form class="prompt" onsubmit={(e) => { e.preventDefault(); void submitName(); }}>
-    <label for="wl-name">
-      {namePrompt.mode === 'create' ? $tr('Jeneng daftar anyar', 'Nama daftar baru', 'New list name') : $tr('Ganti jeneng daftar', 'Ganti nama daftar', 'Rename list')}
-    </label>
-    <input id="wl-name" type="text" maxlength="40" autocomplete="off" bind:this={nameInput} bind:value={namePrompt.value} />
-    <div>
-      <button type="button" onclick={() => (namePrompt = null)}>{$tr('Batal', 'Batal', 'Cancel')}</button>
-      <button type="submit" class="primary" disabled={!namePrompt.value.trim()}>
-        {namePrompt.mode === 'create' ? $tr('Gawe', 'Buat', 'Create') : $tr('Simpen', 'Simpan', 'Save')}
-      </button>
-    </div>
-  </form>
-  </div></div>
+  <MobileNamePrompt
+    title={namePrompt.mode === 'create' ? $tr('Jeneng daftar anyar', 'Nama daftar baru', 'New list name') : $tr('Ganti jeneng daftar', 'Ganti nama daftar', 'Rename list')}
+    value={namePrompt.value}
+    submitLabel={namePrompt.mode === 'create' ? $tr('Gawe', 'Buat', 'Create') : $tr('Simpen', 'Simpan', 'Save')}
+    onSubmit={submitName}
+    onClose={() => (namePrompt = null)}
+  />
 {/if}
 
 <style>
@@ -632,12 +619,12 @@
     font-weight: 700;
   }
   .up {
-    color: var(--bull-text);
-    background: color-mix(in srgb, var(--bull-text) 14%, transparent);
+    color: var(--change-up);
+    background: color-mix(in srgb, var(--change-up) 16%, transparent);
   }
   .down {
-    color: var(--bear-color);
-    background: color-mix(in srgb, var(--bear-color) 18%, transparent);
+    color: var(--change-down);
+    background: color-mix(in srgb, var(--change-down) 16%, transparent);
   }
   .sr {
     position: absolute;
@@ -803,52 +790,5 @@
   .danger-fill {
     background: var(--status-danger);
     color: #0a0a0a;
-  }
-  .prompt {
-    position: fixed;
-    top: calc(env(safe-area-inset-top) + 72px);
-    left: 20px;
-    right: 20px;
-    z-index: 1401;
-    padding: 18px;
-    border-radius: 16px;
-    background: var(--bg-panel);
-    color: var(--text-main);
-  }
-  .prompt label {
-    display: block;
-    margin-bottom: 10px;
-    font-size: 17px;
-    font-weight: 700;
-  }
-  .prompt input {
-    width: 100%;
-    height: 48px;
-    box-sizing: border-box;
-    padding: 0 14px;
-    border: 1px solid var(--border-bright);
-    border-radius: 10px;
-    background: var(--bg-surface);
-    color: var(--text-main);
-  }
-  .prompt div {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 14px;
-  }
-  .prompt div button {
-    height: 46px;
-    border-radius: 10px;
-    background: var(--bg-elevated);
-    font-size: 16px;
-    font-weight: 600;
-  }
-  .prompt div .primary {
-    background: var(--brand-primary);
-    color: var(--on-brand-primary);
-  }
-  .prompt .primary:disabled {
-    opacity: 0.45;
   }
 </style>

@@ -69,7 +69,7 @@ export function formatDataWindowSections(readout: DataWindowReadout | null): Dat
   // 2. Bagian Harga / OHLCV
   if (readout.ohlc) {
     const ohlc = readout.ohlc;
-    const color = ohlc.up ? 'var(--bull-color, #089981)' : 'var(--bear-color, #f23645)';
+    const color = ohlc.up ? 'var(--change-up, var(--bull-color, #089981))' : 'var(--change-down, var(--bear-color, #f23645))';
     const lines = [
       { label: 'Open', value: ohlc.o, color },
       { label: 'High', value: ohlc.h, color },

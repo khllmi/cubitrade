@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { ArrowUp, ChevronRight, Plus, Settings2, Trash2, X } from '@lucide/svelte';
+  import { ArrowUp, Check, ChevronRight, ListPlus, Plus, Settings2, Trash2, X } from '@lucide/svelte';
+  import MobileNamePrompt from './MobileNamePrompt.svelte';
   import MobileSheet from './MobileSheet.svelte';
   import ScreenerAiSetup from './ScreenerAiSetup.svelte';
   import SymbolLogo from '../common/SymbolLogo.svelte';
@@ -17,14 +18,17 @@
   import { eventLabel, metricLabel, resultLabel, ruleLabel } from '../../services/screener/screenerLabels';
   import { UNIVERSE_SIZE } from '../../services/screener/screenerScan';
   import { screenerState as s } from '../../services/screener/screenerState.svelte';
+  import { watchlistRegistry } from '../../services/watchlistRegistryService';
+  import { formatWatchlistEntry } from '../../services/watchlistUtils';
   import { formatWatchlistPrice } from '../../utils/watchlistDisplay';
 
   interface Props {
     ai: AiAccess;
     onSaveAi: (access: AiAccess) => void;
     onOpenChart: (symbol: string, timeframe: ScreenerTimeframe) => void;
+    onOpenWatchlist: () => void;
   }
-  let { ai, onSaveAi, onOpenChart }: Props = $props();
+  let { ai, onSaveAi, onOpenChart, onOpenWatchlist }: Props = $props();
 
   const language = $derived($currentLanguage === 'en' ? 'en' : 'id');
   const hasAi = $derived(Boolean(ai.url && ai.key));
@@ -76,6 +80,27 @@
     { metric: 'longShortRatio', op: 'lt', value: 1 },
   ];
 
+  /** Usulan nama dari syarat yang menghasilkan daftar ini, misalnya "Oversold 4h". */
+  const suggestedName = $derived.by(() => {
+    if (!s.outcome) return '';
+    const { rules, timeframe } = s.outcome.config;
+    const preset = presets.find((p) => JSON.stringify(p.rules) === JSON.stringify(rules))?.label;
+    return `${(preset ?? ruleLabel(language, rules[0])).slice(0, 34)} ${timeframe}`;
+  });
+
+  async function createWatchlist(name: string) {
+    isNaming = false;
+    if (!s.outcome) return;
+    const items = s.outcome.matches.map((m) => formatWatchlistEntry(m.coin.symbol, 'binance')).filter(Boolean);
+    const created = await watchlistRegistry.createWatchlist(name, items);
+    s.savedList = { id: created.id, name: created.name };
+  }
+  async function openSavedList() {
+    if (s.savedList) await watchlistRegistry.setActiveWatchlistId(s.savedList.id);
+    onOpenWatchlist();
+  }
+
+  let isNaming = $state(false);
   let isAiSetupOpen = $state(false);
   let isAdding = $state(false);
   let editing = $state<{ index: number; rule: ScreenerRule; value: string; period: string } | null>(null);
@@ -229,6 +254,16 @@
             {s.outcome.config.timeframe} · {new Date(s.outcome.at).toLocaleTimeString(language === 'id' ? 'id-ID' : 'en-US', { hour: '2-digit', minute: '2-digit' })}
           </span>
         </div>
+        {#if s.savedList}
+          <button type="button" class="save" onclick={openSavedList}>
+            <Check size={18} /><span>{$tr('', `Tersimpan di "${s.savedList.name}"`, `Saved to "${s.savedList.name}"`)}</span>
+            <strong>{$tr('', 'Buka', 'Open')}</strong>
+          </button>
+        {:else if s.outcome.matches.length > 0}
+          <button type="button" class="save" disabled={isBusy} onclick={() => (isNaming = true)}>
+            <ListPlus size={18} /><span>{$tr('', `Buat watchlist dari ${s.outcome.matches.length} koin ini`, `Create a watchlist from these ${s.outcome.matches.length} coins`)}</span>
+          </button>
+        {/if}
         {#if isStale && !isBusy}
           <p class="note">{$tr('', 'Syarat sudah berubah. Pindai lagi untuk hasil baru.', 'Conditions changed. Scan again for new results.')}</p>
         {/if}
@@ -257,6 +292,16 @@
     {/if}
   </div>
 </section>
+
+{#if isNaming}
+  <MobileNamePrompt
+    title={$tr('', 'Nama watchlist', 'Watchlist name')}
+    value={suggestedName}
+    submitLabel={$tr('', 'Buat', 'Create')}
+    onSubmit={createWatchlist}
+    onClose={() => (isNaming = false)}
+  />
+{/if}
 
 {#if isAiSetupOpen}
   <ScreenerAiSetup {ai} onSave={onSaveAi} onClose={() => (isAiSetupOpen = false)} />
@@ -564,6 +609,33 @@
     font-size: 13px;
     color: var(--text-muted);
   }
+  .save {
+    width: 100%;
+    height: 46px;
+    margin: 12px 0 6px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 14px;
+    background: var(--bg-elevated);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+  }
+  .save :global(svg) {
+    flex-shrink: 0;
+  }
+  .save span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .save strong {
+    color: var(--brand-primary);
+  }
   .summary {
     margin: 12px 0 4px;
     padding: 12px 14px;
@@ -616,10 +688,10 @@
     font-size: 16px;
   }
   .up {
-    color: var(--bull-text);
+    color: var(--change-up);
   }
   .down {
-    color: var(--bear-color);
+    color: var(--change-down);
   }
   .empty {
     margin: 0;

@@ -1605,11 +1605,11 @@
   }
 
   .preview-change.pos {
-    color: var(--bull-text, var(--bull-color));
+    color: var(--change-up);
   }
 
   .preview-change.neg {
-    color: var(--bear-color, #ff69b4);
+    color: var(--change-down);
   }
 
   /* Right Pane Header & Badges */

@@ -2870,6 +2870,7 @@
       <MobileScreener
         ai={{ url: appSettings.screenerAiUrl || appSettings.yahooProxyUrl || '', key: appSettings.screenerAiKey ?? '' }}
         onSaveAi={(access) => handleUpdateSettings({ screenerAiUrl: access.url, screenerAiKey: access.key })}
+        onOpenWatchlist={() => handleMobileTab('watchlist')}
         onOpenChart={async (symbol, timeframe) => {
           handleMobileTab('chart');
           mobileBackTab = 'screener';

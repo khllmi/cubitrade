@@ -22,6 +22,8 @@ class ScreenerState {
   status = $state<'idle' | 'thinking' | 'scanning'>('idle');
   progress = $state({ done: 0, total: 0 });
   outcome = $state.raw<(ScanOutcome & { config: ScreenerConfig; at: number }) | null>(null);
+  /** Watchlist yang dibuat dari hasil sekarang; hilang saat ada hasil baru. */
+  savedList = $state<{ id: string; name: string } | null>(null);
   scanFailed = $state<'market' | 'futures' | null>(null);
   summary = $state('');
   unsupported = $state<string[]>([]);
@@ -93,6 +95,7 @@ class ScreenerState {
     }
     if (abort.signal.aborted) return;
     this.outcome = { ...outcome, config, at: Date.now() };
+    this.savedList = null;
     this.status = 'idle';
     if (!access || outcome.matches.length === 0) return;
     const summary = await askForSummary(access, {

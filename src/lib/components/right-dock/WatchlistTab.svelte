@@ -657,11 +657,11 @@
   }
 
   .pip-bull {
-    background-color: var(--bull-text);
+    background-color: var(--change-up);
   }
 
   .pip-bear {
-    background-color: var(--bear-color);
+    background-color: var(--change-down);
   }
 
   .symbol-name {
@@ -778,13 +778,13 @@
   }
 
   .pill-bull {
-    color: var(--bull-text);
-    background-color: color-mix(in srgb, var(--bull-text) 12%, transparent);
+    color: var(--change-up);
+    background-color: color-mix(in srgb, var(--change-up) 12%, transparent);
   }
 
   .pill-bear {
-    color: var(--bear-color);
-    background-color: color-mix(in srgb, var(--bear-color) 12%, transparent);
+    color: var(--change-down);
+    background-color: color-mix(in srgb, var(--change-down) 12%, transparent);
   }
 
   .change-placeholder {

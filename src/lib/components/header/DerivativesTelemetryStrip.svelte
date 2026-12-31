@@ -109,13 +109,13 @@
   }
 
   .change-badge.bullish {
-    color: var(--status-bull, #10b981);
-    background-color: color-mix(in srgb, var(--status-bull, #10b981) 14%, transparent);
+    color: var(--change-up);
+    background-color: color-mix(in srgb, var(--change-up) 14%, transparent);
   }
 
   .change-badge.bearish {
-    color: var(--status-bear, #ef4444);
-    background-color: color-mix(in srgb, var(--status-bear, #ef4444) 14%, transparent);
+    color: var(--change-down);
+    background-color: color-mix(in srgb, var(--change-down) 14%, transparent);
   }
 
   .change-badge.neutral {
@@ -162,11 +162,11 @@
   }
 
   .funding-rate.bullish {
-    color: var(--status-bull, #10b981);
+    color: var(--change-up);
   }
 
   .funding-rate.bearish {
-    color: var(--status-bear, #ef4444);
+    color: var(--change-down);
   }
 
   .funding-rate.neutral {

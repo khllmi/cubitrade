@@ -60,6 +60,9 @@
 
   /* Semantic Status Text & Warn Tokens (Cross-Theme Contrast Safe) */
   --bull-text: var(--bull-color);
+  /* Harga naik/turun selalu hijau/merah di semua tema, terpisah dari warna candle pilihan pengguna */
+  --change-up: light-dark(#15803D, #22C55E);
+  --change-down: light-dark(#C81E3A, #F6465D);
   --status-warn: #FBBF24;
   --status-danger: #FF4466;
   

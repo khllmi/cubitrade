@@ -281,8 +281,8 @@ export function syncCellStatuslineColorsSafe(cell: any): void {
 }
 
 /**
- * Menjaga agar angka OHLC & persentase perubahan di statusline tetap kontras dan terbaca
- * baik pada mode Hollow Candles maupun palet kustom berkontras rendah.
+ * Mewarnai angka OHLC & persentase perubahan di statusline: naik hijau, turun merah,
+ * dengan varian yang terbaca di latar terang maupun gelap.
  */
 export function installStatuslineContrastGuardOnCell(
   cell: any,
@@ -297,42 +297,17 @@ export function installStatuslineContrastGuardOnCell(
 
   const origSetDirectionColors = statusline.setDirectionColors.bind(statusline);
   const wrapped = function (
-    up: string | null,
-    down: string | null,
+    _up: string | null,
+    _down: string | null,
     isUp: ((bar: any) => boolean) | null = null,
     readout: 'ohlc' | 'value' = 'ohlc'
   ) {
     const visual = getVisual();
-    const chart = cell?.chart || cell?.inner;
-    const renderer = chart?.renderer?.renderer || chart?.renderer;
-    const cfg = typeof renderer?.getConfig === 'function' ? renderer.getConfig() : null;
     const bg = visual.effectiveBg || '#0F0F0F';
     const fallbackText = visual.effectiveText || '#F7F7F7';
-
-    const upFallbackBorder =
-      cfg?.candles?.borderUpColor ||
-      cfg?.candles?.wickUpColor ||
-      visual.candleColors.borderUpColor ||
-      visual.candleColors.wickUpColor ||
-      visual.solidUpColor;
-    const downFallbackBorder =
-      cfg?.candles?.borderDownColor ||
-      cfg?.candles?.wickDownColor ||
-      visual.candleColors.borderDownColor ||
-      visual.candleColors.wickDownColor;
-
-    const safeUp = resolveReadableOhlcColor(
-      bg,
-      up ?? visual.candleColors.upColor,
-      upFallbackBorder,
-      fallbackText
-    );
-    const safeDown = resolveReadableOhlcColor(
-      bg,
-      down ?? visual.candleColors.downColor,
-      downFallbackBorder,
-      fallbackText
-    );
+    // Angka selalu hijau/merah (sama dengan --change-up/--change-down), apa pun warna candle-nya.
+    const safeUp = resolveReadableOhlcColor(bg, '#22C55E', '#15803D', fallbackText);
+    const safeDown = resolveReadableOhlcColor(bg, '#F6465D', '#C81E3A', fallbackText);
 
     return origSetDirectionColors(safeUp, safeDown, isUp, readout);
   };
