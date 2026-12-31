@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Calendar, ChartNoAxesColumn, ChevronRight, CircleHelp, Code, Info, MessageSquareText, Moon, Palette, Settings, Zap } from '@lucide/svelte';
+  import { Bell, Target, Calendar, ChartNoAxesColumn, ChevronRight, CircleHelp, Code, Info, MessageSquareText, Moon, Palette, Settings, Zap } from '@lucide/svelte';
   import { version as buildVersion } from '$app/environment';
   import { APP_VERSION } from '../../config/version';
   import { tr } from '../../i18n';
@@ -11,6 +11,8 @@
     colorModePreference: string;
     showOrder: boolean;
     hasStockProxy: boolean;
+    activeAlertsCount: number;
+    onOpenPage: (page: 'alerts' | 'plan') => void;
     onOpenDock: (tab: RightDockTab) => void;
     onOpenPine: () => void;
     onCycleColorMode: () => void;
@@ -22,6 +24,8 @@
     colorModePreference,
     showOrder,
     hasStockProxy,
+    activeAlertsCount,
+    onOpenPage,
     onOpenDock,
     onOpenPine,
     onCycleColorMode,
@@ -63,6 +67,8 @@
   </div>
 
   <div class="group">
+    {@render entry(Bell, $tr('', 'Alert harga', 'Price alerts'), () => onOpenPage('alerts'), activeAlertsCount > 0 ? $tr('', `${activeAlertsCount} aktif`, `${activeAlertsCount} on`) : '')}
+    {@render entry(Target, 'Trading plan', () => onOpenPage('plan'))}
     {@render entry(Calendar, $tr('Kalender ekonomi', 'Kalender ekonomi', 'Economic calendar'), () => onOpenDock('events'))}
     {@render entry(Code, 'Pine Script', onOpenPine)}
     {#if !isNative}{@render entry(ChartNoAxesColumn, $tr('', 'Data saham', 'Stock data'), () => onOpenSettings('feed'), hasStockProxy ? $tr('', 'Aktif', 'On') : $tr('', 'Belum diatur', 'Not set up'))}{/if}

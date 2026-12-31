@@ -15,6 +15,7 @@
   import MobileFullChartButton from '../lib/components/mobile/MobileFullChartButton.svelte';
   import MobilePageHeader from '../lib/components/mobile/MobilePageHeader.svelte';
   import MobileMenuPage from '../lib/components/mobile/MobileMenuPage.svelte';
+  import MobileScreener from '../lib/components/mobile/MobileScreener.svelte';
   import MobileTimeframeSheet from '../lib/components/mobile/MobileTimeframeSheet.svelte';
   import MobileDrawSheet from '../lib/components/mobile/MobileDrawSheet.svelte';
   import MobileChartSheet from '../lib/components/mobile/MobileChartSheet.svelte';
@@ -319,7 +320,10 @@
   // Shell sentuh iPhone (ADR-0030)
   const isMobile = $derived(mobileViewport.isMobile);
   let mobileSheet = $state<'timeframe' | 'draw' | 'chart' | null>(null);
-  let isMobileMenuOpen = $state(false);
+  /** Halaman iPhone di luar dock */
+  let mobilePage = $state<'menu' | 'screener' | null>(null);
+  /** Tab yang dituju tombol kembali di grafik */
+  let mobileBackTab = $state<'watchlist' | 'screener'>('watchlist');
   let isMobileWelcomeOpen = $state(false);
 
   $effect(() => {
@@ -386,11 +390,12 @@
     return () => setPlotDoubleTapHandler(null);
   });
 
-  function handleMobileTab(tab: 'chart' | 'watchlist' | 'alerts' | 'plan' | 'menu') {
+  function handleMobileTab(tab: 'chart' | 'watchlist' | 'screener' | 'alerts' | 'plan' | 'menu') {
     if (workspaceMode === 'pine') handleWorkspaceModeChange('terminal');
     mobileSheet = null;
-    isMobileMenuOpen = tab === 'menu';
-    if (tab === 'chart' || tab === 'menu') {
+    mobilePage = tab === 'menu' || tab === 'screener' ? tab : null;
+    mobileBackTab = 'watchlist';
+    if (tab === 'chart' || tab === 'menu' || tab === 'screener') {
       workspaceShellService.closeRightDock();
       return;
     }
@@ -418,7 +423,7 @@
   let shellState = $state<WorkspaceShellState>(workspaceShellService.getSnapshot());
   /** Panel ringkas tetap memperlihatkan grafik di atasnya; panel lain tampil sebagai halaman penuh. */
   const isMobilePageOpen = $derived(
-    isMobileMenuOpen ||
+    mobilePage !== null ||
       (shellState.isRightDockOpen && !['objects', 'datawindow'].includes(shellState.activeRightDockTab ?? ''))
   );
   const workspaceSession = new WorkspaceSession({
@@ -2772,14 +2777,15 @@
         onOpenIndicators={() => (isIndicatorModalOpen = true)}
         onOpenMore={() => (mobileSheet = 'chart')}
         isCovered={isMobilePageOpen}
-        onBack={() => handleMobileTab('watchlist')}
+        onBack={() => handleMobileTab(mobileBackTab)}
+        backLabel={mobileBackTab === 'screener' ? $tr('', 'Kembali ke Screener', 'Back to Screener') : $tr('', 'Kembali ke Watchlist', 'Back to Watchlist')}
       />
     {/if}
     <!-- Di grafik bilah tab disembunyikan: jalan pulangnya tombol kembali di MobileChartBar -->
     {#if isMobilePageOpen || workspaceMode !== 'terminal'}
     <MobileTabBar
-      activeTab={isMobileMenuOpen
-        ? 'menu'
+      activeTab={mobilePage
+        ? mobilePage
         : shellState.isRightDockOpen
           ? (shellState.activeRightDockTab ?? 'chart')
           : 'chart'}
@@ -2833,21 +2839,23 @@
         onExportCsv={handleExportCsv}
       />
     {/if}
-    {#if isMobilePageOpen && !isMobileMenuOpen && shellState.activeRightDockTab !== 'watchlist'}
-      <MobilePageHeader tab={shellState.activeRightDockTab ?? 'alerts'} />
+    {#if isMobilePageOpen && !mobilePage && shellState.activeRightDockTab !== 'watchlist'}
+      <MobilePageHeader tab={shellState.activeRightDockTab ?? 'alerts'} onBack={() => handleMobileTab('menu')} />
     {/if}
-    {#if isMobileMenuOpen}
+    {#if mobilePage === 'menu'}
       <MobileMenuPage
         isNative={isTauriEnvironment()}
         colorModePreference={appSettings.colorModePreference ?? 'system'}
         showOrder={Boolean(appSettings.executionBridgeEnabled)}
         hasStockProxy={Boolean(appSettings.yahooProxyUrl)}
+        activeAlertsCount={allAlerts.filter((a) => a.active && !a.triggered).length}
+        onOpenPage={handleMobileTab}
         onOpenDock={(tab) => {
-          isMobileMenuOpen = false;
+          mobilePage = null;
           workspaceShellService.openRightDockTab(tab);
         }}
         onOpenPine={() => {
-          isMobileMenuOpen = false;
+          mobilePage = null;
           handleWorkspaceModeChange('pine');
         }}
         onCycleColorMode={handleCycleColorMode}
@@ -2855,6 +2863,18 @@
         onOpenSettings={(tab) => {
           settingsInitialTab = tab;
           isSettingsModalOpen = true;
+        }}
+      />
+    {/if}
+    {#if mobilePage === 'screener'}
+      <MobileScreener
+        ai={{ url: appSettings.screenerAiUrl || appSettings.yahooProxyUrl || '', key: appSettings.screenerAiKey ?? '' }}
+        onSaveAi={(access) => handleUpdateSettings({ screenerAiUrl: access.url, screenerAiKey: access.key })}
+        onOpenChart={async (symbol, timeframe) => {
+          handleMobileTab('chart');
+          mobileBackTab = 'screener';
+          await handleSymbolChange(symbol, 'binance');
+          handleTimeframeChange(timeframe);
         }}
       />
     {/if}

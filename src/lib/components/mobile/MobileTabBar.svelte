@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { Bell, ChartCandlestick, List, Menu, Target } from '@lucide/svelte';
+  import { ChartCandlestick, List, Menu, ScanSearch } from '@lucide/svelte';
   import { cubicOut } from 'svelte/easing';
   import { prefersReducedMotion } from 'svelte/motion';
   import { tr } from '../../i18n';
 
-  type MobileTab = 'chart' | 'watchlist' | 'alerts' | 'plan' | 'menu';
+  type MobileTab = 'chart' | 'watchlist' | 'screener' | 'menu';
 
   interface Props {
     activeTab: string;
@@ -15,11 +15,11 @@
   let { activeTab, activeAlertsCount = 0, onSelect }: Props = $props();
 
   const items = $derived([
-    { id: 'watchlist' as const, icon: List, canFill: false, label: 'Watchlist' },
-    { id: 'chart' as const, icon: ChartCandlestick, canFill: false, label: $tr('Chart', 'Grafik', 'Chart') },
-    { id: 'alerts' as const, icon: Bell, canFill: true, label: 'Alert' },
-    { id: 'plan' as const, icon: Target, canFill: false, label: 'Plan' },
-    { id: 'menu' as const, icon: Menu, canFill: false, label: 'Menu' },
+    { id: 'watchlist' as const, icon: List, label: 'Watchlist' },
+    { id: 'chart' as const, icon: ChartCandlestick, label: $tr('Chart', 'Grafik', 'Chart') },
+    { id: 'screener' as const, icon: ScanSearch, label: 'Screener' },
+    // Alert, plan, dan kalender dibuka dari halaman Menu
+    { id: 'menu' as const, icon: Menu, label: 'Menu' },
   ]);
   const highlighted = $derived(items.some((i) => i.id === activeTab) ? activeTab : ['objects', 'datawindow'].includes(activeTab) ? 'chart' : 'menu');
   const activeIndex = $derived(items.findIndex((i) => i.id === highlighted));
@@ -35,16 +35,16 @@
 </script>
 
 <nav class="m-tabs" aria-label={$tr('Navigasi utama', 'Navigasi utama', 'Main navigation')}>
-  <div class="capsule" transition:unfold|global>
+  <div class="capsule" style:--tabs={items.length} transition:unfold|global>
     <span class="pill" style:transform="translateX({activeIndex * 100}%)" aria-hidden="true"></span>
     {#each items as item (item.id)}
       {@const Icon = item.icon}
       {@const isActive = highlighted === item.id}
-      {@const hasAlerts = item.id === 'alerts' && activeAlertsCount > 0}
+      {@const hasAlerts = item.id === 'menu' && activeAlertsCount > 0}
       <button
         type="button"
         class:active={isActive}
-        aria-label={hasAlerts ? `${item.label} (${activeAlertsCount})` : item.label}
+        aria-label={hasAlerts ? `${item.label}, ${activeAlertsCount} ${$tr('', 'alert aktif', 'active alerts')}` : item.label}
         aria-current={isActive ? 'page' : undefined}
         onclick={() => onSelect(item.id)}
       >
@@ -52,7 +52,6 @@
           <Icon
             size={24}
             strokeWidth={isActive ? 2.5 : 2}
-            fill={isActive && item.canFill ? 'currentColor' : 'none'}
           />
           {#if hasAlerts}<span class="dot"></span>{/if}
         </span>
@@ -88,7 +87,7 @@
   .pill {
     position: absolute;
     inset: 3px auto 3px 3px;
-    width: calc((100% - 6px) / 5);
+    width: calc((100% - 6px) / var(--tabs));
     border-radius: 23px;
     background: color-mix(in srgb, var(--text-main) 24%, transparent);
     transition: transform 0.38s cubic-bezier(0.3, 1.25, 0.5, 1);

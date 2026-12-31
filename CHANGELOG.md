@@ -8,12 +8,14 @@ Format penulisan mengacu pada standar [Keep a Changelog](https://keepachangelog.
 ## [Unreleased]
 
 ### 🚀 Ditambahkan (Added)
+- **Tab Screener di iPhone:** memindai 100 pair USDT teramai di Binance dengan RSI, EMA, volume, breakout, struktur BOS/CHoCH, funding rate, open interest, dan rasio long/short. Datanya dari API publik Binance, tanpa API key. Syarat bisa ditulis dengan kalimat biasa lewat AI di Cloudflare Worker milik pengguna.
 - **Saham Yahoo di versi web dan PWA:** data IDX, emas, dan indeks bisa dimuat lewat Cloudflare Worker milik pengguna. Diatur di Menu → Data saham.
 - **Persentase ke harga yang disentuh:** garis silang menampilkan jarak persen dari harga terakhir. Bisa dimatikan di Pengaturan grafik.
 - **Layar penuh di iPhone:** ketuk dua kali grafik atau panel indikator untuk membesarkannya, ketuk dua kali lagi atau tekan ikonnya untuk kembali.
 - **Versi iPhone (cubitrade):** shell sentuh dengan navigasi bawah, PWA yang bisa dipasang dari Safari, dan build IPA lewat GitHub Actions.
 
 ### 🔄 Diubah (Changed)
+- Bilah tab iPhone menjadi Watchlist, Grafik, Screener, dan Menu. Alert harga dan trading plan pindah ke halaman Menu.
 - Bilah bawah grafik di iPhone menjadi tiga gelembung: pair dan timeframe, alat gambar dan indikator, serta tombol kembali.
 - Penanda tab di iPhone meluncur saat berpindah tab, dan bilah tab membuka dari tombol kembali di grafik.
 - Di iPhone, Watchlist menjadi halaman utama dan bilah tab disembunyikan saat grafik dibuka. Tombol kembali menggantikan undo dan redo di bilah grafik.

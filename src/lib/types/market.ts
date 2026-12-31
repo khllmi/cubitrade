@@ -473,6 +473,9 @@ export interface AppSettings {
   showCrosshairPercent?: boolean;
   /** Alamat Cloudflare Worker untuk data Yahoo di versi web (cloudflare/yahoo-proxy). */
   yahooProxyUrl?: string;
+  /** Worker dan kata sandi AI untuk Screener. Tersimpan di perangkat ini saja. */
+  screenerAiUrl?: string;
+  screenerAiKey?: string;
   showGrid: boolean;
   gridMode?: GridMode;
   showReplayBar: boolean;

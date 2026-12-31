@@ -1,4 +1,8 @@
-# Proxy saham Yahoo
+# Cloudflare Worker untuk cubitrade
+
+Satu Worker untuk dua hal: data saham Yahoo dan AI di Screener. Keduanya opsional.
+
+## Data saham Yahoo
 
 Dibutuhkan hanya oleh versi web dan PWA. Browser tidak boleh mengambil data Yahoo langsung dari situs lain (CORS).
 
@@ -10,3 +14,14 @@ Dibutuhkan hanya oleh versi web dan PWA. Browser tidak boleh mengambil data Yaho
 Bila cubitrade Anda dipasang di alamat lain, ubah `ALLOWED_ORIGINS` di baris atas `worker.js`.
 
 Worker hanya meneruskan data grafik dan pencarian simbol Yahoo. Yahoo Finance bukan API resmi, jadi aksesnya bisa dibatasi sewaktu-waktu.
+
+## AI untuk Screener
+
+Memakai [Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/) dengan jatah gratis harian. AI hanya mengubah kalimat menjadi syarat dan meringkas hasil. Semua angka dihitung cubitrade.
+
+1. Pastikan Worker memakai isi terbaru [`worker.js`](worker.js), lalu **Deploy**.
+2. Di **Settings → Bindings**, tambahkan **Workers AI** dengan nama variabel `AI`.
+3. Di **Settings → Variables and Secrets**, tambahkan **Secret** bernama `AI_PASSWORD`. Isi dengan kata sandi baru yang tidak dipakai di tempat lain.
+4. Di cubitrade, buka **Screener**, tekan ikon pengaturan di kanan atas, isi alamat Worker dan kata sandi tadi, lalu **Tes dan simpan**.
+
+Kata sandi mencegah orang lain menghabiskan jatah AI Anda. Ia tersimpan di perangkat Anda dan di Worker.

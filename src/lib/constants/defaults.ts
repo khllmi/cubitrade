@@ -105,6 +105,8 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
   showWatermark: true,
   showCrosshairPercent: true,
   yahooProxyUrl: '',
+  screenerAiUrl: '',
+  screenerAiKey: '',
   showGrid: false,
   gridMode: 'hidden',
   showReplayBar: false,

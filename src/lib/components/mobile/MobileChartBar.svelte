@@ -23,6 +23,7 @@
     onOpenIndicators: () => void;
     onOpenMore: () => void;
     onBack: () => void;
+    backLabel: string;
     /** Tertutup halaman lain: tetap terpasang supaya tinggi grafik tidak berubah. */
     isCovered?: boolean;
   }
@@ -44,6 +45,7 @@
     onOpenIndicators,
     onOpenMore,
     onBack,
+    backLabel,
     isCovered = false,
   }: Props = $props();
 
@@ -128,7 +130,7 @@
   <button
     type="button"
     class="bubble back"
-    aria-label={$tr('Balik nang watchlist', 'Kembali ke watchlist', 'Back to watchlist')}
+    aria-label={backLabel}
     onclick={onBack}
   >
     <span class="icon"><ArrowLeft size={23} /></span>
